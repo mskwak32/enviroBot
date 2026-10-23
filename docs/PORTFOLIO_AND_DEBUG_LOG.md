@@ -1,38 +1,8 @@
-# EnviroBot 포트폴리오 / 디버깅 기록 템플릿
+# EnviroBot 포트폴리오 / 디버깅 기록
 
-## 1. 프로젝트 소개 템플릿
+면접과 포트폴리오에 쓸 요약입니다. 상세 내용은 연결된 학습 기록(`docs/learning/`)에 둡니다. 실제 구현·로그·선택 근거가 없는 항목은 비워 둡니다.
 
-### 문제
-
-AOSP/BSP 개발에서 App만이 아니라 Kernel Driver부터 Framework까지
-이어지는 전체 구조를 직접 경험할 필요가 있었습니다.
-
-### 목표
-
-Raspberry Pi 5와 실제 Sensor/Servo를 사용해 다음 경로를 구현합니다.
-
-``` text
-Hardware
-→ Kernel Driver
-→ AIDL HAL
-→ SystemService
-→ Framework API
-→ Android App
-```
-
-### 핵심 구현
-
-- Linux I2C/GPIO/PWM Driver
-- Device Tree
-- AIDL HAL/Binder
-- VINTF/init
-- SELinux
-- SystemServer/SystemService
-- Custom Framework API
-- Android UI
-- 2-axis physical robot
-
-## 2. 기술 선택 이유 템플릿
+## 1. 기술 선택 이유
 
 ### 왜 Raspberry Pi 5인가?
 
@@ -62,75 +32,19 @@ Hardware
 
 답변:
 
-## 3. 디버깅 기록
+## 2. 장애 기록
 
-### Case \#001
+반드시 남길 대표 사례:
 
-**날짜:**
+- Device Tree: `compatible` 불일치, `probe()`가 호출되지 않는 상황, DT와 드라이버의 매칭 과정 설명
+- SELinux: `avc: denied`에서 subject/object/permission 분석, 최소 권한 규칙으로 해결
+- HAL: 서비스 등록 실패를 init/VINTF/Binder 중 어느 계층 문제인지 분리
+- Hardware: 서보 전원, GND, 케이블 간섭 또는 기구 하중 문제
 
-**계층:** Kernel / DT / HAL / Binder / SELinux / Framework / App /
-Hardware
+| ID | 날짜 | 계층 | 증상 | 원인 | 해결 | 상세 |
+| --- | --- | --- | --- | --- | --- | --- |
 
-**증상:**
-
-``` text
-여기에 증상을 기록
-```
-
-**예상 원인:**
-
-1.  
-2.  
-3.  
-
-**확인 명령:**
-
-``` bash
-# 실행한 명령
-```
-
-**관찰 결과:**
-
-``` text
-로그
-```
-
-**실제 원인:**
-
-**수정 내용:**
-
-**재검증:**
-
-**배운 점:**
-
-------------------------------------------------------------------------
-
-## 4. 반드시 남길 대표 장애 사례
-
-### Device Tree
-
-- `compatible` mismatch
-- `probe()`가 호출되지 않는 상황
-- DT와 Driver matching 과정을 설명
-
-### SELinux
-
-- `avc: denied`
-- 어떤 subject가 어떤 object에 어떤 permission으로 거부되었는지 분석
-- 최소 권한 rule로 해결
-
-### HAL
-
-- service 등록 실패
-- init/VINTF/Binder 중 어느 계층의 문제인지 분리
-
-### Hardware
-
-- Servo 전원 문제
-- GND 문제
-- Cable interference 또는 기구 하중 문제
-
-## 5. 면접 대비 질문
+## 3. 면접 대비 질문
 
 - Linux Kernel Driver에서 `probe()`는 언제 호출되는가?
 - Device Tree의 `compatible`은 어떤 역할을 하는가?
@@ -151,11 +65,11 @@ Hardware
 - Android boot 과정에서 Zygote와 SystemServer는 언제 시작되는가?
 - Driver가 정상인데 App에서 값이 안 보인다면 어디부터 확인할 것인가?
 
-## 6. Demo 영상 구성
+## 4. 데모 영상 구성
 
-권장 3~5분:
+권장 3~5분. 화려함보다 전체 스택을 직접 연결했다는 사실이 드러나도록 구성합니다.
 
-``` text
+```text
 00:00 완성된 EnviroBot
 00:15 프로젝트 목적
 00:40 Architecture
@@ -167,33 +81,3 @@ Hardware
 03:20 SELinux/Debug 사례
 03:50 전체 결과 및 배운 점
 ```
-
-화려한 영상보다 **전체 Stack을 본인이 직접 연결했다는 사실이 명확하게
-보이는 영상**을 목표로 합니다.
-
-## 7. 최종 자기 점검
-
-프로젝트가 끝났을 때 코드 없이 화이트보드에서 다음 그림을 그리고 설명할
-수 있어야 합니다.
-
-``` text
-App
- ↓
-Framework Manager
- ↓
-System Service
- ↓ Binder
-AIDL HAL
- ↓
-Kernel Driver
- ↓
-Device Tree
- ↓
-I2C / GPIO / PWM
- ↓
-Hardware
-```
-
-그리고 각 화살표에서 “어떤 인터페이스로 통신하는지”, “문제가 나면 어떤
-로그를 보는지”까지 설명할 수 있으면 이 프로젝트의 학습 목표를 달성한
-것입니다.
