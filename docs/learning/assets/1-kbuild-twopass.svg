@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
+    .t { font-size: 20px; font-weight: bold; }
+    .h { font-size: 14px; font-weight: bold; }
+    .s { font-size: 13px; }
+    .l { font-size: 12px; fill: #555; }
+    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 13px; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="400" fill="#ffffff"/>
+  <text x="20" y="32" class="t">Makefile이 두 번 읽히는 이유 — 모듈 빌드를 커널 빌드 시스템(Kbuild)에 맡긴다</text>
+
+  <!-- 모듈 폴더 -->
+  <rect x="20" y="60" width="340" height="250" rx="8" fill="#e8f1fb" stroke="#4a7bb7" stroke-width="1.5"/>
+  <text x="36" y="86" class="h">모듈 폴더 (kernel/phase1/hello)</text>
+  <text x="36" y="112" class="m">Makefile   hello.c</text>
+  <line x1="36" y1="124" x2="344" y2="124" stroke="#4a7bb7"/>
+  <text x="36" y="150" class="s">① 사람이 make 입력</text>
+  <text x="36" y="170" class="s">   → 첫 번째 읽기: all 규칙 실행</text>
+  <text x="36" y="214" class="s">③ 두 번째 읽기(Kbuild가 읽음)</text>
+  <text x="36" y="234" class="m">   obj-m := hello.o</text>
+  <text x="36" y="254" class="s">   이 줄만 사용한다</text>
+  <text x="36" y="292" class="h">결과: hello.ko</text>
+
+  <!-- 커널 빌드 디렉터리 -->
+  <rect x="640" y="60" width="340" height="250" rx="8" fill="#fdeee6" stroke="#c0603a" stroke-width="1.5"/>
+  <text x="656" y="86" class="h">커널 빌드 디렉터리 (KDIR)</text>
+  <text x="656" y="112" class="m">/lib/modules/$(uname -r)/build</text>
+  <line x1="656" y1="124" x2="964" y2="124" stroke="#c0603a"/>
+  <text x="656" y="150" class="s">· 실행 중인 커널용 헤더</text>
+  <text x="656" y="172" class="s">· 커널 설정(.config)</text>
+  <text x="656" y="194" class="s">· 커널과 같은 컴파일 옵션</text>
+  <text x="656" y="216" class="s">· Kbuild 빌드 규칙</text>
+  <text x="656" y="254" class="s">④ 커널과 같은 옵션으로 컴파일하고</text>
+  <text x="656" y="274" class="s">   vermagic·CRC 정보를 넣는다</text>
+
+  <!-- 화살표 -->
+  <line x1="360" y1="165" x2="636" y2="165" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="498" y="140" class="s" text-anchor="middle">② all 규칙이 Kbuild를 부른다</text>
+  <text x="498" y="158" class="m" text-anchor="middle">make -C $(KDIR) M=$(CURDIR)</text>
+  <line x1="640" y1="230" x2="364" y2="230" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="502" y="222" class="s" text-anchor="middle">M= 폴더의 Makefile을 다시 읽음</text>
+  <line x1="640" y1="285" x2="364" y2="285" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="502" y="277" class="s" text-anchor="middle">hello.ko를 모듈 폴더에 만듦</text>
+
+  <rect x="20" y="330" width="960" height="56" rx="8" fill="#f4f4f4" stroke="#999"/>
+  <text x="36" y="354" class="h">왜 gcc로 직접 빌드하지 않나</text>
+  <text x="36" y="375" class="s">모듈은 커널과 같은 컴파일 옵션, vermagic, 함수별 CRC가 있어야 로드된다. 이 정보를 아는 것은 커널 빌드 시스템뿐이다.</text>
+</svg>
