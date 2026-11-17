@@ -1,13 +1,13 @@
 # EnviroBot 진행 현황
 
-최종 갱신: 2026-10-23
+최종 갱신: 2026-10-29
 
 ## 1. 현재 상태
 
-- 단계: 시작 전 준비 마무리. Phase 1.1 진입 직전입니다.
-- 다음 작업: **Phase 1.1 — 커널/사용자 공간·시스템 콜 개념을 학습하고, 커널 설정 파일 위치와 `/proc/version`의 컴파일러 버전을 확인합니다.**
+- 단계: Phase 1 완료. Hello 모듈의 빌드·로드·언로드, 모듈 파라미터, 빌드 실패와 vermagic 불일치를 보드에서 확인했고, 핵심 개념을 사용자가 설명했습니다.
+- 다음 작업: **Phase 2.1 Character Device — 사용자가 시작을 결정하면 장치 등록과 `file_operations` 개념부터 진행합니다.**
 - 미해결: SD 카드 백업·복구 절차, 실제 보유 부품 목록(Phase 3 전까지).
-- 결정: Phase 1~3은 Pi에서 직접 빌드합니다. AOSP 빌드는 Phase 4.1에서 WSL을 구성하고 배포판 가상 디스크를 E:에 둡니다. Ubuntu 직접 설치는 WSL로 막힐 때 재검토합니다.
+- 결정: Phase 1~3은 Pi에서 직접 빌드합니다. 커널 실습 소스는 저장소 `kernel/` 아래에서 관리하고 `scripts/sync-to-pi.ps1`로 Pi의 `~/Projects/EnviroBot/kernel/`에 같은 구조로 복사해 빌드합니다. AOSP 빌드는 Phase 4.1에서 WSL을 구성하고 배포판 가상 디스크를 E:에 둡니다. Ubuntu 직접 설치는 WSL로 막힐 때 재검토합니다.
 - 참고: 로드맵 요약은 Notion(Study note / EnviroBot / 프로젝트 개요와 단계별 로드맵)에 있습니다.
 
 ## 2. 환경·부품 기준선
@@ -16,8 +16,8 @@
 | --- | --- | --- |
 | 개발 PC | Windows 11, WSL 미설치 | 직접 확인: Ryzen 7 9800X3D(논리 16), RAM 약 31GB, 여유 공간 C 580GB·D 662GB, OpenSSH 클라이언트. AOSP 빌드용 NVMe(Samsung 970 EVO 500GB)를 E:(NTFS)로 포맷(사용자 제공) |
 | 보드 | Raspberry Pi 5 8GB, SSH 접속 확인 | 사용자 제공: 호스트 `raspberrypi`, 사용자 `msk`, 192.168.0.100, aarch64, 메모리 7.9Gi |
-| Pi OS SD | 학습용, 부팅 확인 | 사용자 제공: Raspberry Pi OS (Debian 13.7 trixie), 커널 `6.18.50+rpt-rpi-2712`, `linux-headers-rpi-2712` 1:6.18.50-1+rpt1(커널과 일치), `build` 링크 정상, gcc 14.2.0, GNU Make 4.4.1. 백업/복구 절차 미정 |
-| AOSP SD | 최종 통합용으로 분리 예정 | 미확인 |
+| Pi OS SD | 학습용 32GB, 부팅 확인 | 직접 확인(SSH, 2026-10-29): Raspberry Pi OS (Debian 13 trixie), 커널 `6.18.50+rpt-rpi-2712`, 헤더 1:6.18.50-1+rpt1(커널과 일치), gcc 14.2.0(커널 빌드 컴파일러와 같은 버전), GNU Make 4.4.1, `CONFIG_MODULES=y`·`CONFIG_MODULE_UNLOAD=y`. 백업/복구 절차 미정 |
+| AOSP SD | 최종 통합용 128GB, 분리 보관 | 사용자 제공 |
 | 센서 | 온도·습도·기압 필수 | 모델/데이터시트 미확인 |
 | 화면 | 5인치 터치스크린 | 모델/무게/인터페이스 미확인 |
 | 서보/제어기 | MG946R × 2 / PCA9685 | 보유·채널·실측 범위 미확인 |
@@ -39,10 +39,10 @@
 
 #### 1.1 커널 모듈 기초
 
-- [ ] 커널/사용자 공간의 차이와 시스템 콜·커널·모듈의 역할을 설명했습니다.
-- [ ] 커널 revision/설정/헤더/툴체인을 확인했습니다.
-- [ ] Hello Kernel Module을 작성·빌드했습니다.
-- [ ] 보드에서 로드/언로드와 파라미터를 확인하고 dmesg 로그를 남겼습니다.
+- [x] 커널/사용자 공간의 차이와 시스템 콜·커널·모듈의 역할을 설명했습니다. (사용자 설명 2026-11-17)
+- [x] 커널 revision/설정/헤더/툴체인을 확인했습니다. (사용자 제공 2026-10-23, `docs/learning/1-Linux-커널-기초.md`)
+- [x] Hello Kernel Module을 작성·빌드했습니다. (사용자 제공 2026-10-29, `docs/learning/1-Linux-커널-기초.md`)
+- [x] 보드에서 로드/언로드와 파라미터를 확인하고 dmesg 로그를 남겼습니다. (사용자 제공·커널 로그 직접 확인 2026-11-17, `docs/learning/1-Linux-커널-기초.md`)
 
 ### Phase 2 — Linux 디바이스 드라이버 기초
 
