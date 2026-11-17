@@ -1,11 +1,11 @@
 # EnviroBot 진행 현황
 
-최종 갱신: 2026-10-29
+최종 갱신: 2026-11-17
 
 ## 1. 현재 상태
 
-- 단계: Phase 1 완료. Hello 모듈의 빌드·로드·언로드, 모듈 파라미터, 빌드 실패와 vermagic 불일치를 보드에서 확인했고, 핵심 개념을 사용자가 설명했습니다.
-- 다음 작업: **Phase 2.1 Character Device — 사용자가 시작을 결정하면 장치 등록과 `file_operations` 개념부터 진행합니다.**
+- 단계: Phase 2.1 Character Device 진행 중. `kernel/phase2/ebchar/`의 장치 등록과 open/release를 보드에서 확인했습니다(동적 major 509, `/dev/ebchar0` 자동 생성, 권한 거부, read/write 미구현 시 `EINVAL`, 사용 중 `rmmod` 거부, 언로드 시 해제). 체크 항목은 read/write까지 확인한 뒤 판단합니다.
+- 다음 작업: **단계 C — `ebchar`에 커널 버퍼 기반 read/write를 추가합니다(`copy_to_user`/`copy_from_user`, 길이·오프셋 처리, mutex).**
 - 미해결: SD 카드 백업·복구 절차, 실제 보유 부품 목록(Phase 3 전까지).
 - 결정: Phase 1~3은 Pi에서 직접 빌드합니다. 커널 실습 소스는 저장소 `kernel/` 아래에서 관리하고 `scripts/sync-to-pi.ps1`로 Pi의 `~/Projects/EnviroBot/kernel/`에 같은 구조로 복사해 빌드합니다. AOSP 빌드는 Phase 4.1에서 WSL을 구성하고 배포판 가상 디스크를 E:에 둡니다. Ubuntu 직접 설치는 WSL로 막힐 때 재검토합니다.
 - 참고: 로드맵 요약은 Notion(Study note / EnviroBot / 프로젝트 개요와 단계별 로드맵)에 있습니다.
