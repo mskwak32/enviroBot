@@ -1,0 +1,33 @@
+# 커널 모듈 빌드 부산물 (make / make clean 대상)
+*.o
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.cmd
+.*.cmd
+*.order
+*.symvers
+*.dwo
+.tmp_versions/
+.cache.mk
+
+# 사용자 공간 시험 프로그램: 소스·Makefile만 추적하고 실행 파일은 제외
+kernel/**/user/*
+!kernel/**/user/*.c
+!kernel/**/user/*.h
+!kernel/**/user/Makefile
+
+# 편집기·IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code 개인 설정
+.claude/settings.local.json
