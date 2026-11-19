@@ -3,6 +3,7 @@
  * EnviroBot Phase 2.1 학습용 문자 장치 드라이버
  * 장치 번호 할당, cdev 등록, /dev 노드 자동 생성
  * 커널 버퍼 하나를 read/write로 주고받고, ioctl로 길이를 조회·조정한다
+ * 데이터 길이를 sysfs 속성(len)으로도 보여 준다
  */
 
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
@@ -165,6 +166,28 @@ static const struct file_operations ebchar_fops = {
     .unlocked_ioctl = ebchar_ioctl,
 };
 
+/* sysfs의 /sys/class/ebchar/ebchar0/len을 읽을 때 불린다. 파일 하나에 값 하나를 텍스트로 쓴다 */
+static ssize_t len_show(struct device *dev, struct device_attribute *attr, char *buf) {
+    size_t len;
+
+    if (mutex_lock_interruptible(&ebchar_lock))
+        return -ERESTARTSYS;
+    len = ebchar_len;
+    mutex_unlock(&ebchar_lock);
+
+    /* buf는 커널이 준비한 한 페이지라 copy_to_user가 필요 없다 */
+    return sysfs_emit(buf, "%zu\n", len);
+}
+/* len_show를 읽기 전용(0444) 속성 dev_attr_len으로 묶는다 */
+static DEVICE_ATTR_RO(len);
+
+static struct attribute *ebchar_attrs[] = {
+    &dev_attr_len.attr,
+    NULL,
+};
+/* ebchar_attrs로 ebchar_groups를 만든다 */
+ATTRIBUTE_GROUPS(ebchar);
+
 static int __init ebchar_init(void) {
     struct device *dev;
     int ret;
@@ -192,9 +215,12 @@ static int __init ebchar_init(void) {
         goto err_cdev;
     }
 
-    /* uevent를 받은 udev가 /dev/ebchar0을 만든다 */
-    dev = device_create(ebchar_class, NULL, ebchar_devt, NULL,
-                        EBCHAR_NAME "%d", 0);
+    /*
+    uevent를 받은 udev가 /dev/ebchar0을 만든다
+    속성을 함께 넘겨, uevent가 나가기 전에 sysfs 파일이 준비되게 한다
+    */
+    dev = device_create_with_groups(ebchar_class, NULL, ebchar_devt, NULL,
+                                    ebchar_groups, EBCHAR_NAME "%d", 0);
     if (IS_ERR(dev)) {
         ret = PTR_ERR(dev);
         pr_err("device_create failed: %d\n", ret);
