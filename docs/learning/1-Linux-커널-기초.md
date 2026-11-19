@@ -1,6 +1,6 @@
 # Phase 1 — Linux 커널 기초
 
-## 한눈에 보기
+## 요약
 
 이 Phase의 핵심은 세 문장입니다.
 
@@ -60,7 +60,7 @@ Phase 1~3의 모듈과 드라이버(센서, 버튼, 서보)는 커널 공간에,
 
 Android 앱의 `FileInputStream.read()`도 Java → JNI(Java가 C/C++ 코드를 부르는 방법) → bionic libc(Android의 C 라이브러리) `read()` → 시스템 콜 → 커널 순서로 내려갑니다. Phase 2에서 만드는 Character Device 드라이버는 이 `read()`/`write()` 시스템 콜을 커널 쪽에서 받아 처리하는 코드입니다.
 
-### strace로 본 시스템 콜
+#### 실습: strace로 본 cat의 시스템 콜
 
 `strace`는 프로그램이 부르는 시스템 콜과 인자, 반환값을 한 줄씩 보여 주는 도구입니다. `strace cat /etc/hostname`을 관찰한 결과에서 확인한 점은 다음과 같습니다.
 
@@ -120,6 +120,23 @@ exit 함수를 부르고 메모리를 해제합니다. `module_exit`이 없으�
 - `pr_info()`: 커널 로그 링 버퍼(크기가 정해진 원형 기록장. 가득 차면 오래된 것부터 덮어씀)에 쓰며 `dmesg`로 읽습니다. 사용자 프로그램의 `printf()`에 해당합니다. `pr_fmt`를 헤더보다 먼저 정의하면 모든 `pr_*()` 출력 앞에 모듈 이름이 붙습니다.
 - `MODULE_LICENSE("GPL")`: `.ko`의 `.modinfo` 영역에 들어가며, GPL 전용 커널 함수 사용과 taint(커널이 "검증되지 않은 코드가 들어왔다"고 스스로 남기는 표시) 여부에 영향을 줍니다.
 
+#### 실습: hello 모듈 빌드·로드·언로드
+
+`kernel/phase1/hello/hello.c`와 `Makefile`. 로드·언로드 시 `hello: loaded`/`hello: unloaded`를 커널 로그에 남깁니다. 저장소에서 작성해 `scripts/sync-to-pi.ps1`로 Pi의 `~/Projects/EnviroBot/kernel/phase1/hello/`에 복사하고 Pi에서 빌드합니다.
+
+```
+Windows (저장소에서 작성) ── sync-to-pi.ps1 (tar → scp → 풀기) ──▶ Pi (make → insmod → dmesg → rmmod)
+```
+
+경고 없이 `hello.ko` 빌드, `modinfo`의 license·vermagic 확인, `insmod` 후 `lsmod`와 `dmesg`에서 로드 확인, `rmmod` 후 `dmesg`에서 언로드 확인.
+
+#### 실습: 빌드·로드 결과에서 읽은 것
+
+- `vermagic: 6.18.50+rpt-rpi-2712 SMP preempt mod_unload modversions aarch64`: 실행 중인 커널 버전과 같아야 로드됩니다. `mod_unload`는 언로드 지원, `modversions`는 커널 함수별 버전 검사(CRC) 사용을 뜻합니다. `SMP`는 여러 CPU 코어 지원, `preempt`는 커널 코드 실행 중에도 다른 작업으로 전환될 수 있는 설정, `aarch64`는 64비트 ARM입니다.
+- `lsmod`의 크기 49152바이트는 16KiB 페이지 3개입니다. 페이지는 커널이 메모리를 나눠 관리하는 최소 단위입니다. Pi 5용 `rpi-2712` 커널은 16KiB 페이지를 쓰므로 작은 모듈도 페이지 단위로 메모리를 차지합니다.
+- `loading out-of-tree module taints kernel`: 커널 소스 트리 밖에서 빌드한 모듈을 처음 로드할 때 남는 표시입니다. 커널에 taint 플래그 `O`가 붙지만 동작에는 영향이 없습니다. 서명 관련 메시지는 나오지 않았습니다.
+- 이미 제거한 모듈을 다시 `rmmod`하면 `Module hello is not currently loaded` 오류가 납니다. 제거가 완료되었다는 확인이 됩니다.
+
 ### 모듈 파라미터
 
 모듈을 다시 빌드하지 않고 로드할 때 값을 바꾸는 방법입니다. 프로그램의 명령줄 인자와 비슷합니다. `module_param(변수, 타입, 권한)`으로 전역 변수를 등록하면 `insmod hello.ko count=3`처럼 인자로 값을 넘길 수 있고, 커널이 init을 부르기 전에 변수에 값을 넣습니다.
@@ -135,6 +152,19 @@ exit 함수를 부르고 메모리를 해제합니다. `module_exit`이 없으�
 #### 바꾼 값은 init을 다시 부르지 않는다
 
 sysfs에서 값을 바꾸면 "변수 값"만 바뀝니다. init에서 이미 그 값으로 한 일(예: 인사를 3번 출력)은 다시 실행되지 않습니다. 실습에서 `count`를 5로 바꾼 뒤 `rmmod`의 exit 로그에 `count=5`가 나온 것은, exit이 그 변수를 **나중에 읽었기** 때문입니다.
+
+#### 실습: name과 count 파라미터
+
+`name`(문자열, `0444`)과 `count`(정수 1~5, `0644`)를 추가했습니다. init은 `count`가 범위를 벗어나면 `-EINVAL`로 로드를 거부하고, 아니면 인사를 `count`번 남깁니다. exit은 언로드 시점의 `name`·`count`를 남겨 sysfs로 바꾼 값을 확인합니다.
+
+- `insmod hello.ko name=Pi count=3` → `hello, Pi (1/3)`~`(3/3)` 세 줄, sysfs에서 `Pi`, `3`.
+- `echo 5 | sudo tee .../count` 후 sysfs 값 `5`, `rmmod` 때 `unloaded (name=Pi, count=5)`. 로드 후 바꾼 값이 변수에 반영되고 init은 다시 불리지 않음을 확인했습니다.
+- `insmod hello.ko count=9` → `insmod: ERROR: could not insert module hello.ko: Invalid parameters`, 커널 로그 `count must be 1-5, got 9`. init의 `-EINVAL`이 사용자 공간에 `Invalid parameters`(EINVAL의 문자열)로 전달됩니다.
+- 커널 로그는 `sudo dmesg` 대신 `journalctl -k -b`로도 읽을 수 있습니다(`-k` 커널 메시지만, `-b` 이번 부팅만).
+
+#### 오류가 사용자에게 전달되는 경로
+
+커널 코드는 오류를 음수(`-EINVAL` = -22)로 반환하고, 시스템 콜이 이를 사용자 공간에 넘기면 libc가 `errno = EINVAL`로 바꿔 둡니다. `insmod` 같은 프로그램은 그 errno를 사람이 읽을 문자열로 바꿔 출력합니다. Phase 2의 드라이버 오류도 같은 경로로 전달됩니다.
 
 ### Kbuild로 빌드하는 이유
 
@@ -152,13 +182,6 @@ sysfs에서 값을 바꾸면 "변수 값"만 바뀝니다. init에서 이미 그
 4. 커널과 같은 옵션으로 컴파일하고, vermagic과 CRC 정보를 넣어 `hello.ko`를 만듭니다.
 
 그래서 Makefile 안에 "사람이 make할 때 쓰는 부분"과 "Kbuild가 읽는 부분"이 함께 들어 있습니다.
-
-### 빌드·로드 결과에서 읽은 것
-
-- `vermagic: 6.18.50+rpt-rpi-2712 SMP preempt mod_unload modversions aarch64`: 실행 중인 커널 버전과 같아야 로드됩니다. `mod_unload`는 언로드 지원, `modversions`는 커널 함수별 버전 검사(CRC) 사용을 뜻합니다. `SMP`는 여러 CPU 코어 지원, `preempt`는 커널 코드 실행 중에도 다른 작업으로 전환될 수 있는 설정, `aarch64`는 64비트 ARM입니다.
-- `lsmod`의 크기 49152바이트는 16KiB 페이지 3개입니다. 페이지는 커널이 메모리를 나눠 관리하는 최소 단위입니다. Pi 5용 `rpi-2712` 커널은 16KiB 페이지를 쓰므로 작은 모듈도 페이지 단위로 메모리를 차지합니다.
-- `loading out-of-tree module taints kernel`: 커널 소스 트리 밖에서 빌드한 모듈을 처음 로드할 때 남는 표시입니다. 커널에 taint 플래그 `O`가 붙지만 동작에는 영향이 없습니다. 서명 관련 메시지는 나오지 않았습니다.
-- 이미 제거한 모듈을 다시 `rmmod`하면 `Module hello is not currently loaded` 오류가 납니다. 제거가 완료되었다는 확인이 됩니다.
 
 ### 빌드 실패와 버전 불일치
 
@@ -186,32 +209,7 @@ vermagic은 모듈이 어떤 커널용인지 적은 문자열입니다. `CONFIG_
 
 그래서 버전 숫자만 다른 `.ko`가 로드되었다고 해서 다른 커널용 `.ko`를 써도 된다는 뜻은 아닙니다. CRC가 잡지 못하는 차이(설정, 동작 의미)도 있으므로, 대상 커널에 맞춰 다시 빌드한다는 원칙은 그대로입니다. 이 원칙은 Phase 4.2에서 Pi OS용 드라이버를 AOSP 커널로 옮길 때 그대로 적용됩니다.
 
-## 구현 내용
-
-### 1.1 Hello Kernel Module (기본형)
-
-`kernel/phase1/hello/hello.c`와 `Makefile`. 로드·언로드 시 `hello: loaded`/`hello: unloaded`를 커널 로그에 남깁니다. 저장소에서 작성해 `scripts/sync-to-pi.ps1`로 Pi의 `~/Projects/EnviroBot/kernel/phase1/hello/`에 복사하고 Pi에서 빌드합니다.
-
-```
-Windows (저장소에서 작성) ── sync-to-pi.ps1 (tar → scp → 풀기) ──▶ Pi (make → insmod → dmesg → rmmod)
-```
-
-경고 없이 `hello.ko` 빌드, `modinfo`의 license·vermagic 확인, `insmod` 후 `lsmod`와 `dmesg`에서 로드 확인, `rmmod` 후 `dmesg`에서 언로드 확인.
-
-### 1.1 Hello Kernel Module (모듈 파라미터)
-
-`name`(문자열, `0444`)과 `count`(정수 1~5, `0644`)를 추가했습니다. init은 `count`가 범위를 벗어나면 `-EINVAL`로 로드를 거부하고, 아니면 인사를 `count`번 남깁니다. exit은 언로드 시점의 `name`·`count`를 남겨 sysfs로 바꾼 값을 확인합니다.
-
-- `insmod hello.ko name=Pi count=3` → `hello, Pi (1/3)`~`(3/3)` 세 줄, sysfs에서 `Pi`, `3`.
-- `echo 5 | sudo tee .../count` 후 sysfs 값 `5`, `rmmod` 때 `unloaded (name=Pi, count=5)`. 로드 후 바꾼 값이 변수에 반영되고 init은 다시 불리지 않음을 확인했습니다.
-- `insmod hello.ko count=9` → `insmod: ERROR: could not insert module hello.ko: Invalid parameters`, 커널 로그 `count must be 1-5, got 9`. init의 `-EINVAL`이 사용자 공간에 `Invalid parameters`(EINVAL의 문자열)로 전달됩니다.
-- 커널 로그는 `sudo dmesg` 대신 `journalctl -k -b`로도 읽을 수 있습니다(`-k` 커널 메시지만, `-b` 이번 부팅만).
-
-#### 오류가 사용자에게 전달되는 경로
-
-커널 코드는 오류를 음수(`-EINVAL` = -22)로 반환하고, 시스템 콜이 이를 사용자 공간에 넘기면 libc가 `errno = EINVAL`로 바꿔 둡니다. `insmod` 같은 프로그램은 그 errno를 사람이 읽을 문자열로 바꿔 출력합니다. Phase 2의 드라이버 오류도 같은 경로로 전달됩니다.
-
-### 1.1 빌드 실패와 버전 불일치 재현
+#### 실습: 세 가지 실패 재현
 
 원본 소스는 건드리지 않고 `/tmp`의 복사본으로 실패를 만들었습니다.
 
