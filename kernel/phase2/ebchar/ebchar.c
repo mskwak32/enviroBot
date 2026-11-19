@@ -2,7 +2,7 @@
 /**
  * EnviroBot Phase 2.1 학습용 문자 장치 드라이버
  * 장치 번호 할당, cdev 등록, /dev 노드 자동 생성
- * 커널 버퍼 하나를 read/write로 주고받는다
+ * 커널 버퍼 하나를 read/write로 주고받고, ioctl로 길이를 조회·조정한다
  */
 
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
@@ -16,6 +16,8 @@
 #include <linux/mutex.h>
 #include <linux/printk.h>
 #include <linux/uaccess.h>
+
+#include "ebchar_ioctl.h"
 
 #define EBCHAR_NAME     "ebchar"
 #define EBCHAR_BUF_SIZE 256
@@ -110,12 +112,57 @@ static int ebchar_release(struct inode *inode, struct file *file) {
     return 0;
 }
 
+static long ebchar_ioctl(struct file *file, unsigned int cmd, unsigned long arg) {
+    /* arg는 명령에 따라 정수일 수도 있어 unsigned long으로 오고, 여기서는 사용자 주소로 쓴다 */
+    void __user *uarg = (void __user *)arg;
+    __u32 val;
+    long ret = 0;
+
+    /* 다른 장치용 명령이 잘못 들어오면 바로 거절한다 */
+    if (_IOC_TYPE(cmd) != EBCHAR_IOC_MAGIC)
+        return -ENOTTY;
+
+    if (mutex_lock_interruptible(&ebchar_lock))
+        return -ERESTARTSYS;
+
+    switch (cmd) {
+    case EBCHAR_IOC_CLEAR:
+        ebchar_len = 0;
+        break;
+    case EBCHAR_IOC_GET_LEN:
+        val = ebchar_len;
+        if (copy_to_user(uarg, &val, sizeof(val)))
+            ret = -EFAULT;
+        break;
+    case EBCHAR_IOC_SET_LEN:
+        if (copy_from_user(&val, uarg, sizeof(val))) {
+            ret = -EFAULT;
+            break;
+        }
+        /* 늘리기를 허용하면 쓰지 않은 바이트가 데이터로 보이므로 줄이기만 허용한다 */
+        if (val > ebchar_len) {
+            ret = -EINVAL;
+            break;
+        }
+        ebchar_len = val;
+        break;
+    default:
+        /* 이 장치에 없는 명령 */
+        ret = -ENOTTY;
+    }
+
+    mutex_unlock(&ebchar_lock);
+    pr_info("ioctl: nr=%u ret=%ld\n", _IOC_NR(cmd), ret);
+    return ret;
+}
+
 static const struct file_operations ebchar_fops = {
-    .owner   = THIS_MODULE,
-    .open    = ebchar_open,
-    .release = ebchar_release,
-    .read    = ebchar_read,
-    .write   = ebchar_write,
+    .owner          = THIS_MODULE,
+    .open           = ebchar_open,
+    .release        = ebchar_release,
+    .read           = ebchar_read,
+    .write          = ebchar_write,
+    .unlocked_ioctl = ebchar_ioctl,
 };
 
 static int __init ebchar_init(void) {

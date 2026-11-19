@@ -4,8 +4,8 @@
 
 ## 1. 현재 상태
 
-- 단계: Phase 2.1 Character Device 진행 중. `kernel/phase2/ebchar/`의 장치 등록, open/release, read/write(256바이트 버퍼, f_pos·EOF, 부분 쓰기·ENOSPC, O_TRUNC·O_APPEND, mutex)를 보드에서 확인했습니다. 남은 항목은 ioctl, sysfs·디바이스 모델입니다.
-- 다음 작업: **단계 D — `ebchar`에 작은 ioctl 계약(명령 번호 규칙, 잘못된 명령·값의 오류 반환)을 추가하고 제거 시 자원 해제를 확인합니다.**
+- 단계: Phase 2.1 Character Device 진행 중. `kernel/phase2/ebchar/`의 장치 등록, open/release, read/write, ioctl(CLEAR·GET_LEN·SET_LEN, `EINVAL`·`ENOTTY`)과 제거 시 해제를 보드에서 확인했습니다. 남은 항목은 VFS→드라이버 호출 흐름 설명, sysfs·디바이스 모델입니다.
+- 다음 작업: **단계 E — sysfs와 디바이스 모델(device/driver/bus)을 관찰하고, `ebchar`에 작은 sysfs 속성을 노출합니다. 이어서 VFS→드라이버 호출 흐름을 사용자가 설명합니다.**
 - 미해결: SD 카드 백업·복구 절차, 실제 보유 부품 목록(Phase 3 전까지).
 - 결정: Phase 1~3은 Pi에서 직접 빌드합니다. 커널 실습 소스는 저장소 `kernel/` 아래에서 관리하고 `scripts/sync-to-pi.ps1`로 Pi의 `~/Projects/EnviroBot/kernel/`에 같은 구조로 복사해 빌드합니다. AOSP 빌드는 Phase 4.1에서 WSL을 구성하고 배포판 가상 디스크를 E:에 둡니다. Ubuntu 직접 설치는 WSL로 막힐 때 재검토합니다.
 - 참고: 로드맵 요약은 Notion(Study note / EnviroBot / 프로젝트 개요와 단계별 로드맵)에 있습니다.
@@ -49,7 +49,7 @@
 #### 2.1 Character Device
 
 - [x] 장치 등록과 file_operations, open/read/write를 구현·확인했습니다. (사용자 제공 2026-11-19, `docs/learning/2-Linux-디바이스-드라이버-기초.md`)
-- [ ] ioctl, 잘못된 입력, 자원 해제를 확인했습니다.
+- [x] ioctl, 잘못된 입력, 자원 해제를 확인했습니다. (사용자 제공 2026-11-19, `docs/learning/2-Linux-디바이스-드라이버-기초.md`)
 - [ ] 사용자 프로그램과 VFS→드라이버 호출 흐름을 설명했습니다.
 - [ ] sysfs·디바이스 모델(device/driver/bus)·장치 노드의 차이를 설명하고 속성을 확인했습니다.
 
