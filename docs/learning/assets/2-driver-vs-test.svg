@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
+    .t { font-size: 20px; font-weight: bold; }
+    .h { font-size: 14px; font-weight: bold; }
+    .s { font-size: 13px; }
+    .l { font-size: 12px; fill: #555; }
+    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 13px; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#ffffff"/>
+  <text x="20" y="32" class="t">드라이버와 시험 프로그램 — 따로 빌드되고, /dev/ebchar0으로 만난다</text>
+
+  <!-- 왼쪽: 드라이버 -->
+  <text x="20" y="66" class="h">드라이버 (커널 쪽)</text>
+  <rect x="20" y="78" width="200" height="50" rx="6" fill="#fdeee6" stroke="#c0603a"/>
+  <text x="34" y="108" class="m">ebchar.c</text>
+  <rect x="20" y="158" width="200" height="66" rx="6" fill="#ffffff" stroke="#c0603a"/>
+  <text x="34" y="182" class="m">make</text>
+  <text x="34" y="202" class="l">Kbuild가 커널 헤더·옵션으로</text>
+  <text x="34" y="218" class="l">gcc를 부른다</text>
+  <rect x="20" y="254" width="200" height="50" rx="6" fill="#fdeee6" stroke="#c0603a"/>
+  <text x="34" y="284" class="m">ebchar.ko (모듈)</text>
+  <rect x="20" y="334" width="200" height="50" rx="6" fill="#ffffff" stroke="#c0603a"/>
+  <text x="34" y="364" class="m">sudo insmod ebchar.ko</text>
+  <line x1="120" y1="128" x2="120" y2="154" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="120" y1="224" x2="120" y2="250" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="120" y1="304" x2="120" y2="330" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- 오른쪽: 시험 프로그램 -->
+  <text x="780" y="66" class="h">시험 프로그램 (사용자 쪽)</text>
+  <rect x="780" y="78" width="200" height="50" rx="6" fill="#e8f1fb" stroke="#4a7bb7"/>
+  <text x="794" y="108" class="m">user/ebchar_test.c</text>
+  <rect x="780" y="158" width="200" height="66" rx="6" fill="#ffffff" stroke="#4a7bb7"/>
+  <text x="794" y="182" class="m">gcc -o ...</text>
+  <text x="794" y="202" class="l">일반 C 프로그램처럼</text>
+  <text x="794" y="218" class="l">glibc 헤더로 빌드</text>
+  <rect x="780" y="254" width="200" height="50" rx="6" fill="#e8f1fb" stroke="#4a7bb7"/>
+  <text x="794" y="284" class="m">ebchar_test (실행 파일)</text>
+  <rect x="780" y="334" width="200" height="50" rx="6" fill="#ffffff" stroke="#4a7bb7"/>
+  <text x="794" y="364" class="m">sudo ./ebchar_test</text>
+  <line x1="880" y1="128" x2="880" y2="154" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="880" y1="224" x2="880" y2="250" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="880" y1="304" x2="880" y2="330" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- 가운데: 실행 중 -->
+  <rect x="270" y="60" width="460" height="330" rx="8" fill="#f8f8f8" stroke="#999" stroke-dasharray="5,3"/>
+  <text x="286" y="84" class="h">실행할 때 만나는 곳</text>
+
+  <rect x="290" y="100" width="420" height="70" rx="6" fill="#e8f1fb" stroke="#4a7bb7"/>
+  <text x="304" y="124" class="h">ebchar_test 프로세스 (사용자 공간)</text>
+  <text x="304" y="146" class="m">write(wfd, "hello", 5)  read(rfd, buf, 64)</text>
+  <text x="304" y="163" class="l">반환값을 check()가 기대값과 비교 → [ OK ] / [FAIL]</text>
+
+  <line x1="420" y1="170" x2="420" y2="206" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="430" y="192" class="l">시스템 콜</text>
+  <line x1="580" y1="206" x2="580" y2="174" stroke="#333" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a)"/>
+  <text x="590" y="192" class="l">반환값 (5, 0, 256, -1)</text>
+
+  <rect x="290" y="210" width="420" height="40" rx="6" fill="#fff7e0" stroke="#c79a1e"/>
+  <text x="304" y="235" class="s">/dev/ebchar0 → VFS → cdev (509:0)</text>
+
+  <line x1="500" y1="250" x2="500" y2="280" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="290" y="284" width="420" height="88" rx="6" fill="#fdeee6" stroke="#c0603a"/>
+  <text x="304" y="308" class="h">ebchar 모듈 (커널 공간)</text>
+  <text x="304" y="330" class="m">ebchar_write() → copy_from_user</text>
+  <text x="304" y="350" class="m">ebchar_read()  → copy_to_user</text>
+  <text x="304" y="366" class="l">로그는 dmesg로 본다</text>
+
+  <line x1="220" y1="359" x2="286" y2="330" stroke="#c0603a" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="226" y="404" class="l">커널에 올라감</text>
+  <line x1="780" y1="359" x2="714" y2="135" stroke="#4a7bb7" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="790" y="404" class="l">프로세스로 실행됨</text>
+
+  <!-- 하단 설명 -->
+  <line x1="20" y1="428" x2="980" y2="428" stroke="#ccc"/>
+  <text x="20" y="454" class="s">· 두 프로그램은 서로의 코드를 모른다. 시험 프로그램은 ebchar.c를 include하지도, 링크하지도 않는다.</text>
+  <text x="20" y="478" class="s">· 시험 프로그램이 아는 것은 /dev/ebchar0이라는 이름과 open/read/write뿐이다. cat, tee와 같은 위치에 있다.</text>
+  <text x="20" y="502" class="s">· 그래서 시험 결과(반환값)는 커널에 올라간 ebchar 모듈이 돌려준 값이다. 모듈을 내리면 시험 프로그램의 open부터 실패한다.</text>
+  <text x="20" y="526" class="s">· 둘 다 결국 gcc로 컴파일되지만, 드라이버는 Kbuild가 커널용 옵션으로, 시험 프로그램은 일반 프로그램 옵션으로 빌드한다.</text>
+</svg>

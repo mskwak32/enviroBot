@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
+    .t { font-size: 20px; font-weight: bold; }
+    .h { font-size: 14px; font-weight: bold; }
+    .s { font-size: 13px; }
+    .l { font-size: 12px; fill: #555; }
+    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 12px; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#ffffff"/>
+  <text x="20" y="32" class="t">copy_to_user가 잠들 수 있는 이유와 잠금 고르기</text>
+
+  <text x="20" y="66" class="h">1. 사용자 버퍼에 복사하다가 페이지 폴트가 나면</text>
+  <rect x="20" y="80" width="180" height="96" rx="6" fill="#e8f1fb" stroke="#4a7bb7"/>
+  <text x="32" y="104" class="h">① 복사 시작</text>
+  <text x="32" y="126" class="s">copy_to_user가</text>
+  <text x="32" y="146" class="s">사용자 버퍼에 쓴다</text>
+  <rect x="215" y="80" width="180" height="96" rx="6" fill="#fff7e0" stroke="#c79a1e"/>
+  <text x="227" y="104" class="h">② 페이지가 RAM에 없음</text>
+  <text x="227" y="126" class="s">malloc만 하고 아직 안 쓴</text>
+  <text x="227" y="146" class="s">버퍼, 스왑으로 밀려난</text>
+  <text x="227" y="166" class="s">메모리 등</text>
+  <rect x="410" y="80" width="180" height="96" rx="6" fill="#fdeee6" stroke="#c0603a"/>
+  <text x="422" y="104" class="h">③ 페이지 폴트</text>
+  <text x="422" y="126" class="s">CPU가 커널에 알림</text>
+  <text x="422" y="146" class="s">→ 커널이 페이지 준비</text>
+  <text x="422" y="166" class="s">(할당, 디스크 읽기)</text>
+  <rect x="605" y="80" width="180" height="96" rx="6" fill="#ede3f5" stroke="#7d58a0"/>
+  <text x="617" y="104" class="h">④ 잠든다 (sleep)</text>
+  <text x="617" y="126" class="s">디스크를 기다리는 동안</text>
+  <text x="617" y="146" class="s">CPU를 다른 작업에</text>
+  <text x="617" y="166" class="s">넘기고 대기</text>
+  <rect x="800" y="80" width="180" height="96" rx="6" fill="#e7f5e9" stroke="#3c8d4f"/>
+  <text x="812" y="104" class="h">⑤ 깨어나 계속</text>
+  <text x="812" y="126" class="s">페이지가 준비되면</text>
+  <text x="812" y="146" class="s">스케줄러가 깨워</text>
+  <text x="812" y="166" class="s">복사를 이어 간다</text>
+  <line x1="200" y1="128" x2="211" y2="128" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="395" y1="128" x2="406" y2="128" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="590" y1="128" x2="601" y2="128" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="785" y1="128" x2="796" y2="128" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="20" y="200" class="l">→ copy_to_user/copy_from_user를 부르는 동안에는 언제든 잠들 수 있다고 보고 코드를 짠다.</text>
+
+  <text x="20" y="240" class="h">2. 그래서 이 잠금을 잡은 채로 잠들어도 되는가?</text>
+
+  <rect x="20" y="254" width="470" height="230" rx="8" fill="#fbe9e9" stroke="#c0504d" stroke-width="1.5"/>
+  <text x="36" y="280" class="h">spinlock — 잡은 채로 잠들면 안 된다</text>
+  <text x="36" y="306" class="s">· 기다리는 쪽: 제자리에서 "풀렸나?"를 계속 확인 (바쁜 대기)</text>
+  <text x="36" y="328" class="s">· 잡은 쪽이 잠들면 기다리는 CPU는 그동안 헛돌기만 한다</text>
+  <text x="36" y="350" class="s">· 같은 CPU에서 기다리면 아무도 풀 수 없다 → 교착(deadlock)</text>
+  <text x="36" y="372" class="s">· 커널이 감지하면 경고를 남긴다:</text>
+  <text x="48" y="392" class="m">BUG: scheduling while atomic</text>
+  <text x="36" y="420" class="s">· 쓰는 곳: 인터럽트 처리처럼 잠들 수 없는 곳</text>
+  <text x="48" y="440" class="s">(Phase 3.2 GPIO 버튼 IRQ에서 다시 만난다)</text>
+  <text x="36" y="468" class="l">비유: 문 앞에 서서 계속 노크하며 기다리기</text>
+
+  <rect x="510" y="254" width="470" height="230" rx="8" fill="#e7f5e9" stroke="#3c8d4f" stroke-width="1.5"/>
+  <text x="526" y="280" class="h">mutex — 잡은 채로 잠들어도 된다</text>
+  <text x="526" y="306" class="s">· 기다리는 쪽: 스스로 잠들어 차례를 기다림</text>
+  <text x="526" y="328" class="s">· 잡은 쪽이 잠들어도, 기다리는 쪽은 CPU를 쓰지 않는다</text>
+  <text x="526" y="350" class="s">· 풀리면 커널이 기다리던 쪽을 깨운다</text>
+  <text x="526" y="372" class="s">· 잡은 채로 copy_to_user를 불러도 안전하다</text>
+  <text x="526" y="420" class="s">· 쓰는 곳: 시스템 콜 처리처럼 잠들어도 되는 곳</text>
+  <text x="538" y="440" class="s">(ebchar의 open/read/write)</text>
+  <text x="526" y="468" class="l">비유: 번호표를 받고 대기실에서 호출 기다리기</text>
+
+  <text x="20" y="516" class="s">ebchar는 버퍼를 잠근 상태에서 copy_to_user/copy_from_user를 부르므로, 잠들 수 있는 mutex를 쓴다.</text>
+  <text x="20" y="540" class="l">"잠든다" = 현재 작업이 CPU를 내려놓고 어떤 일이 끝나기를 기다리는 상태. 그동안 CPU는 다른 작업을 실행한다.</text>
+</svg>

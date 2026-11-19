@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
+    .t { font-size: 20px; font-weight: bold; }
+    .h { font-size: 14px; font-weight: bold; }
+    .s { font-size: 13px; }
+    .l { font-size: 12px; fill: #555; }
+    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 13px; }
+    .c { font-family: Consolas, 'D2Coding', monospace; font-size: 15px; font-weight: bold; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="#ffffff"/>
+  <text x="20" y="32" class="t">ebchar의 read/write — 커널 버퍼 하나와 열기마다 다른 읽기 위치</text>
+
+  <!-- 영역 -->
+  <rect x="10" y="48" width="980" height="92" fill="#eaf2fb"/>
+  <text x="975" y="66" class="l" text-anchor="end">사용자 공간</text>
+  <rect x="10" y="150" width="980" height="210" fill="#fdf3ea"/>
+  <text x="975" y="168" class="l" text-anchor="end">커널 공간</text>
+
+  <!-- 사용자 버퍼 -->
+  <rect x="40" y="66" width="250" height="60" rx="6" fill="#ffffff" stroke="#4a7bb7"/>
+  <text x="54" y="90" class="h">프로그램 A의 버퍼</text>
+  <text x="54" y="112" class="m">write(wfd, "hello", 5)</text>
+  <rect x="560" y="66" width="250" height="60" rx="6" fill="#ffffff" stroke="#4a7bb7"/>
+  <text x="574" y="90" class="h">프로그램 B의 버퍼</text>
+  <text x="574" y="112" class="m">read(rfd, buf, 64)</text>
+
+  <!-- 복사 화살표 -->
+  <line x1="165" y1="126" x2="165" y2="222" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="175" y="180" class="m">copy_from_user</text>
+  <line x1="685" y1="222" x2="685" y2="130" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="695" y="180" class="m">copy_to_user</text>
+
+  <!-- 커널 버퍼 -->
+  <text x="330" y="214" class="h">ebchar_buf[256] (모든 open이 공유)</text>
+  <g>
+    <rect x="40" y="226" width="44" height="40" fill="#cfe8d4" stroke="#3c8d4f"/><text x="62" y="252" class="c" text-anchor="middle">h</text>
+    <rect x="84" y="226" width="44" height="40" fill="#cfe8d4" stroke="#3c8d4f"/><text x="106" y="252" class="c" text-anchor="middle">e</text>
+    <rect x="128" y="226" width="44" height="40" fill="#cfe8d4" stroke="#3c8d4f"/><text x="150" y="252" class="c" text-anchor="middle">l</text>
+    <rect x="172" y="226" width="44" height="40" fill="#cfe8d4" stroke="#3c8d4f"/><text x="194" y="252" class="c" text-anchor="middle">l</text>
+    <rect x="216" y="226" width="44" height="40" fill="#cfe8d4" stroke="#3c8d4f"/><text x="238" y="252" class="c" text-anchor="middle">o</text>
+    <rect x="260" y="226" width="700" height="40" fill="#f4f4f4" stroke="#999"/>
+    <text x="610" y="252" class="s" text-anchor="middle">빈 공간 (251바이트)</text>
+  </g>
+  <text x="958" y="286" class="l" text-anchor="end">끝 = 256</text>
+  <text x="270" y="306" class="m">ebchar_len = 5  (유효한 데이터 길이)</text>
+
+  <!-- f_pos -->
+  <line x1="260" y1="318" x2="260" y2="270" stroke="#c0603a" stroke-width="2" marker-end="url(#a)"/>
+  <text x="270" y="336" class="s">A의 f_pos = 5 (쓴 만큼 이동)</text>
+  <line x1="40" y1="318" x2="40" y2="270" stroke="#4a7bb7" stroke-width="2" marker-end="url(#a)"/>
+  <text x="48" y="352" class="s">B의 f_pos = 0 (새로 열었으므로 처음)</text>
+
+  <!-- 경우 -->
+  <text x="20" y="392" class="h">read와 write가 돌려주는 값</text>
+  <rect x="20" y="404" width="310" height="140" rx="8" fill="#e7f5e9" stroke="#3c8d4f"/>
+  <text x="34" y="428" class="h">read, f_pos &lt; len</text>
+  <text x="34" y="452" class="s">min(요청, len − f_pos)만큼 복사</text>
+  <text x="34" y="474" class="s">f_pos를 그만큼 옮기고</text>
+  <text x="34" y="496" class="s">복사한 바이트 수를 반환</text>
+  <text x="34" y="526" class="m">B: read → 5</text>
+
+  <rect x="345" y="404" width="310" height="140" rx="8" fill="#fff7e0" stroke="#c79a1e"/>
+  <text x="359" y="428" class="h">read, f_pos ≥ len</text>
+  <text x="359" y="452" class="s">0을 반환 = EOF (파일 끝)</text>
+  <text x="359" y="474" class="s">cat은 0을 받아야 멈춘다</text>
+  <text x="359" y="496" class="s">계속 5를 주면 끝없이 출력</text>
+  <text x="359" y="526" class="m">B: 다시 read → 0</text>
+
+  <rect x="670" y="404" width="310" height="140" rx="8" fill="#fbe9e9" stroke="#c0504d"/>
+  <text x="684" y="428" class="h">write가 버퍼를 넘칠 때</text>
+  <text x="684" y="452" class="s">남은 공간만큼만 받는다 (부분 쓰기)</text>
+  <text x="684" y="474" class="s">가득 찬 뒤의 write → ENOSPC</text>
+  <text x="684" y="496" class="s">남는 바이트는 호출자가 다시 쓴다</text>
+  <text x="684" y="526" class="m">300바이트 → 256, 다음 → -1</text>
+</svg>

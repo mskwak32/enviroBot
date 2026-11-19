@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0
 /**
  * EnviroBot Phase 2.1 학습용 문자 장치 드라이버
- * 장치 번호 할당, cdev 등록, /dev 노드 자동 생성, open/release 로그
+ * 장치 번호 할당, cdev 등록, /dev 노드 자동 생성
+ * 커널 버퍼 하나를 read/write로 주고받는다
  */
 
 #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
@@ -10,19 +11,97 @@
 #include <linux/device.h>
 #include <linux/fs.h>
 #include <linux/init.h>
+#include <linux/minmax.h>
 #include <linux/module.h>
+#include <linux/mutex.h>
 #include <linux/printk.h>
+#include <linux/uaccess.h>
 
-#define EBCHAR_NAME "ebchar"
+#define EBCHAR_NAME     "ebchar"
+#define EBCHAR_BUF_SIZE 256
 
 static dev_t ebchar_devt;
 static struct cdev ebchar_cdev;
 static struct class *ebchar_class;
 
+/* 모든 open이 같은 버퍼를 공유한다. 내용은 모듈이 내려갈 때까지 남는다 */
+static char ebchar_buf[EBCHAR_BUF_SIZE];
+static size_t ebchar_len;           /* 버퍼에서 유효한 데이터 길이 */
+static DEFINE_MUTEX(ebchar_lock);   /* buf와 len을 함께 보호한다 */
+
 static int ebchar_open(struct inode *inode, struct file *file) {
     /* 같은 노드면 번호는 같고, file 주소는 open마다 다르다 */
     pr_info("open: dev=%u:%u file=%p\n", imajor(inode), iminor(inode), file);
+
+    /* 셸의 > 처럼 O_TRUNC로 쓰기용으로 열면 기존 내용을 비운다 */
+    if ((file->f_flags & O_ACCMODE) != O_RDONLY && (file->f_flags & O_TRUNC)) {
+        if (mutex_lock_interruptible(&ebchar_lock))
+            return -ERESTARTSYS;
+        ebchar_len = 0;
+        mutex_unlock(&ebchar_lock);
+    }
     return 0;
+}
+
+static ssize_t ebchar_read(struct file *file, char __user *ubuf,
+                           size_t count, loff_t *ppos) {
+    size_t req = count;
+    ssize_t ret;
+
+    if (mutex_lock_interruptible(&ebchar_lock))
+        return -ERESTARTSYS;
+
+    /* 데이터 끝이면 0을 돌려 EOF를 알린다. 이게 없으면 cat이 끝나지 않는다 */
+    if (*ppos >= (loff_t)ebchar_len) {
+        ret = 0;
+        goto out;
+    }
+
+    count = min_t(size_t, count, ebchar_len - *ppos);
+    /* 사용자 주소에 직접 쓰지 않는다. 주소가 잘못되면 복사만 실패한다 */
+    if (copy_to_user(ubuf, ebchar_buf + *ppos, count)) {
+        ret = -EFAULT;
+        goto out;
+    }
+    *ppos += count;
+    ret = count;
+out:
+    mutex_unlock(&ebchar_lock);
+    pr_info("read: req=%zu pos=%lld ret=%zd\n", req, *ppos, ret);
+    return ret;
+}
+
+static ssize_t ebchar_write(struct file *file, const char __user *ubuf,
+                            size_t count, loff_t *ppos) {
+    size_t req = count;
+    ssize_t ret;
+
+    if (mutex_lock_interruptible(&ebchar_lock))
+        return -ERESTARTSYS;
+
+    /* 셸의 >> 처럼 O_APPEND로 열었으면 데이터 끝에 이어 쓴다 */
+    if (file->f_flags & O_APPEND)
+        *ppos = ebchar_len;
+
+    if (*ppos >= EBCHAR_BUF_SIZE) {
+        ret = -ENOSPC;
+        goto out;
+    }
+
+    /* 남은 공간만큼만 받는다(부분 쓰기). 나머지는 호출자가 다시 써야 한다 */
+    count = min_t(size_t, count, EBCHAR_BUF_SIZE - *ppos);
+    if (copy_from_user(ebchar_buf + *ppos, ubuf, count)) {
+        ret = -EFAULT;
+        goto out;
+    }
+    *ppos += count;
+    if (*ppos > (loff_t)ebchar_len)
+        ebchar_len = *ppos;
+    ret = count;
+out:
+    mutex_unlock(&ebchar_lock);
+    pr_info("write: req=%zu pos=%lld ret=%zd\n", req, *ppos, ret);
+    return ret;
 }
 
 static int ebchar_release(struct inode *inode, struct file *file) {
@@ -31,11 +110,12 @@ static int ebchar_release(struct inode *inode, struct file *file) {
     return 0;
 }
 
-/* read/write는 아직 없다. VFS가 -EINVAL로 거절한다 */
 static const struct file_operations ebchar_fops = {
     .owner   = THIS_MODULE,
     .open    = ebchar_open,
     .release = ebchar_release,
+    .read    = ebchar_read,
+    .write   = ebchar_write,
 };
 
 static int __init ebchar_init(void) {
