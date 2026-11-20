@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
+    .t { font-size: 20px; font-weight: bold; }
+    .h { font-size: 15px; font-weight: bold; }
+    .hs { font-size: 14px; font-weight: bold; }
+    .s { font-size: 13px; }
+    .l { font-size: 12px; fill: #555; }
+    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 12px; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="640" fill="#ffffff"/>
+  <text x="20" y="32" class="t">장치, 드라이버, 버스, 모듈 — 각자 맡은 역할</text>
+
+  <!-- 네 역할 카드 -->
+  <rect x="20" y="52" width="230" height="180" rx="8" fill="#fff7e0" stroke="#c79a1e" stroke-width="1.5"/>
+  <text x="34" y="78" class="h">장치 (device)</text>
+  <text x="34" y="98" class="m">struct device</text>
+  <text x="34" y="126" class="s">커널 명부에 있는</text>
+  <text x="34" y="146" class="s">장치 카드 한 장</text>
+  <text x="34" y="174" class="l">"이런 장치가 여기 있다"</text>
+  <text x="34" y="198" class="l">예: I2C 1번 버스,</text>
+  <text x="34" y="216" class="l">주소 0x76의 센서</text>
+
+  <rect x="266" y="52" width="230" height="180" rx="8" fill="#fdeee6" stroke="#c0603a" stroke-width="1.5"/>
+  <text x="280" y="78" class="h">드라이버 (driver)</text>
+  <text x="280" y="98" class="m">struct device_driver</text>
+  <text x="280" y="126" class="s">그 장치를 다룰 줄 아는</text>
+  <text x="280" y="146" class="s">기술자</text>
+  <text x="280" y="174" class="l">"나는 이런 장치를 다룬다"</text>
+  <text x="280" y="198" class="l">예: compatible이 X인</text>
+  <text x="280" y="216" class="l">센서를 다루는 코드</text>
+
+  <rect x="512" y="52" width="230" height="180" rx="8" fill="#e8f1fb" stroke="#4a7bb7" stroke-width="1.5"/>
+  <text x="526" y="78" class="h">버스 (bus)</text>
+  <text x="526" y="98" class="m">struct bus_type</text>
+  <text x="526" y="126" class="s">카드와 기술자를</text>
+  <text x="526" y="146" class="s">짝지어 주는 중개소</text>
+  <text x="526" y="174" class="l">"이 장치는 이 기술자가 맡아라"</text>
+  <text x="526" y="198" class="l">예: platform, i2c,</text>
+  <text x="526" y="216" class="l">spi, usb</text>
+
+  <rect x="758" y="52" width="222" height="180" rx="8" fill="#e7f5e9" stroke="#3c8d4f" stroke-width="1.5"/>
+  <text x="772" y="78" class="h">커널 모듈 (module)</text>
+  <text x="772" y="98" class="m">*.ko 파일</text>
+  <text x="772" y="126" class="s">코드를 나중에 실어 오는</text>
+  <text x="772" y="146" class="s">운반 상자</text>
+  <text x="772" y="174" class="l">드라이버를 담는 경우가 많지만</text>
+  <text x="772" y="198" class="l">hello처럼 아무 장치도</text>
+  <text x="772" y="216" class="l">다루지 않을 수도 있다</text>
+
+  <!-- 버스 매칭 흐름 -->
+  <text x="20" y="270" class="h">Phase 3 센서에서 일어날 일: 버스가 장치와 드라이버를 짝지어 준다</text>
+
+  <rect x="20" y="286" width="300" height="62" rx="6" fill="#fff7e0" stroke="#c79a1e"/>
+  <text x="32" y="310" class="hs">① Device Tree에 적힌 센서 정보</text>
+  <text x="32" y="332" class="m">i2c1, 0x76, compatible="..."</text>
+  <rect x="360" y="286" width="250" height="62" rx="6" fill="#ffffff" stroke="#c79a1e"/>
+  <text x="372" y="310" class="hs">i2c 버스에 장치 카드 등록</text>
+  <text x="372" y="332" class="l">부팅할 때 커널이 만든다</text>
+
+  <rect x="20" y="370" width="300" height="62" rx="6" fill="#e7f5e9" stroke="#3c8d4f"/>
+  <text x="32" y="394" class="hs">② insmod 센서.ko → module_init</text>
+  <text x="32" y="416" class="s">"compatible이 ...인 장치를 다룬다"</text>
+  <rect x="360" y="370" width="250" height="62" rx="6" fill="#ffffff" stroke="#c0603a"/>
+  <text x="372" y="394" class="hs">i2c 버스에 드라이버 등록</text>
+  <text x="372" y="416" class="m">i2c_add_driver()</text>
+
+  <line x1="320" y1="317" x2="356" y2="317" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="320" y1="401" x2="356" y2="401" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <rect x="650" y="300" width="330" height="118" rx="8" fill="#e8f1fb" stroke="#4a7bb7" stroke-width="1.5"/>
+  <text x="664" y="324" class="hs">③ i2c 버스가 비교: compatible 일치?</text>
+  <text x="664" y="350" class="s">일치하면 드라이버의</text>
+  <text x="664" y="370" class="m">probe(장치)</text>
+  <text x="664" y="390" class="s">를 불러 "이 장치를 맡아라"</text>
+  <text x="664" y="410" class="l">→ /sys/.../driver 링크가 생긴다</text>
+  <line x1="610" y1="317" x2="646" y2="340" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="610" y1="401" x2="646" y2="380" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <text x="20" y="458" class="l">①과 ②의 순서는 상관없다. 어느 쪽이 나중에 등록되든, 그때 버스가 다시 비교해 짝을 찾는다(USB를 나중에 꽂아도 되는 이유).</text>
+
+  <!-- ebchar 비교 -->
+  <rect x="20" y="476" width="960" height="150" rx="8" fill="#f4f4f4" stroke="#999" stroke-width="1.5"/>
+  <text x="36" y="500" class="h">ebchar는 이 과정을 건너뛰었다</text>
+  <text x="36" y="526" class="s">· module_init(ebchar_init)에서 device_create()로 장치 카드를 직접 만들었다. 버스도, 드라이버 등록도, 매칭도, probe()도 없다.</text>
+  <text x="36" y="550" class="s">· 그래서 /sys/devices/virtual/ 아래에 놓이고, driver 링크가 없다.</text>
+  <text x="36" y="574" class="s">· ebchar는 "장치를 다루는 코드"라는 일상적인 뜻으로는 드라이버지만,</text>
+  <text x="48" y="594" class="s">커널 디바이스 모델의 "버스에 등록된 driver 객체"는 아니다. "드라이버"라는 말이 두 가지 뜻으로 쓰인다.</text>
+  <text x="36" y="616" class="l">Phase 3에서는 센서를 위처럼 버스 매칭으로 연결한다.</text>
+</svg>

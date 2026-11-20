@@ -80,5 +80,5 @@
   <line x1="490" y1="455" x2="510" y2="455" stroke="#999"/>
   <line x1="490" y1="356" x2="490" y2="380" stroke="#999" stroke-dasharray="4,3"/>
   <text x="20" y="560" class="s">같은 ebchar0이 /sys/devices(실제 위치), /sys/class(기능별 링크), /sys/dev/char/509:0(번호별 링크), /dev/ebchar0(데이터 입구)에서 보인다.</text>
-  <text x="20" y="584" class="l">eth0의 실제 경로와 드라이버 이름은 예시이며, 실습에서 readlink로 실제 값을 확인한다.</text>
+  <text x="20" y="584" class="l">이 Pi에서 eth0의 실제 장치는 /sys/devices/platform/axi/1000120000.pcie/1f00100000.ethernet, 드라이버는 macb였다.</text>
 </svg>
