@@ -1,11 +1,11 @@
 # EnviroBot 진행 현황
 
-최종 갱신: 2026-11-19
+최종 갱신: 2026-11-20
 
 ## 1. 현재 상태
 
-- 단계: Phase 2.1 Character Device 진행 중. `kernel/phase2/ebchar/`의 장치 등록, open/release, read/write, ioctl(CLEAR·GET_LEN·SET_LEN, `EINVAL`·`ENOTTY`)과 제거 시 해제를 보드에서 확인했습니다. 남은 항목은 VFS→드라이버 호출 흐름 설명, sysfs·디바이스 모델입니다.
-- 다음 작업: **단계 E — `ebchar`에 읽기 전용 sysfs 속성 `len`을 추가했습니다. Pi에서 `/sys`의 세 갈래와 실제 장치(eth0)의 driver·bus 링크를 관찰하고 `len`을 확인합니다. 이어서 VFS→드라이버 호출 흐름을 사용자가 설명합니다.**
+- 단계: Phase 2 완료. `kernel/phase2/ebchar/`로 문자 장치 등록, open/release, read/write, ioctl, 제거 시 해제, sysfs 속성을 보드에서 확인했고, read 호출 흐름과 `/dev`·`/sys`·driver 링크의 차이를 사용자가 답했습니다.
+- 다음 작업: **Phase 3 시작 전 준비 — 나머지 부품(PCA9685, MG946R 2개, 서보용 전원, 버튼)의 모델·데이터시트를 목록화하고(D-001), HDC1080 모듈 실물과 데이터시트(주소, 전원, 핀)를 확인합니다. Pi OS SD의 백업·복구 절차도 정합니다.**
 - 미해결: SD 카드 백업·복구 절차, 실제 보유 부품 목록(Phase 3 전까지).
 - 결정: Phase 1~3은 Pi에서 직접 빌드합니다. 커널 실습 소스는 저장소 `kernel/` 아래에서 관리하고 `scripts/sync-to-pi.ps1`로 Pi의 `~/Projects/EnviroBot/kernel/`에 같은 구조로 복사해 빌드합니다. AOSP 빌드는 Phase 4.1에서 WSL을 구성하고 배포판 가상 디스크를 E:에 둡니다. Ubuntu 직접 설치는 WSL로 막힐 때 재검토합니다.
 - 참고: 로드맵 요약은 Notion(Study note / EnviroBot / 프로젝트 개요와 단계별 로드맵)에 있습니다.
@@ -18,7 +18,7 @@
 | 보드 | Raspberry Pi 5 8GB, SSH 접속 확인 | 사용자 제공: 호스트 `raspberrypi`, 사용자 `msk`, 192.168.0.100, aarch64, 메모리 7.9Gi |
 | Pi OS SD | 학습용 32GB, 부팅 확인 | 직접 확인(SSH, 2026-10-29): Raspberry Pi OS (Debian 13 trixie), 커널 `6.18.50+rpt-rpi-2712`, 헤더 1:6.18.50-1+rpt1(커널과 일치), gcc 14.2.0(커널 빌드 컴파일러와 같은 버전), GNU Make 4.4.1, `CONFIG_MODULES=y`·`CONFIG_MODULE_UNLOAD=y`. 백업/복구 절차 미정 |
 | AOSP SD | 최종 통합용 128GB, 분리 보관 | 사용자 제공 |
-| 센서 | 온도·습도·기압 필수 | 모델/데이터시트 미확인 |
+| 센서 | 온도·습도 (기압 제외) | 사용자 제공: HDC1080 보유. 모듈 실물·데이터시트 미확인 |
 | 화면 | 5인치 터치스크린 | 모델/무게/인터페이스 미확인 |
 | 서보/제어기 | MG946R × 2 / PCA9685 | 보유·채널·실측 범위 미확인 |
 | 전원 | Pi/서보 분리, 공통 GND | 정격/배선 미확인 |
@@ -50,16 +50,16 @@
 
 - [x] 장치 등록과 file_operations, open/read/write를 구현·확인했습니다. (사용자 제공 2026-11-19, `docs/learning/2-2-read-write와-ioctl.md`)
 - [x] ioctl, 잘못된 입력, 자원 해제를 확인했습니다. (사용자 제공 2026-11-19, `docs/learning/2-2-read-write와-ioctl.md`)
-- [ ] 사용자 프로그램과 VFS→드라이버 호출 흐름을 설명했습니다.
-- [ ] sysfs·디바이스 모델(device/driver/bus)·장치 노드의 차이를 설명하고 속성을 확인했습니다.
+- [x] 사용자 프로그램과 VFS→드라이버 호출 흐름을 설명했습니다. (사용자 답변 2026-11-20, 빈칸 형식. `docs/learning/2-1-장치-노드와-드라이버-등록.md`)
+- [x] sysfs·디바이스 모델(device/driver/bus)·장치 노드의 차이를 설명하고 속성을 확인했습니다. (사용자 답변·보드 결과 2026-11-20, `docs/learning/2-3-sysfs와-디바이스-모델.md`)
 
 ### Phase 3 — Raspberry Pi 하드웨어 제어
 
 #### 3.1 I2C 환경 센서와 Device Tree
 
-- [ ] 세 물리량을 충족하는 실제 부품·전기 조건·변환식을 확인했습니다.
+- [ ] 온도·습도 센서(HDC1080)의 실제 부품·전기 조건·변환식을 확인했습니다.
 - [ ] DT 매칭, probe/remove와 I2C 통신을 확인했습니다.
-- [ ] 온도·습도·기압의 단위/유효성/오차 한계를 기록했습니다.
+- [ ] 온도·습도의 단위/유효성/오차 한계를 기록했습니다.
 - [ ] 실제 장애 또는 복구 가능한 매칭 실패의 원인·재검증을 기록했습니다.
 - [ ] Platform Driver의 작은 실습과 I2C Driver 매칭 경로의 차이를 확인했습니다.
 
@@ -143,7 +143,7 @@
 | ID | 항목 | 현재 상태 | 해소할 시점 |
 | --- | --- | --- | --- |
 | D-001 | 보유 부품 목록·SD 백업/복구 절차 | 미확인 | Phase 3 전 |
-| D-002 | 온도·습도·기압 센서 모델/조합 | 미결정 | Phase 3.1 전 |
+| D-002 | 센서 모델/조합 | 결정(2026-11-20, 사용자): HDC1080으로 온도·습도만 측정, 기압은 변화가 작아 범위에서 제외. 반영: AGENTS 고정 제약, PROJECT_GUIDE 범위·화면, PLAN 3.1·5.1, 체크리스트 3.1 | 해소 |
 | D-003 | 전원 정격·PCA9685 연결·실측 제한 | 미확인 | Phase 3.3 전/중 |
 | D-004 | 지지 구조·허용 각도·센서 위치 | 미검증 | Phase 3.4 |
 | D-005 | AOSP 포트·커널 source/revision/config/toolchain | 미결정 | Phase 4.1 |
