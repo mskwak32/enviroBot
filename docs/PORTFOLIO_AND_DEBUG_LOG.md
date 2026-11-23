@@ -43,6 +43,7 @@
 
 | ID | 날짜 | 계층 | 증상 | 원인 | 해결 | 상세 |
 | --- | --- | --- | --- | --- | --- | --- |
+| F-001 | 2026-11-23 | Kernel / Device Tree | HDC1080 DT 노드를 넣자 우리 드라이버를 올리기 전에 0x40이 `UU`, `driver` 링크가 `hdc100x` | 장치 MODALIAS `of:…Cti,hdc1080`이 커널 기본 모듈 hdc100x의 alias와 일치해 udev가 자동 로드·바인딩 | 표준 바인딩은 유지하고 `/etc/modprobe.d/` blacklist로 자동 로드만 차단. 재부팅 후 장치만 남고 드라이버 없음, `i2cdetect` `40` 확인 | [3 학습 기록](learning/3-Raspberry-Pi-하드웨어-제어.md#기존-hdc100x-드라이버가-hdc1080을-먼저-차지함) |
 
 ## 3. 면접 대비 질문
 

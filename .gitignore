@@ -12,6 +12,10 @@
 .tmp_versions/
 .cache.mk
 
+# Device Tree 컴파일 결과 (.dts에서 다시 만든다)
+*.dtb
+*.dtbo
+
 # 사용자 공간 시험 프로그램: 소스·Makefile만 추적하고 실행 파일은 제외
 kernel/**/user/*
 !kernel/**/user/*.c

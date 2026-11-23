@@ -1,0 +1,25 @@
+// HDC1080(I2C 주소 0x40)을 40핀 헤더 I2C 버스에 기술하는 overlay.
+// 빌드: dtc -@ -I dts -O dtb -o envirobot-hdc1080.dtbo envirobot-hdc1080-overlay.dts
+// 적용: /boot/firmware/overlays/에 복사하고 config.txt에 dtoverlay=envirobot-hdc1080
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2712";
+
+	fragment@0 {
+		// i2c_arm은 Pi 기본 DT가 헤더 I2C 버스에 붙인 라벨. 모델이 달라도 같은 이름을 쓴다.
+		target = <&i2c_arm>;
+
+		__overlay__ {
+			// 자식 노드의 reg 해석 규칙: 주소 1칸, 크기 없음. Pi 5 기본 DT의 이 노드에는 없어 여기서 추가한다.
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			hdc1080@40 {
+				compatible = "ti,hdc1080";
+				reg = <0x40>;
+			};
+		};
+	};
+};
