@@ -4,7 +4,7 @@
 
 ## 1. 현재 상태
 
-- 단계: Phase 3.1 진행 중. `dtparam=i2c_arm=on`으로 i2c-1(RP1, `Synopsys DesignWare I2C adapter`)을 켰고, CJMCU-1080을 3.3 V로 배선해 0x40에서 제조사 ID `0x4954`·장치 ID `0x5010`(SMBus word, 바이트 뒤집힘)을 읽었고, `i2ctransfer`로 측정 1회 `0x68 0xac 0x9e 0x38` → 27.46 ℃, 61.80 %RH로 손 변환했습니다(사용자 제공 2026-11-23, 기준 계측 없음). overlay `envirobot-hdc1080`으로 `1-0040` 장치를 만들었고, 기존 hdc100x 자동 바인딩을 blacklist로 막아 장치만 남은 상태를 확인했습니다. 학습 기록 `docs/learning/3-Raspberry-Pi-하드웨어-제어.md`.
+- 단계: Phase 3.1 진행 중. `dtparam=i2c_arm=on`으로 i2c-1(RP1, `Synopsys DesignWare I2C adapter`)을 켰고, CJMCU-1080을 3.3 V로 배선해 0x40에서 제조사 ID `0x4954`·장치 ID `0x5010`(SMBus word, 바이트 뒤집힘)을 읽었고, `i2ctransfer`로 측정 1회 `0x68 0xac 0x9e 0x38` → 27.46 ℃, 61.80 %RH로 손 변환했습니다(사용자 제공 2026-11-23, 기준 계측 없음). overlay `envirobot-hdc1080`으로 `1-0040` 장치를 만들었고, 기존 hdc100x 자동 바인딩을 blacklist로 막아 장치만 남은 상태를 확인했습니다. 학습 기록 `docs/learning/3-1-1-…`, `3-1-2-…`.
 - 다음 작업: **우리 HDC1080 `i2c_driver`의 구조(of_match_table, probe/remove, 측정 트리거·대기·읽기, 바이트 순서)를 설명하고 `kernel/phase3/hdc1080/`에 작성합니다. Platform Driver와의 차이도 함께 정리합니다.**
 - 미해결: SD 이미지 복원 미시험.
 - 결정: Phase 1~3은 Pi에서 직접 빌드합니다. 커널 실습 소스는 저장소 `kernel/` 아래에서 관리하고 `scripts/sync-to-pi.ps1`로 Pi의 `~/Projects/EnviroBot/kernel/`에 같은 구조로 복사해 빌드합니다. HDC1080은 표준 `compatible = "ti,hdc1080"`을 쓰고, 기존 `hdc100x` 자동 로드는 `/etc/modprobe.d/` blacklist로 막습니다(사용자 결정 2026-11-23, AOSP에서는 `CONFIG_HDC100X` 제외로 반영). AOSP 빌드는 Phase 4.1에서 WSL을 구성하고 배포판 가상 디스크를 E:에 둡니다. Ubuntu 직접 설치는 WSL로 막힐 때 재검토합니다.
@@ -57,10 +57,10 @@
 
 #### 3.1 I2C 환경 센서와 Device Tree
 
-- [x] 온도·습도 센서(HDC1080)의 실제 부품·전기 조건·변환식을 확인했습니다. (사용자 제공 2026-11-23: ID 0x5449/0x1050, 측정 1회 손 변환. `docs/learning/3-Raspberry-Pi-하드웨어-제어.md`)
+- [x] 온도·습도 센서(HDC1080)의 실제 부품·전기 조건·변환식을 확인했습니다. (사용자 제공 2026-11-23: ID 0x5449/0x1050, 측정 1회 손 변환. `docs/learning/3-1-1-I2C-버스와-HDC1080.md`)
 - [ ] DT 매칭, probe/remove와 I2C 통신을 확인했습니다.
 - [ ] 온도·습도의 단위/유효성/오차 한계를 기록했습니다.
-- [x] 실제 장애 또는 복구 가능한 매칭 실패의 원인·재검증을 기록했습니다. (사용자 제공 2026-11-23: 기존 hdc100x 자동 바인딩 → blacklist 후 lsmod 없음·driver 링크 없음·장치 유지. `docs/learning/3-Raspberry-Pi-하드웨어-제어.md` 문제와 해결)
+- [x] 실제 장애 또는 복구 가능한 매칭 실패의 원인·재검증을 기록했습니다. (사용자 제공 2026-11-23: 기존 hdc100x 자동 바인딩 → blacklist 후 lsmod 없음·driver 링크 없음·장치 유지. `docs/learning/3-1-2-Device-Tree와-드라이버-매칭.md` 문제와 해결)
 - [ ] Platform Driver의 작은 실습과 I2C Driver 매칭 경로의 차이를 확인했습니다.
 
 #### 3.2 GPIO 버튼과 IRQ
