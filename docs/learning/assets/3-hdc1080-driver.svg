@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="512" viewBox="0 0 1000 512">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
+    .t { font-size: 20px; font-weight: bold; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; }
+    .l { font-size: 12px; fill: #555; }
+    .m { font-family: Consolas, 'D2Coding', 'Malgun Gothic', 'Noto Sans KR', monospace; font-size: 12px; }
+  </style>
+  <rect width="1000" height="512" fill="#ffffff"/>
+  <text x="20" y="32" class="t">hdc1080.c — 세 가지 진입점과 각각의 순서</text>
+  <text x="20" y="60" class="h" fill="#3c8d4f">① insmod → probe (연결될 때 한 번)</text>
+  <rect x="20" y="74" width="300" height="46" rx="5" fill="#eef7f0" stroke="#3c8d4f"/>
+  <text x="30" y="93" class="m">module_i2c_driver → i2c_add_driver</text>
+  <text x="30" y="111" class="l">init: 드라이버를 I2C 버스에 등록</text>
+  <line x1="170.0" y1="120" x2="170.0" y2="126" stroke="#3c8d4f" stroke-width="2"/>
+  <rect x="20" y="128" width="300" height="46" rx="5" fill="#eef7f0" stroke="#3c8d4f"/>
+  <text x="30" y="147" class="m">버스 match: "ti,hdc1080"</text>
+  <text x="30" y="165" class="l">of_match_table과 1-0040 비교 → probe 호출</text>
+  <line x1="170.0" y1="174" x2="170.0" y2="180" stroke="#3c8d4f" stroke-width="2"/>
+  <rect x="20" y="182" width="300" height="46" rx="5" fill="#eef7f0" stroke="#3c8d4f"/>
+  <text x="30" y="201" class="m">i2c_check_functionality</text>
+  <text x="30" y="219" class="l">어댑터가 필요한 전송 방식을 지원하나</text>
+  <line x1="170.0" y1="228" x2="170.0" y2="234" stroke="#3c8d4f" stroke-width="2"/>
+  <rect x="20" y="236" width="300" height="46" rx="5" fill="#eef7f0" stroke="#3c8d4f"/>
+  <text x="30" y="255" class="m">read_word_swapped(0xFE, 0xFF)</text>
+  <text x="30" y="273" class="l">ID 0x5449 / 0x1050 확인, 아니면 -ENODEV</text>
+  <line x1="170.0" y1="282" x2="170.0" y2="288" stroke="#3c8d4f" stroke-width="2"/>
+  <rect x="20" y="290" width="300" height="46" rx="5" fill="#eef7f0" stroke="#3c8d4f"/>
+  <text x="30" y="309" class="m">write_word_swapped(0x02, 0x1000)</text>
+  <text x="30" y="327" class="l">설정을 기본값으로 맞춤</text>
+  <line x1="170.0" y1="336" x2="170.0" y2="342" stroke="#3c8d4f" stroke-width="2"/>
+  <rect x="20" y="344" width="300" height="46" rx="5" fill="#eef7f0" stroke="#3c8d4f"/>
+  <text x="30" y="363" class="m">devm_kzalloc, mutex_init</text>
+  <text x="30" y="381" class="l">장치별 데이터 준비 (해제는 자동)</text>
+  <line x1="170.0" y1="390" x2="170.0" y2="396" stroke="#3c8d4f" stroke-width="2"/>
+  <rect x="20" y="398" width="300" height="46" rx="5" fill="#eef7f0" stroke="#3c8d4f"/>
+  <text x="30" y="417" class="m">misc_register (마지막)</text>
+  <text x="30" y="435" class="l">/dev/envirobot_hdc1080 생김</text>
+  <text x="350" y="60" class="h" fill="#4a7bb7">② read() (프로그램이 읽을 때마다)</text>
+  <rect x="350" y="74" width="330" height="46" rx="5" fill="#eef3fa" stroke="#4a7bb7"/>
+  <text x="360" y="93" class="m">container_of(private_data, …)</text>
+  <text x="360" y="111" class="l">miscdevice 주소 → 내 구조체 hdc</text>
+  <line x1="515.0" y1="120" x2="515.0" y2="126" stroke="#4a7bb7" stroke-width="2"/>
+  <rect x="350" y="128" width="330" height="46" rx="5" fill="#eef3fa" stroke="#4a7bb7"/>
+  <text x="360" y="147" class="m">count &lt; 16 → -EINVAL</text>
+  <text x="360" y="165" class="l">구조체 단위로만 전달</text>
+  <line x1="515.0" y1="174" x2="515.0" y2="180" stroke="#4a7bb7" stroke-width="2"/>
+  <rect x="350" y="182" width="330" height="46" rx="5" fill="#eef3fa" stroke="#4a7bb7"/>
+  <text x="360" y="201" class="m">mutex_lock_interruptible</text>
+  <text x="360" y="219" class="l">측정 한 번을 독점</text>
+  <line x1="515.0" y1="228" x2="515.0" y2="234" stroke="#4a7bb7" stroke-width="2"/>
+  <rect x="350" y="236" width="330" height="46" rx="5" fill="#eef3fa" stroke="#4a7bb7"/>
+  <text x="360" y="255" class="m">smbus_write_byte(0x00)</text>
+  <text x="360" y="273" class="l">포인터 쓰기 = 측정 시작</text>
+  <line x1="515.0" y1="282" x2="515.0" y2="288" stroke="#4a7bb7" stroke-width="2"/>
+  <rect x="350" y="290" width="330" height="46" rx="5" fill="#eef3fa" stroke="#4a7bb7"/>
+  <text x="360" y="309" class="m">msleep(20)</text>
+  <text x="360" y="327" class="l">변환 대기 (약 13 ms + 여유)</text>
+  <line x1="515.0" y1="336" x2="515.0" y2="342" stroke="#4a7bb7" stroke-width="2"/>
+  <rect x="350" y="344" width="330" height="46" rx="5" fill="#eef3fa" stroke="#4a7bb7"/>
+  <text x="360" y="363" class="m">i2c_master_recv(4)</text>
+  <text x="360" y="381" class="l">온도 2 + 습도 2바이트, 포인터 재설정 없음</text>
+  <line x1="515.0" y1="390" x2="515.0" y2="396" stroke="#4a7bb7" stroke-width="2"/>
+  <rect x="350" y="398" width="330" height="46" rx="5" fill="#eef3fa" stroke="#4a7bb7"/>
+  <text x="360" y="417" class="m">ktime_get_boottime_ns, 정수 변환</text>
+  <text x="360" y="435" class="l">(raw×165000)>>16 − 40000 …</text>
+  <line x1="515.0" y1="444" x2="515.0" y2="450" stroke="#4a7bb7" stroke-width="2"/>
+  <rect x="350" y="452" width="330" height="46" rx="5" fill="#eef3fa" stroke="#4a7bb7"/>
+  <text x="360" y="471" class="m">copy_to_user(16바이트)</text>
+  <text x="360" y="489" class="l">{temp_mc, humidity_mpct, timestamp_ns}</text>
+  <text x="710" y="60" class="h" fill="#c0603a">③ rmmod → remove (풀릴 때)</text>
+  <rect x="710" y="74" width="270" height="46" rx="5" fill="#fdf3ee" stroke="#c0603a"/>
+  <text x="720" y="93" class="m">module exit → i2c_del_driver</text>
+  <text x="720" y="111" class="l">드라이버를 버스에서 제거</text>
+  <line x1="845.0" y1="120" x2="845.0" y2="126" stroke="#c0603a" stroke-width="2"/>
+  <rect x="710" y="128" width="270" height="46" rx="5" fill="#fdf3ee" stroke="#c0603a"/>
+  <text x="720" y="147" class="m">remove(client)</text>
+  <text x="720" y="165" class="l">버스가 연결을 풀며 호출</text>
+  <line x1="845.0" y1="174" x2="845.0" y2="180" stroke="#c0603a" stroke-width="2"/>
+  <rect x="710" y="182" width="270" height="46" rx="5" fill="#fdf3ee" stroke="#c0603a"/>
+  <text x="720" y="201" class="m">misc_deregister</text>
+  <text x="720" y="219" class="l">/dev 노드 사라짐</text>
+  <line x1="845.0" y1="228" x2="845.0" y2="234" stroke="#c0603a" stroke-width="2"/>
+  <rect x="710" y="236" width="270" height="46" rx="5" fill="#fdf3ee" stroke="#c0603a"/>
+  <text x="720" y="255" class="m">devm 자동 해제</text>
+  <text x="720" y="273" class="l">probe의 devm_kzalloc 메모리</text>
+  <rect x="710" y="320" width="270" height="150" rx="6" fill="#fff8e6" stroke="#c79a1e"/>
+  <text x="722" y="344" class="h">주의</text>
+  <text x="722" y="368" class="s">파일이 열려 있으면 .owner 때문에</text>
+  <text x="722" y="388" class="s">rmmod가 거부된다(사용 횟수).</text>
+  <text x="722" y="414" class="s">열린 채 sysfs unbind로 연결을</text>
+  <text x="722" y="434" class="s">풀면 hdc가 먼저 해제될 수 있다.</text>
+  <text x="722" y="454" class="l">학습용이라 다루지 않음</text>
+</svg>
