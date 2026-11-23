@@ -55,7 +55,7 @@ loff_t *ppos               ppos는 → 포인터(*)이고 → loff_t 값을 가�
 - write: 버퍼가 가득 찼으면 `-ENOSPC`를 돌려주고, 아니면 `min(요청, 남은 공간)`만큼 `copy_from_user`로 복사한 뒤 위치와 길이를 갱신합니다.
 - open에서 `O_TRUNC`(쓰기 모드)면 길이를 0으로 비우고, write에서 `O_APPEND`면 위치를 데이터 끝으로 옮깁니다.
 
-반환값을 하나씩 확인하는 사용자 프로그램 `user/ebchar_test.c`를 함께 만들었습니다(Pi에서 `gcc`로 빌드).
+반환값을 하나씩 확인하는 사용자 프로그램 `test/ebchar_test.c`를 함께 만들었습니다(Pi에서 `gcc`로 빌드).
 
 #### 사용자 주소를 직접 쓰면 안 되는 이유
 
@@ -147,10 +147,10 @@ loff_t *ppos               ppos는 → 포인터(*)이고 → loff_t 값을 가�
 
 `kernel/phase2/ebchar/` 아래에는 성격이 전혀 다른 프로그램 두 개가 있습니다.
 
-| | 드라이버 `ebchar.c` | 시험 프로그램 `user/ebchar_test.c` |
+| | 드라이버 `ebchar.c` | 시험 프로그램 `test/ebchar_test.c` |
 | --- | --- | --- |
 | 실행되는 곳 | 커널 공간 (커널의 일부가 됨) | 사용자 공간 (보통 프로세스) |
-| 빌드 명령 | `make` (Kbuild) | `gcc -o user/ebchar_test ...` |
+| 빌드 명령 | `make` (Kbuild) | `gcc -o test/ebchar_test ...` |
 | 참고하는 헤더 | 커널 헤더 (`<linux/fs.h>` 등) | glibc 헤더 (`<unistd.h>` 등) |
 | 결과물 | `ebchar.ko` | `ebchar_test` 실행 파일 |
 | 실행 방법 | `sudo insmod ebchar.ko` | `sudo ./ebchar_test` |
@@ -285,4 +285,4 @@ Phase 5의 HAL은 장치 노드를 열고 read와 ioctl로 드라이버와 대�
 | `sudo strace -e trace=openat,read,write cat /dev/ebchar0` | 출력할 시스템 콜을 세 가지로 제한해 `cat`의 동작을 봅니다. | — |
 | `head -c 300 /dev/zero \| tr '\0' a` | 0 바이트 300개를 만들어 문자 `a`로 바꿉니다. 정확한 길이의 시험 데이터를 만들 때 씁니다. | — |
 | `wc -c` | 입력의 바이트 수를 셉니다. | — |
-| `gcc -Wall -Wextra -o user/ebchar_test user/ebchar_test.c` | 사용자 공간 시험 프로그램을 빌드합니다. `-Wall -Wextra`는 경고를 켜고, `-o`는 결과 파일 이름입니다. `-`가 빠지면 gcc가 파일 이름으로 받아들여 링크 단계에서 실패합니다. | `rm user/ebchar_test` |
+| `gcc -Wall -Wextra -o test/ebchar_test test/ebchar_test.c` | 사용자 공간 시험 프로그램을 빌드합니다. `-Wall -Wextra`는 경고를 켜고, `-o`는 결과 파일 이름입니다. `-`가 빠지면 gcc가 파일 이름으로 받아들여 링크 단계에서 실패합니다. | `rm test/ebchar_test` |

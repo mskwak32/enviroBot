@@ -34,7 +34,7 @@
   <!-- 오른쪽: 시험 프로그램 -->
   <text x="780" y="66" class="h">시험 프로그램 (사용자 쪽)</text>
   <rect x="780" y="78" width="200" height="50" rx="6" fill="#e8f1fb" stroke="#4a7bb7"/>
-  <text x="794" y="108" class="m">user/ebchar_test.c</text>
+  <text x="794" y="108" class="m">test/ebchar_test.c</text>
   <rect x="780" y="158" width="200" height="66" rx="6" fill="#ffffff" stroke="#4a7bb7"/>
   <text x="794" y="182" class="m">gcc -o ...</text>
   <text x="794" y="202" class="l">일반 C 프로그램처럼</text>

@@ -17,10 +17,10 @@
 *.dtbo
 
 # 사용자 공간 시험 프로그램: 소스·Makefile만 추적하고 실행 파일은 제외
-kernel/**/user/*
-!kernel/**/user/*.c
-!kernel/**/user/*.h
-!kernel/**/user/Makefile
+kernel/**/test/*
+!kernel/**/test/*.c
+!kernel/**/test/*.h
+!kernel/**/test/Makefile
 
 # 편집기·IDE
 .vscode/
