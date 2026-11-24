@@ -4,10 +4,10 @@
 
 ## 1. 현재 상태
 
-- 단계: Phase 3.1 완료, 3.2 시작 전. `dtparam=i2c_arm=on`으로 i2c-1(RP1, `Synopsys DesignWare I2C adapter`)을 켰고, CJMCU-1080을 3.3 V로 배선해 0x40에서 제조사 ID `0x4954`·장치 ID `0x5010`(SMBus word, 바이트 뒤집힘)을 읽었고, `i2ctransfer`로 측정 1회 `0x68 0xac 0x9e 0x38` → 27.46 ℃, 61.80 %RH로 손 변환했습니다(사용자 제공 2026-11-23, 기준 계측 없음). overlay `envirobot-hdc1080`으로 `1-0040` 장치를 만들었고, 기존 hdc100x 자동 바인딩을 blacklist로 막아 장치만 남은 상태를 확인했습니다. 직접 작성한 i2c_driver `kernel/phase3/hdc1080/hdc1080.c`를 insmod해 probe·bind·`/dev/envirobot_hdc1080` 생성, 측정(26.1~26.3 ℃, 58.1 %RH), rmmod 후 정리를 확인했습니다(사용자 제공 2026-11-23). platform 실습 `kernel/phase3/button/`은 overlay로 생긴 platform 장치 `envirobot-button`과의 매칭·probe(속성·GPIO17 읽기)·remove를 확인했고, `gpioinfo`·`gpioget`으로 GPIO17 점유(`consumer="button"`, 사용자 요청 거부)와 rmmod 후 devm 반납을 확인했습니다(사용자 제공 2026-11-24). Phase 3.1 완료. 학습 기록 `docs/learning/3-1-1-…`, `3-1-2-…`.
-- 다음 작업: **Phase 3.2 GPIO 버튼과 IRQ 시작 — 택트 스위치 실물과 연결 핀(후보 GPIO17·GND 9번), pull-up 방식(내부/외부)과 액티브 로우 DT 표현을 정하고, `kernel/phase3/button/`에 IRQ·debounce를 더할 설계를 설명합니다.**
+- 단계: Phase 3.2 진행 중(3.1 완료). `dtparam=i2c_arm=on`으로 i2c-1(RP1, `Synopsys DesignWare I2C adapter`)을 켰고, CJMCU-1080을 3.3 V로 배선해 0x40에서 제조사 ID `0x4954`·장치 ID `0x5010`(SMBus word, 바이트 뒤집힘)을 읽었고, `i2ctransfer`로 측정 1회 `0x68 0xac 0x9e 0x38` → 27.46 ℃, 61.80 %RH로 손 변환했습니다(사용자 제공 2026-11-23, 기준 계측 없음). overlay `envirobot-hdc1080`으로 `1-0040` 장치를 만들었고, 기존 hdc100x 자동 바인딩을 blacklist로 막아 장치만 남은 상태를 확인했습니다. 직접 작성한 i2c_driver `kernel/phase3/hdc1080/hdc1080.c`를 insmod해 probe·bind·`/dev/envirobot_hdc1080` 생성, 측정(26.1~26.3 ℃, 58.1 %RH), rmmod 후 정리를 확인했습니다(사용자 제공 2026-11-23). platform 실습 `kernel/phase3/button/`은 overlay로 생긴 platform 장치 `envirobot-button`과의 매칭·probe(속성·GPIO17 읽기)·remove를 확인했고, `gpioinfo`·`gpioget`으로 GPIO17 점유(`consumer="button"`, 사용자 요청 거부)와 rmmod 후 devm 반납을 확인했습니다(사용자 제공 2026-11-24). Phase 3.1 완료. 3.2: 택트 스위치를 GPIO17–GND에 배선해 `gpioget`으로 누름 Low/뗌 High를, `gpiomon`으로 채터링(최대 1.56 ms, 대부분 뗄 때)을 실측했습니다(사용자 제공 2026-11-24). 학습 기록 `docs/learning/3-1-1-…`, `3-1-2-…`.
+- 다음 작업: **버튼 드라이버 설계 — IRQ(에지 인터럽트)와 debounce(20 ms 후 레벨 재확인), 사용자 공간 전달 방식을 정하고, DT 플래그를 액티브 로우 + pull-up으로 바꿔 `kernel/phase3/button/envirobot_button.c`를 확장합니다.**
 - 미해결: SD 이미지 복원 미시험.
-- 결정: Phase 1~3은 Pi에서 직접 빌드합니다. 커널 실습 소스는 저장소 `kernel/` 아래에서 관리하고 `scripts/sync-to-pi.ps1`로 Pi의 `~/Projects/EnviroBot/kernel/`에 같은 구조로 복사해 빌드합니다. HDC1080 드라이버의 사용자 입구는 misc 문자 장치 `/dev/envirobot_hdc1080`이며 `read()` 한 번이 측정 한 번(16바이트 `struct hdc1080_sample`: 밀리 ℃, 밀리 %RH, `CLOCK_BOOTTIME` ns)입니다(사용자 결정 2026-11-23). HDC1080은 표준 `compatible = "ti,hdc1080"`을 쓰고, 기존 `hdc100x` 자동 로드는 `/etc/modprobe.d/` blacklist로 막습니다(사용자 결정 2026-11-23, AOSP에서는 `CONFIG_HDC100X` 제외로 반영). AOSP 빌드는 Phase 4.1에서 WSL을 구성하고 배포판 가상 디스크를 E:에 둡니다. Ubuntu 직접 설치는 WSL로 막힐 때 재검토합니다.
+- 결정: Phase 1~3은 Pi에서 직접 빌드합니다. 커널 실습 소스는 저장소 `kernel/` 아래에서 관리하고 `scripts/sync-to-pi.ps1`로 Pi의 `~/Projects/EnviroBot/kernel/`에 같은 구조로 복사해 빌드합니다. 버튼은 GPIO17(물리 핀 11)과 GND(물리 핀 9) 사이에 택트 스위치를 두고, RP1 내부 pull-up을 써서 누르면 Low가 되는 액티브 로우로 다룹니다(사용자 결정 2026-11-24). HDC1080 드라이버의 사용자 입구는 misc 문자 장치 `/dev/envirobot_hdc1080`이며 `read()` 한 번이 측정 한 번(16바이트 `struct hdc1080_sample`: 밀리 ℃, 밀리 %RH, `CLOCK_BOOTTIME` ns)입니다(사용자 결정 2026-11-23). HDC1080은 표준 `compatible = "ti,hdc1080"`을 쓰고, 기존 `hdc100x` 자동 로드는 `/etc/modprobe.d/` blacklist로 막습니다(사용자 결정 2026-11-23, AOSP에서는 `CONFIG_HDC100X` 제외로 반영). AOSP 빌드는 Phase 4.1에서 WSL을 구성하고 배포판 가상 디스크를 E:에 둡니다. Ubuntu 직접 설치는 WSL로 막힐 때 재검토합니다.
 - 참고: 로드맵 요약은 Notion(Study note / EnviroBot / 프로젝트 개요와 단계별 로드맵)에 있습니다.
 
 ## 2. 환경·부품 기준선
@@ -22,7 +22,7 @@
 | 화면 | 5인치 터치스크린 | 판매 페이지 직접 확인: 5인치 IPS 800×480, HDMI, 정전식 터치. 사용자 제공: 화면측 mini HDMI + USB(터치·전원 추정). micro HDMI 어댑터 보유(사용자 제공). 무게 미확인 |
 | 서보/제어기 | MG946R × 2 / PCA9685 | 사용자 제공: TowerPro 호환 MG946R 2개, PCA9685 모듈 VLT-MD032 1개. 채널·실측 범위 미확인 |
 | 전원 | Pi/서보 분리, 공통 GND | Pi: 정품 5V 5A 어댑터(사용자 제공). 서보 후보: Toocki TCT67-22KR02(사용자 제공 표기) USB-C1/C2 5V/3A~20V/3.35A, USB-A 3.4-5.5V/5A·5V/3A~20V/3A, C2+A 동시 5V/4.8A. 협상 없는 USB-A 5 V(최대 3 A로 가정)로 시작하는 안 검토 중. 실제 전류·전압 저하 미관찰 |
-| 기구/버튼 | Pitch/Yaw 지지, GPIO 입력 | 사용자 제공: 택트 스위치, SFB-014 브래킷, 스러스트 볼 베어링 51108. 핀 배치·치수 미확인 |
+| 기구/버튼 | Pitch/Yaw 지지, GPIO 입력 | 사용자 제공: 택트 스위치, SFB-014 브래킷, 스러스트 볼 베어링 51108. 버튼 핀: GPIO17(물리 11)–GND(물리 9), 내부 pull-up. 배선과 누름 Low/뗌 High 확인(사용자 제공 2026-11-24). 기구 치수 미확인 |
 
 ## 3. 체크리스트
 
