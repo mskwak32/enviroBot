@@ -15,10 +15,12 @@
 			envirobot-button {
 				compatible = "envirobot,button";
 				label = "envirobot-button";
-				// <GPIO 컨트롤러 핀번호 플래그>. 플래그 0 = 액티브 하이.
-				// 헤더 GPIO는 RP1에 있으므로 SoC 쪽 gpio가 아닌 rp1_gpio를 가리킨다
-				button-gpios = <&rp1_gpio 17 0>;
-				// 3.2에서 쓸 debounce 시간(ms). gpio-keys 바인딩과 같은 이름
+				// <GPIO 컨트롤러 핀번호 플래그>.
+				// 헤더 GPIO는 RP1에 있으므로 SoC 쪽 gpio가 아닌 rp1_gpio를 가리킨다.
+				// 플래그 17 = GPIO_ACTIVE_LOW(1) | GPIO_PULL_UP(16), dt-bindings/gpio/gpio.h 기준.
+				// 누르면 GND로 내려가므로 액티브 로우, 외부 저항 없이 내부 pull-up을 켠다
+				button-gpios = <&rp1_gpio 17 17>;
+				// debounce 시간(ms). gpio-keys 바인딩과 같은 이름. 근거는 3-2-1 채터링 실측
 				debounce-interval = <20>;
 			};
 		};

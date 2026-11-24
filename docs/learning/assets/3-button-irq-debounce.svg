@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="280" viewBox="0 0 680 280">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
+    .h { font-size: 14px; font-weight: bold; }
+    .s { font-size: 12px; fill: #555; }
+  </style>
+  <rect width="680" height="280" fill="#ffffff"/>
+
+  <text x="16" y="44" class="s">핀 전압</text>
+  <text x="16" y="62" class="s">High</text>
+  <text x="16" y="102" class="s">Low</text>
+  <path d="M60,58 H180 V98 H210 V58 H240 V98 H660" fill="none" stroke="#222" stroke-width="2"/>
+  <text x="210" y="40" class="s" text-anchor="middle">채터링</text>
+
+  <circle cx="180" cy="122" r="5" fill="#c0603a"/>
+  <circle cx="210" cy="122" r="5" fill="#c0603a"/>
+  <circle cx="240" cy="122" r="5" fill="#c0603a"/>
+  <text x="16" y="126" class="s">인터럽트</text>
+  <path d="M180,104 V116 M210,104 V116 M240,104 V116" stroke="#c0603a" stroke-dasharray="2 2"/>
+
+  <text x="16" y="164" class="s">타이머</text>
+  <rect x="180" y="150" width="30" height="20" rx="3" fill="#eeeeee" stroke="#aaa"/>
+  <rect x="210" y="150" width="30" height="20" rx="3" fill="#eeeeee" stroke="#aaa"/>
+  <rect x="240" y="150" width="240" height="20" rx="3" fill="#e3f1e6" stroke="#3c8d4f"/>
+  <text x="360" y="165" class="s" text-anchor="middle" fill="#3c8d4f">20 ms 동안 조용함</text>
+  <text x="210" y="190" class="s" text-anchor="middle">처음부터 다시</text>
+
+  <path d="M480,104 V146" stroke="#3c8d4f" stroke-dasharray="4 3"/>
+  <circle cx="480" cy="98" r="6" fill="none" stroke="#3c8d4f" stroke-width="2"/>
+  <path d="M480,174 V212" stroke="#3c8d4f" stroke-dasharray="4 3"/>
+  <rect x="400" y="214" width="160" height="48" rx="8" fill="#f3faf4" stroke="#3c8d4f"/>
+  <text x="480" y="236" class="h" text-anchor="middle">레벨 읽기 → Low</text>
+  <text x="480" y="254" class="s" text-anchor="middle">누름 이벤트 1개</text>
+
+  <text x="16" y="272" class="s">시간 간격은 보기 쉽게 늘려 그렸습니다 (실제 채터링은 2 ms 이내)</text>
+</svg>

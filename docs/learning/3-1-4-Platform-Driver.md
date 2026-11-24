@@ -73,7 +73,11 @@ probe는 다음 순서로 자원을 얻습니다.
 1. `devm_kzalloc()`: 장치별 데이터.
 2. `device_property_read_string(dev, "label", …)`, `device_property_read_u32(dev, "debounce-interval", …)`: DT 속성. 선택 속성이므로 없으면 기본값을 둡니다. `device_property_*` 함수는 DT뿐 아니라 ACPI 등 다른 펌웨어 기술 방식에서도 같은 코드로 동작하는 통합 API입니다.
 3. `devm_gpiod_get(dev, "button", GPIOD_IN)`: `button-gpios`가 가리키는 핀을 **이 장치가 쓴다고 등록**하고, 입력으로 설정한 GPIO 서술자(`struct gpio_desc`)를 돌려받습니다. 이미 다른 드라이버가 등록한 핀이면 실패합니다. 이것이 "자원 획득"의 의미입니다. 핀을 독점해 두 드라이버가 같은 핀을 동시에 제어하지 못하게 합니다.
-4. `gpiod_get_value_cansleep()`: 현재 논리 레벨(0 또는 1)을 읽습니다. RP1의 GPIO는 PCIe 너머에 있어 접근 중 잠들 수 있으므로, 잠들 수 없는 문맥용인 `gpiod_get_value()` 대신 `_cansleep` 판을 씁니다.
+4. `gpiod_get_value_cansleep()`: 현재 논리 레벨(0 또는 1)을 읽습니다. GPIO 컨트롤러 중에는 I2C로 연결된 확장 칩처럼, 값을 읽으려면 버스로 요청을 보내고 응답을 기다리는 동안 잠들어야 하는 것이 있습니다. 그래서 커널은 읽기 함수를 둘로 나눕니다.
+   - `gpiod_get_value()`: 잠들지 않는 함수입니다. 인터럽트 핸들러처럼 잠들 수 없는 곳에서도 부를 수 있지만, 잠드는 컨트롤러에는 쓸 수 없습니다.
+   - `gpiod_get_value_cansleep()`: 필요하면 잠드는 함수입니다. 어느 컨트롤러에든 쓸 수 있지만, 잠들어도 되는 곳에서만 불러야 합니다.
+
+   probe는 잠들어도 되는 곳이므로 `_cansleep` 판을 쓰면 RP1이 어느 종류인지 따질 필요가 없습니다. "잠들어도 되는 곳"이 무엇인지는 3-2-2의 문맥 절에서 다룹니다.
 
 #### 실습: 루트 노드가 platform 장치가 되고, 우리 드라이버가 묶였다
 

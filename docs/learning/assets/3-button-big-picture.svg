@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="170" viewBox="0 0 680 170">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
+    .h { font-size: 14px; font-weight: bold; }
+    .s { font-size: 12px; fill: #555; }
+  </style>
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="680" height="170" fill="#ffffff"/>
+  <rect x="140" y="30" width="400" height="120" rx="10" fill="none" stroke="#3c8d4f" stroke-dasharray="6 4"/>
+  <text x="340" y="50" class="s" text-anchor="middle" fill="#3c8d4f">우리 드라이버 (커널 안)</text>
+
+  <rect x="16" y="72" width="104" height="56" rx="8" fill="#f2f2f2" stroke="#888"/>
+  <text x="68" y="96" class="h" text-anchor="middle">버튼</text>
+  <text x="68" y="116" class="s" text-anchor="middle">GPIO17</text>
+
+  <rect x="156" y="72" width="112" height="56" rx="8" fill="#f3faf4" stroke="#3c8d4f"/>
+  <text x="212" y="96" class="h" text-anchor="middle">① 알림</text>
+  <text x="212" y="116" class="s" text-anchor="middle">인터럽트</text>
+
+  <rect x="284" y="72" width="112" height="56" rx="8" fill="#f3faf4" stroke="#3c8d4f"/>
+  <text x="340" y="96" class="h" text-anchor="middle">② 확인</text>
+  <text x="340" y="116" class="s" text-anchor="middle">20 ms 뒤 레벨</text>
+
+  <rect x="412" y="72" width="112" height="56" rx="8" fill="#f3faf4" stroke="#3c8d4f"/>
+  <text x="468" y="96" class="h" text-anchor="middle">③ 보관</text>
+  <text x="468" y="116" class="s" text-anchor="middle">이벤트 큐</text>
+
+  <rect x="560" y="72" width="104" height="56" rx="8" fill="#f8f3fb" stroke="#7d58a0"/>
+  <text x="612" y="96" class="h" text-anchor="middle">④ 프로그램</text>
+  <text x="612" y="116" class="s" text-anchor="middle">read()</text>
+
+  <path d="M120,100 L154,100" stroke="#555" marker-end="url(#a)"/>
+  <path d="M268,100 L282,100" stroke="#555" marker-end="url(#a)"/>
+  <path d="M396,100 L410,100" stroke="#555" marker-end="url(#a)"/>
+  <path d="M524,100 L558,100" stroke="#555" marker-end="url(#a)"/>
+</svg>
