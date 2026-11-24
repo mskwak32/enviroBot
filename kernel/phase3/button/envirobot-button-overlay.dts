@@ -1,0 +1,26 @@
+// 버튼 후보 GPIO를 DT 루트의 platform 장치로 기술하는 overlay.
+// 빌드: dtc -@ -I dts -O dtb -o envirobot-button.dtbo envirobot-button-overlay.dts
+// 적용: /boot/firmware/overlays/에 복사하고 config.txt에 dtoverlay=envirobot-button
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2712";
+
+	fragment@0 {
+		// 루트의 자식은 부팅 때 OF 코어가 platform 장치로 만든다
+		target-path = "/";
+
+		__overlay__ {
+			envirobot-button {
+				compatible = "envirobot,button";
+				label = "envirobot-button";
+				// <GPIO 컨트롤러 핀번호 플래그>. 플래그 0 = 액티브 하이.
+				// 헤더 GPIO는 RP1에 있으므로 SoC 쪽 gpio가 아닌 rp1_gpio를 가리킨다
+				button-gpios = <&rp1_gpio 17 0>;
+				// 3.2에서 쓸 debounce 시간(ms). gpio-keys 바인딩과 같은 이름
+				debounce-interval = <20>;
+			};
+		};
+	};
+};

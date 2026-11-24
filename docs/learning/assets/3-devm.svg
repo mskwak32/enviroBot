@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="430" viewBox="0 0 1000 430">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
+    .t { font-size: 20px; font-weight: bold; }
+    .h { font-size: 14px; font-weight: bold; }
+    .s { font-size: 13px; }
+    .l { font-size: 12px; fill: #555; }
+    .m { font-family: Consolas, 'D2Coding', 'Malgun Gothic', 'Noto Sans KR', monospace; font-size: 12px; }
+  </style>
+  <rect width="1000" height="430" fill="#ffffff"/>
+  <text x="20" y="32" class="t">devm — 장치마다 "나중에 돌려줄 목록"을 두고, 연결이 풀릴 때 역순으로 돌려준다</text>
+  <rect x="20" y="52" width="305" height="356" rx="8" fill="#f3faf4" stroke="#3c8d4f"/>
+  <text x="34" y="76" class="h" fill="#3c8d4f">① probe 성공</text>
+  <text x="34" y="100" class="m">devm_kzalloc()     → 목록에 추가</text>
+  <text x="34" y="120" class="m">devm_gpiod_get()   → 목록에 추가</text>
+  <text x="34" y="140" class="s">return 0 (bind)</text>
+  <text x="34" y="168" class="l">struct device의 devres 목록</text>
+  <rect x="34" y="176" width="277" height="30" rx="4" fill="#ffffff" stroke="#999"/>
+  <text x="44" y="196" class="m">1. 메모리 btn  (kfree 예정)</text>
+  <rect x="34" y="212" width="277" height="30" rx="4" fill="#ffffff" stroke="#999"/>
+  <text x="44" y="232" class="m">2. GPIO17     (gpiod_put 예정)</text>
+  <text x="34" y="370" class="l">얻을 때마다 "해제 방법"이 함께</text>
+  <text x="34" y="388" class="l">목록 끝에 쌓인다</text>
+  <rect x="347" y="52" width="305" height="356" rx="8" fill="#fdf6f2" stroke="#c0603a"/>
+  <text x="361" y="76" class="h" fill="#c0603a">② rmmod / unbind</text>
+  <text x="361" y="100" class="m">remove() 호출  → 로그만</text>
+  <text x="361" y="120" class="m">remove()가 끝난 뒤 커널이</text>
+  <text x="361" y="140" class="m">목록을 뒤에서부터 실행</text>
+  <text x="361" y="168" class="l">struct device의 devres 목록</text>
+  <rect x="361" y="176" width="277" height="30" rx="4" fill="#eeeeee" stroke="#999"/>
+  <text x="371" y="196" class="m">2. gpiod_put(GPIO17)  ← 먼저</text>
+  <rect x="361" y="212" width="277" height="30" rx="4" fill="#eeeeee" stroke="#999"/>
+  <text x="371" y="232" class="m">1. kfree(btn)         ← 나중</text>
+  <text x="361" y="370" class="l">나중에 얻은 것을 먼저 돌려준다(LIFO).</text>
+  <text x="361" y="388" class="l">GPIO가 btn을 쓰더라도 안전한 순서</text>
+  <rect x="674" y="52" width="305" height="356" rx="8" fill="#f8f3fb" stroke="#7d58a0"/>
+  <text x="688" y="76" class="h" fill="#7d58a0">③ probe 중간 실패</text>
+  <text x="688" y="100" class="m">devm_kzalloc()     → 목록에 추가</text>
+  <text x="688" y="120" class="m">devm_gpiod_get()   → 실패 (-EBUSY)</text>
+  <text x="688" y="140" class="s">return 오류 (bind 안 됨)</text>
+  <text x="688" y="168" class="l">struct device의 devres 목록</text>
+  <rect x="688" y="176" width="277" height="30" rx="4" fill="#eeeeee" stroke="#999"/>
+  <text x="698" y="196" class="m">1. 메모리 btn  → 자동 kfree</text>
+  <rect x="688" y="212" width="277" height="30" rx="4" fill="#fdeee6" stroke="#999"/>
+  <text x="698" y="232" class="m">2. (얻지 못함)</text>
+  <text x="688" y="370" class="l">실패 경로에서 앞서 얻은 것을</text>
+  <text x="688" y="388" class="l">따로 정리하는 코드가 필요 없다</text>
+</svg>

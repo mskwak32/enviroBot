@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="524" viewBox="0 0 1000 524">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
+    .t { font-size: 20px; font-weight: bold; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; }
+    .l { font-size: 12px; fill: #555; }
+    .m { font-family: Consolas, 'D2Coding', 'Malgun Gothic', 'Noto Sans KR', monospace; font-size: 12px; }
+  </style>
+  <rect width="1000" height="524" fill="#ffffff"/>
+  <text x="20" y="32" class="t">Platform 장치와 I2C 장치 — DT 노드에서 probe까지의 차이</text>
+  <rect x="20" y="50" width="960" height="34" fill="#f4f4f4"/>
+  <text x="30" y="72" class="h">항목</text>
+  <text x="240" y="72" class="h" fill="#7d58a0">Platform</text>
+  <text x="630" y="72" class="h" fill="#3c8d4f">I2C (3-1-3에서 한 것)</text>
+  <rect x="20" y="84" width="960" height="36" fill="#ffffff" stroke="#e5e5e5"/>
+  <text x="30" y="107" class="s">DT 노드 위치</text>
+  <text x="240" y="107" class="s">루트(/) 또는 simple-bus의 자식</text>
+  <text x="630" y="107" class="s">I2C 컨트롤러 노드의 자식</text>
+  <rect x="20" y="120" width="960" height="36" fill="#fafafa" stroke="#e5e5e5"/>
+  <text x="30" y="143" class="s">장치를 만드는 주체</text>
+  <text x="240" y="143" class="s">OF 코어, 부팅 때 (of_platform_populate)</text>
+  <text x="630" y="143" class="s">I2C 코어, 어댑터 등록 때</text>
+  <rect x="20" y="156" width="960" height="36" fill="#ffffff" stroke="#e5e5e5"/>
+  <text x="30" y="179" class="s">장치 객체</text>
+  <text x="240" y="179" class="s">struct platform_device</text>
+  <text x="630" y="179" class="s">struct i2c_client</text>
+  <rect x="20" y="192" width="960" height="36" fill="#fafafa" stroke="#e5e5e5"/>
+  <text x="30" y="215" class="s">주소의 뜻</text>
+  <text x="240" y="215" class="s">reg = 메모리 주소·크기 (없을 수도 있음)</text>
+  <text x="630" y="215" class="s">reg = 버스 위 7비트 주소</text>
+  <rect x="20" y="228" width="960" height="36" fill="#ffffff" stroke="#e5e5e5"/>
+  <text x="30" y="251" class="s">버스 타입</text>
+  <text x="240" y="251" class="s">platform_bus_type (가상 버스)</text>
+  <text x="630" y="251" class="s">i2c_bus_type</text>
+  <rect x="20" y="264" width="960" height="36" fill="#fafafa" stroke="#e5e5e5"/>
+  <text x="30" y="287" class="s">드라이버 객체</text>
+  <text x="240" y="287" class="s">struct platform_driver</text>
+  <text x="630" y="287" class="s">struct i2c_driver</text>
+  <rect x="20" y="300" width="960" height="36" fill="#ffffff" stroke="#e5e5e5"/>
+  <text x="30" y="323" class="s">probe 인자</text>
+  <text x="240" y="323" class="s">probe(struct platform_device *pdev)</text>
+  <text x="630" y="323" class="s">probe(struct i2c_client *client)</text>
+  <rect x="20" y="336" width="960" height="36" fill="#fafafa" stroke="#e5e5e5"/>
+  <text x="30" y="359" class="s">하드웨어 접근</text>
+  <text x="240" y="359" class="s">자원을 받아 직접: ioremap한 레지스터, IRQ, GPIO</text>
+  <text x="630" y="359" class="s">어댑터를 통해 전송: i2c_smbus_*, i2c_master_*</text>
+  <rect x="20" y="372" width="960" height="46" fill="#ffffff" stroke="#e5e5e5"/>
+  <text x="30" y="395" class="s">자원 얻는 함수</text>
+  <text x="240" y="387" class="s">platform_get_irq, devm_platform_ioremap_resource,</text>
+  <text x="240" y="405" class="s">devm_gpiod_get, device_property_read_*</text>
+  <text x="630" y="395" class="s">client->addr, client->irq (필요 시)</text>
+  <rect x="20" y="418" width="960" height="36" fill="#fafafa" stroke="#e5e5e5"/>
+  <text x="30" y="441" class="s">예</text>
+  <text x="240" y="441" class="s">SoC 내부 블록, GPIO 버튼(3.2), PWM 제어기 등</text>
+  <text x="630" y="441" class="s">HDC1080, PCA9685(3.3)</text>
+  <text x="20" y="480" class="s">공통점: DT의 compatible ↔ 드라이버의 of_match_table로 버스 타입이 짝을 짓고, 성공하면 probe, 풀리면 remove가 불린다.</text>
+  <text x="20" y="502" class="l">platform 버스는 실제 배선이 아니라 "주소로 부를 수 없는 장치"들을 디바이스 모델에 올리기 위한 소프트웨어 버스다.</text>
+</svg>

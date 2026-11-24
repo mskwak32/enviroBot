@@ -88,6 +88,36 @@ Phase 2의 비유로 이어 보면, 모듈은 기술자를 실어 오는 운반 
 
 Phase 2의 ebchar는 ③이 없고 버스 짝짓기도 없었습니다. 모듈 init 함수가 ④ `ebchar0`을 `device_create()`로 직접 만들었고, 그때 ⑤ `/dev/ebchar0`도 함께 생겼습니다. Phase 3의 HDC1080은 ③ → ④가 먼저 생기고, ②가 짝지어진 뒤에야 ⑤를 만들 수 있다는 점이 다릅니다.
 
+#### 헷갈리는 점: "장치"는 세 층이고, platform 장치는 가운데 층이다
+
+![장치라는 말의 세 층](assets/3-device-layers.svg)
+
+"장치"라는 말은 세 가지를 가리킵니다. 하드웨어 쪽 장치와 사용자 영역에서 여는 장치 사이에, 커널이 만든 장치 객체가 하나 더 있습니다.
+
+| 층 | 정의 | HDC1080의 예 | 생기는 조건 |
+| --- | --- | --- | --- |
+| ① 물리 하드웨어 | 보드 위의 실제 부품·회로 | HDC1080 칩 | 배선 |
+| ② 커널 장치 객체 | 커널이 하드웨어 하나를 나타내려고 메모리에 만든 구조체. 공통 부분 `struct device`를 품고 있음 | `i2c_client` `1-0040` | DT 노드 등 기술 정보. 드라이버가 없어도 존재 |
+| ③ `/dev` 장치 노드 | 사용자 프로그램이 `open()`하는 입구 파일 | `/dev/envirobot_hdc1080` | 묶인 드라이버가 만들어야 생김 |
+
+platform 장치(`struct platform_device`)는 새로운 네 번째 개념이 아니라 **②의 한 종류**입니다. I2C 버스에 붙은 장치 객체가 `i2c_client`이듯, platform 버스에 붙은 장치 객체가 `platform_device`입니다.
+
+```c
+struct i2c_client {                 struct platform_device {
+    unsigned short addr;  /* 0x40 */    const char *name;
+    struct i2c_adapter *adapter;        struct device dev;      /* 공통 부분 */
+    struct device dev;    /* 공통 부분 */  u32 num_resources;
+    ...                                 struct resource *resource; /* reg, IRQ */
+};                                      ...
+                                    };
+```
+
+두 구조체는 모두 `struct device`를 멤버로 품고, 버스에 따라 다른 정보를 덧붙입니다. I2C는 버스 주소와 어댑터를, platform은 레지스터 주소·IRQ 같은 자원 목록을 붙입니다. 디바이스 모델(sysfs 디렉터리, parent, `driver` 링크, devm 자원, uevent)이 다루는 것은 공통 부분인 `struct device`입니다. 그래서 두 종류 모두 `/sys/bus/<버스>/devices/` 아래에 보이고 `driver` 링크를 가집니다. 커널 코드는 3-1-3의 `container_of`와 같은 방법으로 `struct device`에서 바깥 구조체를 되찾습니다.
+
+지금 보드에도 platform 장치가 이미 있습니다. HDC1080 장치의 sysfs 경로 `/sys/devices/platform/axi/1000120000.pcie/1f00074000.i2c/i2c-1/1-0040`에서 `1f00074000.i2c`가 RP1의 I2C 컨트롤러를 나타내는 platform 장치이고, 여기에 `i2c_designware` 드라이버가 묶여 버스 `i2c-1`을 만들었습니다. 즉 platform 장치(컨트롤러) 아래에 I2C 버스가 생기고, 그 아래에 I2C 장치(센서)가 붙는 부모·자식 관계입니다.
+
+②와 ③도 일대일이 아닙니다. 장치 객체 하나에 `/dev` 입구가 없을 수도(I2C 컨트롤러 자체), 다른 드라이버가 만든 입구가 있을 수도(`i2c-dev`가 버스마다 만든 `/dev/i2c-1`) 있습니다. ③은 드라이버가 필요할 때 만드는 선택 사항입니다.
+
 #### 실습: 켜 둔 i2c-1 노드를 sysfs에서 읽었다
 
 커널이 받은 DT는 `/sys/firmware/devicetree/base`(별칭 `/proc/device-tree`) 아래에 노드는 디렉터리, 속성은 파일로 보입니다. i2c-1 버스의 `of_node` 링크를 따라가 그 버스를 만든 노드를 찾았습니다.
