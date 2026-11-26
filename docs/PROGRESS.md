@@ -4,8 +4,8 @@
 
 ## 1. 현재 상태
 
-- 단계: Phase 3.2 진행 중(3.1 완료). `dtparam=i2c_arm=on`으로 i2c-1(RP1, `Synopsys DesignWare I2C adapter`)을 켰고, CJMCU-1080을 3.3 V로 배선해 0x40에서 제조사 ID `0x4954`·장치 ID `0x5010`(SMBus word, 바이트 뒤집힘)을 읽었고, `i2ctransfer`로 측정 1회 `0x68 0xac 0x9e 0x38` → 27.46 ℃, 61.80 %RH로 손 변환했습니다(사용자 제공 2026-11-23, 기준 계측 없음). overlay `envirobot-hdc1080`으로 `1-0040` 장치를 만들었고, 기존 hdc100x 자동 바인딩을 blacklist로 막아 장치만 남은 상태를 확인했습니다. 직접 작성한 i2c_driver `kernel/phase3/hdc1080/hdc1080.c`를 insmod해 probe·bind·`/dev/envirobot_hdc1080` 생성, 측정(26.1~26.3 ℃, 58.1 %RH), rmmod 후 정리를 확인했습니다(사용자 제공 2026-11-23). platform 실습 `kernel/phase3/button/`은 overlay로 생긴 platform 장치 `envirobot-button`과의 매칭·probe(속성·GPIO17 읽기)·remove를 확인했고, `gpioinfo`·`gpioget`으로 GPIO17 점유(`consumer="button"`, 사용자 요청 거부)와 rmmod 후 devm 반납을 확인했습니다(사용자 제공 2026-11-24). Phase 3.1 완료. 3.2: 택트 스위치를 GPIO17–GND에 배선해 `gpioget`으로 누름 Low/뗌 High를, `gpiomon`으로 채터링(최대 1.56 ms, 대부분 뗄 때)을 실측했습니다(사용자 제공 2026-11-24). 3.2 버튼 드라이버(IRQ 양쪽 에지 → 20 ms delayed work → 레벨 확인 → kfifo → misc `/dev/envirobot_button`의 블로킹 read/poll)를 작성했고, 보드 시험 전입니다. 학습 기록 `docs/learning/3-1-1-…`, `3-1-2-…`.
-- 다음 작업: **버튼 드라이버 보드 시험 — overlay 플래그(액티브 로우 + pull-up) 적용 후 `pinctrl get 17`로 `pu` 확인, `kernel/phase3/button/` 빌드·insmod, `/proc/interrupts` 등록, `test/button_test`로 `EINVAL`·`EAGAIN`·누름/뗌 이벤트, 채터링 중 이벤트가 한 번만 나오는지, rmmod 뒤 IRQ·GPIO 반납을 확인합니다.**
+- 단계: Phase 3.3 시작 전(3.1·3.2 완료). `dtparam=i2c_arm=on`으로 i2c-1(RP1, `Synopsys DesignWare I2C adapter`)을 켰고, CJMCU-1080을 3.3 V로 배선해 0x40에서 제조사 ID `0x4954`·장치 ID `0x5010`(SMBus word, 바이트 뒤집힘)을 읽었고, `i2ctransfer`로 측정 1회 `0x68 0xac 0x9e 0x38` → 27.46 ℃, 61.80 %RH로 손 변환했습니다(사용자 제공 2026-11-23, 기준 계측 없음). overlay `envirobot-hdc1080`으로 `1-0040` 장치를 만들었고, 기존 hdc100x 자동 바인딩을 blacklist로 막아 장치만 남은 상태를 확인했습니다. 직접 작성한 i2c_driver `kernel/phase3/hdc1080/hdc1080.c`를 insmod해 probe·bind·`/dev/envirobot_hdc1080` 생성, 측정(26.1~26.3 ℃, 58.1 %RH), rmmod 후 정리를 확인했습니다(사용자 제공 2026-11-23). platform 실습 `kernel/phase3/button/`은 overlay로 생긴 platform 장치 `envirobot-button`과의 매칭·probe(속성·GPIO17 읽기)·remove를 확인했고, `gpioinfo`·`gpioget`으로 GPIO17 점유(`consumer="button"`, 사용자 요청 거부)와 rmmod 후 devm 반납을 확인했습니다(사용자 제공 2026-11-24). Phase 3.1 완료. 3.2: 택트 스위치를 GPIO17–GND에 배선해 `gpioget`으로 누름 Low/뗌 High를, `gpiomon`으로 채터링(최대 1.56 ms, 대부분 뗄 때)을 실측했습니다(사용자 제공 2026-11-24). 3.2 버튼 드라이버(IRQ 양쪽 에지 → 20 ms delayed work → 레벨 확인 → kfifo → misc `/dev/envirobot_button`의 블로킹 read/poll)를 보드에서 시험해 IRQ 184 등록, pull `pd`→`pu`·액티브 로우 적용, `EINVAL`·`EAGAIN`, 3번 누름에 이벤트 6개, rmmod 뒤 IRQ·노드·GPIO 반납을 확인했습니다(사용자 제공 2026-11-26). probe가 pull 전환 직후 레벨을 읽어 부팅 후 첫 insmod에서 `level=1`이 되던 문제는 `msleep(debounce_ms)`로 고쳐 재부팅 후 `level=0`을 확인했고, 인터럽트 9번이 이벤트 6개로 합쳐지는 debounce 동작을 확인했습니다(사용자 제공 2026-11-26). Phase 3.2 완료. 학습 기록 `docs/learning/3-1-1-…`, `3-1-2-…`.
+- 다음 작업: **Phase 3.3 준비 — 서보 전원(PD 충전기)·PCA9685 logic/V+·공통 GND·극성을 실물로 확인하고 배선도를 정합니다. 서보는 아직 연결하지 않습니다.**
 - 미해결: SD 이미지 복원 미시험.
 - 결정: Phase 1~3은 Pi에서 직접 빌드합니다. 커널 실습 소스는 저장소 `kernel/` 아래에서 관리하고 `scripts/sync-to-pi.ps1`로 Pi의 `~/Projects/EnviroBot/kernel/`에 같은 구조로 복사해 빌드합니다. 버튼은 GPIO17(물리 핀 11)과 GND(물리 핀 9) 사이에 택트 스위치를 두고, RP1 내부 pull-up을 써서 누르면 Low가 되는 액티브 로우로 다룹니다(사용자 결정 2026-11-24). 버튼 이벤트는 input 서브시스템 대신 misc 장치 `/dev/envirobot_button`의 블로킹 `read()`·`poll()`로 전달하며, `read()` 한 번이 이벤트 하나(16바이트 `struct envirobot_button_event`: 누름/뗌, `CLOCK_BOOTTIME` ns)입니다(사용자 결정 2026-11-24, Phase 5 HAL 경로와 일관). HDC1080 드라이버의 사용자 입구는 misc 문자 장치 `/dev/envirobot_hdc1080`이며 `read()` 한 번이 측정 한 번(16바이트 `struct hdc1080_sample`: 밀리 ℃, 밀리 %RH, `CLOCK_BOOTTIME` ns)입니다(사용자 결정 2026-11-23). HDC1080은 표준 `compatible = "ti,hdc1080"`을 쓰고, 기존 `hdc100x` 자동 로드는 `/etc/modprobe.d/` blacklist로 막습니다(사용자 결정 2026-11-23, AOSP에서는 `CONFIG_HDC100X` 제외로 반영). AOSP 빌드는 Phase 4.1에서 WSL을 구성하고 배포판 가상 디스크를 E:에 둡니다. Ubuntu 직접 설치는 WSL로 막힐 때 재검토합니다.
 - 참고: 로드맵 요약은 Notion(Study note / EnviroBot / 프로젝트 개요와 단계별 로드맵)에 있습니다.
@@ -95,8 +95,14 @@
 
 #### 3.2 GPIO 버튼과 IRQ
 
-- [ ] 실제 입력 회로/핀/DT를 확인했습니다.
-- [ ] IRQ와 debounce, 이벤트 전달 및 자원 해제를 확인했습니다.
+- [x] 실제 입력 회로/핀/DT를 확인했습니다.
+  - 출처: 사용자 제공 2026-11-24, 2026-11-26
+  - 내용: GPIO17–GND 택트 스위치, overlay 플래그 17 적용 후 `pinctrl` `pd`→`pu`, `gpioinfo` `active-low bias=pull-up`
+  - 기록: `docs/learning/3-2-1-GPIO-버튼-입력과-채터링.md`, `3-2-2-버튼-IRQ와-이벤트-전달.md`
+- [x] IRQ와 debounce, 이벤트 전달 및 자원 해제를 확인했습니다.
+  - 출처: 사용자 제공 2026-11-26
+  - 내용: IRQ 184 등록, 인터럽트 9번 → 이벤트 6개(누름·뗌 교대), `EINVAL`·`EAGAIN`, rmmod 뒤 IRQ·`/dev` 노드·GPIO 반납, 재부팅 후 첫 insmod `level=0`
+  - 기록: `docs/learning/3-2-2-버튼-IRQ와-이벤트-전달.md`
 
 #### 3.3 PCA9685와 두 서보
 

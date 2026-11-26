@@ -44,6 +44,7 @@
 | ID | 날짜 | 계층 | 증상 | 원인 | 해결 | 상세 |
 | --- | --- | --- | --- | --- | --- | --- |
 | F-001 | 2026-11-23 | Kernel / Device Tree | HDC1080 DT 노드를 넣자 우리 드라이버를 올리기 전에 0x40이 `UU`, `driver` 링크가 `hdc100x` | 장치 MODALIAS `of:…Cti,hdc1080`이 커널 기본 모듈 hdc100x의 alias와 일치해 udev가 자동 로드·바인딩 | 표준 바인딩은 유지하고 `/etc/modprobe.d/` blacklist로 자동 로드만 차단. 재부팅 후 장치만 남고 드라이버 없음, `i2cdetect` `40` 확인 | [3-1-2 학습 기록](learning/3-1-2-Device-Tree와-드라이버-매칭.md#기존-hdc100x-드라이버가-hdc1080을-먼저-차지함) |
+| F-002 | 2026-11-26 | Kernel / GPIO | 부팅 후 첫 insmod에서만 버튼을 뗀 상태가 누름(`level=1`)으로 읽혀 첫 누름 이벤트가 빠질 상황 | DT의 pull-up 플래그로 pull이 `pd`→`pu`로 바뀐 직후 probe가 레벨을 읽어, 전압이 오르기 전 Low 값을 기준 상태로 삼음 | probe에서 레벨을 읽기 전 `msleep(debounce_ms)`. 재부팅 후 `level=0` 재현 확인 | [3-2-2 학습 기록](learning/3-2-2-버튼-IRQ와-이벤트-전달.md#문제-부팅-후-첫-insmod에서-뗀-상태가-누름으로-읽혔다) |
 
 ## 3. 면접 대비 질문
 

@@ -7,6 +7,7 @@
 #include <linux/err.h>
 #include <linux/fs.h>
 #include <linux/gpio/consumer.h>
+#include <linux/delay.h>
 #include <linux/interrupt.h>
 #include <linux/kfifo.h>
 #include <linux/ktime.h>
@@ -160,6 +161,10 @@ static int envirobot_button_probe(struct platform_device *pdev) {
     btn->gpio = devm_gpiod_get(dev, "button", GPIOD_IN);
     if (IS_ERR(btn->gpio))
         return dev_err_probe(dev, PTR_ERR(btn->gpio), "button gpio get failed\n");
+
+    /* 핀을 요청하며 pull이 pd에서 pu로 바뀌면 전압이 오르는 동안 Low로 읽힐 수 있다.
+       부팅 후 첫 insmod에서 뗀 상태가 level=1로 읽혀, 안정될 시간을 둔 뒤 읽는다 */
+    msleep(btn->debounce_ms);
 
     /* 시작 레벨을 기준으로 삼아, 이후 바뀔 때만 이벤트를 만든다 */
     btn->last = gpiod_get_value_cansleep(btn->gpio);
