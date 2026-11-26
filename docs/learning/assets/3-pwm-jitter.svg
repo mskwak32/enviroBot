@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+  </style>
+  <rect width="720" height="240" fill="#ffffff"/>
+  <text x="20" y="78" class="h">① 소프트웨어 GPIO</text>
+  <text x="20" y="178" class="h">② PCA9685</text>
+  <path d="M190 100 L190 60 L210 60 L210 100 L290 100 L290 60 L318 60 L318 100 L390 100 L390 60 L406 60 L406 100 L490 100 L490 60 L524 60 L524 100 L590 100 L590 60 L612 60 L612 100 L690 100" fill="none" stroke="#D85A30" stroke-width="2"/>
+  <path d="M190 200 L190 160 L212 160 L212 200 L290 200 L290 160 L312 160 L312 200 L390 200 L390 160 L412 160 L412 200 L490 200 L490 160 L512 160 L512 200 L590 200 L590 160 L612 160 L612 200 L690 200" fill="none" stroke="#378ADD" stroke-width="2"/>
+</svg>

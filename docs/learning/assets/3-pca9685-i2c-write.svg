@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 16px; font-weight: bold; }
+  </style>
+  <rect width="720" height="200" fill="#ffffff"/>
+  <rect x="30" y="60" width="90" height="56" rx="4" fill="#ececec" stroke="#888"/>
+  <rect x="140" y="60" width="140" height="56" rx="4" fill="#e6f1fb" stroke="#378ADD"/>
+  <rect x="300" y="60" width="140" height="56" rx="4" fill="#faeeda" stroke="#BA7517"/>
+  <rect x="460" y="60" width="140" height="56" rx="4" fill="#faece7" stroke="#D85A30"/>
+  <rect x="620" y="60" width="70" height="56" rx="4" fill="#ececec" stroke="#888"/>
+  <text x="75" y="93" class="m" text-anchor="middle">START</text>
+  <text x="210" y="93" class="m" text-anchor="middle">0x41 + W</text>
+  <text x="370" y="93" class="m" text-anchor="middle">0x0C</text>
+  <text x="530" y="93" class="m" text-anchor="middle">0x33</text>
+  <text x="655" y="93" class="m" text-anchor="middle">STOP</text>
+  <text x="210" y="150" class="h" text-anchor="middle">① 장치</text>
+  <text x="370" y="150" class="h" text-anchor="middle">② 레지스터 주소</text>
+  <text x="530" y="150" class="h" text-anchor="middle">③ 값</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="230" viewBox="0 0 720 230">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .v { font-size: 16px; font-weight: bold; }
+  </style>
+  <rect width="720" height="230" fill="#ffffff"/>
+  <text x="184" y="50" class="h" text-anchor="middle">① LED1_OFF_H (0x0D)</text>
+  <text x="520" y="50" class="h" text-anchor="middle">② LED1_OFF_L (0x0C)</text>
+  <g stroke="#888">
+    <rect x="40" y="70" width="36" height="44" fill="#ececec"/>
+    <rect x="76" y="70" width="36" height="44" fill="#ececec"/>
+    <rect x="112" y="70" width="36" height="44" fill="#ececec"/>
+    <rect x="148" y="70" width="36" height="44" fill="#faeeda"/>
+    <rect x="184" y="70" width="36" height="44" fill="#e6f1fb"/>
+    <rect x="220" y="70" width="36" height="44" fill="#e6f1fb"/>
+    <rect x="256" y="70" width="36" height="44" fill="#e6f1fb"/>
+    <rect x="292" y="70" width="36" height="44" fill="#e6f1fb"/>
+    <rect x="376" y="70" width="36" height="44" fill="#e6f1fb"/>
+    <rect x="412" y="70" width="36" height="44" fill="#e6f1fb"/>
+    <rect x="448" y="70" width="36" height="44" fill="#e6f1fb"/>
+    <rect x="484" y="70" width="36" height="44" fill="#e6f1fb"/>
+    <rect x="520" y="70" width="36" height="44" fill="#e6f1fb"/>
+    <rect x="556" y="70" width="36" height="44" fill="#e6f1fb"/>
+    <rect x="592" y="70" width="36" height="44" fill="#e6f1fb"/>
+    <rect x="628" y="70" width="36" height="44" fill="#e6f1fb"/>
+  </g>
+  <g class="v" text-anchor="middle">
+    <text x="58" y="98">0</text><text x="94" y="98">0</text><text x="130" y="98">0</text><text x="166" y="98">0</text>
+    <text x="202" y="98">0</text><text x="238" y="98">0</text><text x="274" y="98">0</text><text x="310" y="98">1</text>
+    <text x="394" y="98">0</text><text x="430" y="98">0</text><text x="466" y="98">1</text><text x="502" y="98">1</text>
+    <text x="538" y="98">0</text><text x="574" y="98">0</text><text x="610" y="98">1</text><text x="646" y="98">1</text>
+  </g>
+  <line x1="184" y1="132" x2="664" y2="132" stroke="#555"/>
+  <line x1="184" y1="122" x2="184" y2="132" stroke="#555"/>
+  <line x1="664" y1="122" x2="664" y2="132" stroke="#555"/>
+  <text x="424" y="162" class="h" text-anchor="middle">③ 12비트 OFF = 307 (0x133)</text>
+  <text x="94" y="162" class="h" text-anchor="middle">예약</text>
+  <text x="166" y="200" class="h" text-anchor="middle">④ full OFF</text>
+  <line x1="166" y1="116" x2="166" y2="182" stroke="#BA7517" stroke-dasharray="3 3"/>
+</svg>

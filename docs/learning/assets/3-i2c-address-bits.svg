@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+    .v { font-size: 20px; font-weight: bold; }
+  </style>
+  <rect width="720" height="240" fill="#ffffff"/>
+  <line x1="60" y1="72" x2="586" y2="72" stroke="#555" stroke-width="1"/>
+  <line x1="60" y1="72" x2="60" y2="82" stroke="#555" stroke-width="1"/>
+  <line x1="586" y1="72" x2="586" y2="82" stroke="#555" stroke-width="1"/>
+  <text x="323" y="58" class="h" text-anchor="middle">7비트 주소 = 0x41</text>
+  <g>
+    <rect x="60" y="90" width="70" height="70" rx="4" fill="#ececec" stroke="#888"/>
+    <rect x="136" y="90" width="70" height="70" rx="4" fill="#e6f1fb" stroke="#378ADD"/>
+    <rect x="212" y="90" width="70" height="70" rx="4" fill="#e6f1fb" stroke="#378ADD"/>
+    <rect x="288" y="90" width="70" height="70" rx="4" fill="#e6f1fb" stroke="#378ADD"/>
+    <rect x="364" y="90" width="70" height="70" rx="4" fill="#e6f1fb" stroke="#378ADD"/>
+    <rect x="440" y="90" width="70" height="70" rx="4" fill="#e6f1fb" stroke="#378ADD"/>
+    <rect x="516" y="90" width="70" height="70" rx="4" fill="#faece7" stroke="#D85A30" stroke-width="2"/>
+    <rect x="592" y="90" width="70" height="70" rx="4" fill="#ffffff" stroke="#888" stroke-dasharray="4 3"/>
+  </g>
+  <text x="95" y="110" class="s" text-anchor="middle">고정</text>
+  <text x="171" y="110" class="s" text-anchor="middle">A5</text>
+  <text x="247" y="110" class="s" text-anchor="middle">A4</text>
+  <text x="323" y="110" class="s" text-anchor="middle">A3</text>
+  <text x="399" y="110" class="s" text-anchor="middle">A2</text>
+  <text x="475" y="110" class="s" text-anchor="middle">A1</text>
+  <text x="551" y="110" class="s" text-anchor="middle">A0</text>
+  <text x="627" y="110" class="s" text-anchor="middle">R/W</text>
+  <text x="95" y="145" class="v" text-anchor="middle">1</text>
+  <text x="171" y="145" class="v" text-anchor="middle">0</text>
+  <text x="247" y="145" class="v" text-anchor="middle">0</text>
+  <text x="323" y="145" class="v" text-anchor="middle">0</text>
+  <text x="399" y="145" class="v" text-anchor="middle">0</text>
+  <text x="475" y="145" class="v" text-anchor="middle">0</text>
+  <text x="551" y="145" class="v" text-anchor="middle">1</text>
+  <text x="627" y="145" class="v" text-anchor="middle">0/1</text>
+  <line x1="136" y1="178" x2="586" y2="178" stroke="#555" stroke-width="1"/>
+  <line x1="136" y1="168" x2="136" y2="178" stroke="#555" stroke-width="1"/>
+  <line x1="586" y1="168" x2="586" y2="178" stroke="#555" stroke-width="1"/>
+  <text x="95" y="205" class="h" text-anchor="middle">①</text>
+  <text x="361" y="205" class="h" text-anchor="middle">② 주소 패드 6개</text>
+  <text x="627" y="205" class="h" text-anchor="middle">③</text>
+</svg>

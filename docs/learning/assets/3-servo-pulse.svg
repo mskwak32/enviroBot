@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+  </style>
+  <rect width="720" height="290" fill="#ffffff"/>
+  <text x="20" y="94" class="s">PWM</text>
+  <text x="20" y="202" class="s">각도</text>
+  <text x="195" y="50" class="h" text-anchor="middle">① 같은 폭 반복</text>
+  <text x="510" y="50" class="h" text-anchor="middle">③ 새 폭 반복</text>
+  <path d="M110 110 L110 70 L126 70 L126 110 L200 110 L200 70 L216 70 L216 110 L290 110 L290 70 L306 70 L306 110 L380 110 L380 70 L404 70 L404 110 L470 110 L470 70 L494 70 L494 110 L560 110 L560 70 L584 70 L584 110 L650 110" fill="none" stroke="#378ADD" stroke-width="2"/>
+  <line x1="110" y1="128" x2="200" y2="128" stroke="#888" stroke-width="1"/>
+  <line x1="110" y1="123" x2="110" y2="133" stroke="#888" stroke-width="1"/>
+  <line x1="200" y1="123" x2="200" y2="133" stroke="#888" stroke-width="1"/>
+  <text x="155" y="150" class="s" text-anchor="middle">20 ms 주기</text>
+  <path d="M110 215 L380 215 L420 180 L650 180" fill="none" stroke="#D85A30" stroke-width="2"/>
+  <line x1="350" y1="60" x2="350" y2="235" stroke="#888" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="350" y="262" class="h" text-anchor="middle">② 레지스터 기록</text>
+</svg>
