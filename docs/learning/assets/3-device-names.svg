@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .m { font-family: Consolas, 'D2Coding', 'Malgun Gothic', monospace; font-size: 12px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5"/></marker></defs>
+  <rect width="720" height="340" fill="#ffffff"/>
+  <text x="262" y="35" class="h" text-anchor="middle">HDC1080</text>
+  <text x="442" y="35" class="h" text-anchor="middle">PCA9685</text>
+  <text x="622" y="35" class="h" text-anchor="middle">버튼</text>
+  <text x="20" y="82" class="h">① DT 노드</text>
+  <text x="20" y="152" class="h">② 버스 장치</text>
+  <text x="20" y="222" class="h">③ class 장치</text>
+  <text x="20" y="292" class="h">④ /dev 노드</text>
+  <g fill="#faeeda" stroke="#BA7517"><rect x="180" y="60" width="165" height="36" rx="4"/><rect x="360" y="60" width="165" height="36" rx="4"/><rect x="540" y="60" width="165" height="36" rx="4"/></g>
+  <g fill="#e6f1fb" stroke="#378ADD"><rect x="180" y="130" width="165" height="36" rx="4"/><rect x="360" y="130" width="165" height="36" rx="4"/><rect x="540" y="130" width="165" height="36" rx="4"/></g>
+  <g fill="#eeedfe" stroke="#534AB7"><rect x="180" y="200" width="165" height="36" rx="4"/><rect x="360" y="200" width="165" height="36" rx="4"/><rect x="540" y="200" width="165" height="36" rx="4"/></g>
+  <g fill="#e1f5ee" stroke="#0F6E56"><rect x="180" y="270" width="165" height="36" rx="4"/><rect x="540" y="270" width="165" height="36" rx="4"/></g>
+  <rect x="360" y="270" width="165" height="36" rx="4" fill="#ffffff" stroke="#888" stroke-dasharray="4 3"/>
+  <g class="m" text-anchor="middle">
+    <text x="262" y="82">hdc1080@40</text><text x="442" y="82">pwm@41</text><text x="622" y="82">envirobot-button</text>
+    <text x="262" y="152">i2c 1-0040</text><text x="442" y="152">i2c 1-0041</text><text x="622" y="152">platform</text>
+    <text x="262" y="222">misc</text><text x="442" y="222">pwm pwmchip1</text><text x="622" y="222">misc</text>
+    <text x="262" y="292">envirobot_hdc1080</text><text x="442" y="292">없음</text><text x="622" y="292">envirobot_button</text>
+  </g>
+  <g stroke="#888" stroke-width="1.2" marker-end="url(#a)">
+    <line x1="262" y1="97" x2="262" y2="128"/><line x1="442" y1="97" x2="442" y2="128"/><line x1="622" y1="97" x2="622" y2="128"/>
+    <line x1="262" y1="167" x2="262" y2="198"/><line x1="442" y1="167" x2="442" y2="198"/><line x1="622" y1="167" x2="622" y2="198"/>
+    <line x1="262" y1="237" x2="262" y2="268"/><line x1="622" y1="237" x2="622" y2="268"/>
+  </g>
+</svg>

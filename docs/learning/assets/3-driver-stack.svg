@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5"/></marker></defs>
+  <rect width="720" height="400" fill="#ffffff"/>
+  <text x="15" y="49" class="h">사용자 프로그램</text>
+  <text x="15" y="124" class="h">① 상위 드라이버</text>
+  <text x="15" y="199" class="h">② 코어</text>
+  <text x="15" y="274" class="h">③ 하위 드라이버</text>
+  <text x="15" y="349" class="h">하드웨어</text>
+  <rect x="150" y="28" width="560" height="36" rx="6" fill="#ececec" stroke="#888"/>
+  <g fill="#eeedfe" stroke="#534AB7"><rect x="150" y="104" width="170" height="36" rx="6"/><rect x="345" y="104" width="170" height="36" rx="6"/><rect x="540" y="104" width="170" height="36" rx="6"/></g>
+  <g fill="#e1f5ee" stroke="#0F6E56"><rect x="150" y="179" width="170" height="36" rx="6"/><rect x="345" y="179" width="170" height="36" rx="6"/><rect x="540" y="179" width="170" height="36" rx="6"/></g>
+  <g fill="#faeeda" stroke="#BA7517"><rect x="150" y="254" width="170" height="36" rx="6"/><rect x="345" y="254" width="170" height="36" rx="6"/><rect x="540" y="254" width="170" height="36" rx="6"/></g>
+  <g fill="#ffffff" stroke="#888"><rect x="150" y="329" width="170" height="36" rx="6"/><rect x="345" y="329" width="170" height="36" rx="6"/><rect x="540" y="329" width="170" height="36" rx="6"/></g>
+  <g class="s" text-anchor="middle">
+    <text x="430" y="51">/dev, sysfs</text>
+    <text x="235" y="127">버튼</text><text x="430" y="127">HDC1080</text><text x="625" y="127">서보 (예정)</text>
+    <text x="235" y="202">GPIO 코어</text><text x="430" y="202">I2C 코어</text><text x="625" y="202">PWM 코어</text>
+    <text x="235" y="277">RP1 GPIO</text><text x="430" y="277">RP1 I2C</text><text x="625" y="277">pwm-pca9685</text>
+    <text x="235" y="352">GPIO17 핀</text><text x="430" y="352">HDC1080 칩</text><text x="625" y="352">PCA9685 칩</text>
+  </g>
+  <g stroke="#888" stroke-width="1.2" marker-end="url(#a)">
+    <line x1="235" y1="64" x2="235" y2="102"/><line x1="430" y1="64" x2="430" y2="102"/><line x1="625" y1="64" x2="625" y2="102"/>
+    <line x1="235" y1="140" x2="235" y2="177"/><line x1="430" y1="140" x2="430" y2="177"/><line x1="625" y1="140" x2="625" y2="177"/>
+    <line x1="235" y1="215" x2="235" y2="252"/><line x1="430" y1="215" x2="430" y2="252"/><line x1="625" y1="215" x2="625" y2="252"/>
+    <line x1="235" y1="290" x2="235" y2="327"/><line x1="430" y1="290" x2="430" y2="327"/><line x1="625" y1="290" x2="625" y2="327"/>
+  </g>
+</svg>

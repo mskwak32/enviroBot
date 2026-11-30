@@ -118,6 +118,34 @@ struct i2c_client {                 struct platform_device {
 
 ②와 ③도 일대일이 아닙니다. 장치 객체 하나에 `/dev` 입구가 없을 수도(I2C 컨트롤러 자체), 다른 드라이버가 만든 입구가 있을 수도(`i2c-dev`가 버스마다 만든 `/dev/i2c-1`) 있습니다. ③은 드라이버가 필요할 때 만드는 선택 사항입니다.
 
+#### 헷갈리는 점: "장치"와 "노드"가 붙는 이름 전체 비교
+
+![HDC1080, PCA9685, 버튼이 DT 노드에서 /dev 노드까지 각 층에서 갖는 이름](assets/3-device-names.svg)
+
+3.3까지 진행하면서 "장치"가 붙는 이름이 늘었습니다. 위의 세 층 중 ② 커널 장치 객체가 다시 두 종류로 나뉘고, DT 노드와 sysfs 디렉터리까지 함께 놓으면 다음과 같습니다. 그림의 번호는 표의 번호와 같습니다.
+
+| | 정의 | 장치인가 | 존재하는 곳 | 보드의 예 |
+| --- | --- | --- | --- | --- |
+| 물리 장치 | 보드 위의 실제 칩 | 장치(하드웨어) | 보드 | HDC1080 칩, PCA9685 칩, 택트 스위치 |
+| ① DT 노드 | "어느 버스 어느 주소에 무엇이 있다"를 적은 기술 데이터 | 아님. 장치를 만들라는 기록 | 펌웨어가 넘긴 DT, `/sys/firmware/devicetree/base` | `hdc1080@40`, `pwm@41`, `envirobot-button` |
+| ② 버스 장치 | DT 노드를 읽고 커널이 만든 장치 객체. 버스에 붙어 드라이버와 짝지어지는 대상. I2C 버스면 `i2c_client`, platform 버스면 `platform_device` | 장치(커널 객체) | 커널 메모리, `/sys/bus/<버스>/devices/` | I2C `1-0040`, I2C `1-0041`, platform `envirobot-button` |
+| ③ class 장치 | probe에 성공한 드라이버가 "이 장치로 할 수 있는 기능"을 보여 주려고 추가로 등록한 장치 객체. 부모가 ②이고, 기능 종류(class)별로 모아 보인다 | 장치(커널 객체, 논리적) | 커널 메모리, `/sys/class/<종류>/` | misc `envirobot_hdc1080`, pwm `pwmchip1`, misc `envirobot_button` |
+| ④ `/dev` 장치 노드 | 사용자 프로그램이 `open()`·`read()`하는 특수 파일. major:minor 번호로 드라이버의 파일 연산과 이어진다 | 파일(입구) | `/dev` | `/dev/envirobot_hdc1080`, `/dev/envirobot_button`. PCA9685는 없음 |
+| sysfs 장치 디렉터리 | ②·③ 객체를 파일 형태로 보여 주는 디렉터리 | 아님. 객체를 보여 주는 창 | `/sys/devices/…` (다른 경로는 이곳으로 가는 링크) | `/sys/bus/i2c/devices/1-0041`, `/sys/class/pwm/pwmchip1` |
+
+그림의 세 열을 위에서 아래로 따라 읽습니다.
+
+1. ① DT 노드는 기록일 뿐이고, 커널이 이것을 읽어 ② 버스 장치를 만듭니다. HDC1080·PCA9685는 I2C 컨트롤러 노드 아래에 있어 I2C 장치가 되고, 버튼은 루트 아래에 있어 platform 장치가 됩니다(3-1-4).
+2. 버스가 ②와 드라이버를 짝지어 probe를 호출합니다.
+3. probe에서 드라이버가 ③ class 장치를 등록합니다. HDC1080·버튼 드라이버는 misc 장치(번호 하나로 간단히 문자 장치를 만드는 틀, 3-1-3)를, `pwm-pca9685`는 PWM 코어를 거쳐 `pwmchip1`을 등록했습니다.
+4. ③에 major:minor 번호가 있으면 udev가 ④ `/dev` 노드를 만듭니다. misc 장치는 번호가 있어 `/dev` 노드가 생기지만, PWM 코어는 번호를 주지 않아 `pwmchip1`에는 `/dev` 노드가 없습니다. 대신 sysfs 파일(`export`, `period` 등)로 쓸 수 있게 열어 둡니다.
+
+"노드"도 두 뜻으로 쓰입니다. ① DT 노드는 Device Tree 안의 한 항목(기록)이고, ④ 장치 노드는 `/dev` 아래의 파일입니다. 이름만 비슷하고 서로 다른 것입니다. 마찬가지로 sysfs의 디렉터리는 장치 그 자체가 아니라 커널 메모리에 있는 장치 객체를 보여 주는 창입니다. `/sys/bus/i2c/devices/1-0041`과 `/sys/class/pwm/pwmchip1`은 모두 `/sys/devices/…` 아래 실제 디렉터리로 가는 링크이고, `readlink -f`로 따라가면 `pwmchip1`이 `1-0041`의 하위 디렉터리에 있는 것이 보입니다.
+
+`hdc1080@40(DT 노드) → 1-0040(I2C 장치) → probe → envirobot_hdc1080(misc class 장치) → /dev/envirobot_hdc1080(장치 노드)`
+
+`pwm@41(DT 노드) → 1-0041(I2C 장치) → probe → pwmchip1(pwm class 장치) → /dev 노드 없음, sysfs 파일로 제어`
+
 #### 실습: 켜 둔 i2c-1 노드를 sysfs에서 읽었다
 
 커널이 받은 DT는 `/sys/firmware/devicetree/base`(별칭 `/proc/device-tree`) 아래에 노드는 디렉터리, 속성은 파일로 보입니다. i2c-1 버스의 `of_node` 링크를 따라가 그 버스를 만든 노드를 찾았습니다.

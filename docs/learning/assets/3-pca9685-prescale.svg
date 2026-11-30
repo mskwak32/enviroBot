@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="270" viewBox="0 0 720 270">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .v { font-size: 15px; font-weight: bold; fill: #0C447C; }
+  </style>
+  <rect width="720" height="270" fill="#ffffff"/>
+  <text x="60" y="40" class="h">① 클럭 틱 40 ns</text>
+  <g stroke="#888" stroke-width="2">
+    <line x1="60" y1="55" x2="60" y2="75"/><line x1="85" y1="55" x2="85" y2="75"/><line x1="110" y1="55" x2="110" y2="75"/><line x1="135" y1="55" x2="135" y2="75"/><line x1="160" y1="55" x2="160" y2="75"/><line x1="185" y1="55" x2="185" y2="75"/>
+    <line x1="210" y1="55" x2="210" y2="75"/><line x1="235" y1="55" x2="235" y2="75"/><line x1="260" y1="55" x2="260" y2="75"/><line x1="285" y1="55" x2="285" y2="75"/><line x1="310" y1="55" x2="310" y2="75"/><line x1="335" y1="55" x2="335" y2="75"/>
+    <line x1="360" y1="55" x2="360" y2="75"/><line x1="385" y1="55" x2="385" y2="75"/><line x1="410" y1="55" x2="410" y2="75"/><line x1="435" y1="55" x2="435" y2="75"/><line x1="460" y1="55" x2="460" y2="75"/><line x1="485" y1="55" x2="485" y2="75"/>
+    <line x1="510" y1="55" x2="510" y2="75"/><line x1="535" y1="55" x2="535" y2="75"/><line x1="560" y1="55" x2="560" y2="75"/><line x1="585" y1="55" x2="585" y2="75"/><line x1="610" y1="55" x2="610" y2="75"/><line x1="635" y1="55" x2="635" y2="75"/>
+  </g>
+  <g stroke="#BA7517" stroke-width="1.5" fill="none">
+    <path d="M60 85 L60 92 L205 92 L205 85"/><path d="M210 85 L210 92 L355 92 L355 85"/><path d="M360 85 L360 92 L505 92 L505 85"/><path d="M510 85 L510 92 L655 92 L655 85"/>
+  </g>
+  <text x="132" y="115" class="h" text-anchor="middle">② 122틱마다 +1</text>
+  <g fill="#e6f1fb" stroke="#378ADD">
+    <rect x="60" y="140" width="145" height="40" rx="4"/><rect x="210" y="140" width="145" height="40" rx="4"/><rect x="360" y="140" width="145" height="40" rx="4"/><rect x="510" y="140" width="145" height="40" rx="4"/>
+  </g>
+  <text x="132" y="166" class="v" text-anchor="middle">0</text>
+  <text x="282" y="166" class="v" text-anchor="middle">1</text>
+  <text x="432" y="166" class="v" text-anchor="middle">2</text>
+  <text x="582" y="166" class="v" text-anchor="middle">… 4095</text>
+  <path d="M60 195 L60 205 L655 205 L655 195" stroke="#555" fill="none"/>
+  <text x="357" y="235" class="h" text-anchor="middle">③ 카운터 4096번 = 1주기 (약 20 ms)</text>
+</svg>

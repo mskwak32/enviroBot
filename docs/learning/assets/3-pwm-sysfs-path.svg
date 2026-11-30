@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5"/></marker></defs>
+  <rect width="720" height="400" fill="#ffffff"/>
+  <line x1="20" y1="110" x2="700" y2="110" stroke="#888" stroke-dasharray="6 4"/>
+  <text x="690" y="100" class="s" text-anchor="end">사용자 공간</text>
+  <text x="690" y="128" class="s" text-anchor="end">커널</text>
+  <rect x="60" y="30" width="220" height="50" rx="8" fill="#ececec" stroke="#888"/>
+  <text x="170" y="60" class="h" text-anchor="middle">셸 (echo, cat)</text>
+  <rect x="60" y="140" width="220" height="50" rx="8" fill="#faeeda" stroke="#BA7517"/>
+  <text x="170" y="170" class="h" text-anchor="middle">① sysfs pwmchip1</text>
+  <rect x="420" y="140" width="220" height="50" rx="8" fill="#eeedfe" stroke="#534AB7"/>
+  <text x="530" y="170" class="h" text-anchor="middle">② 서보 드라이버</text>
+  <rect x="240" y="230" width="240" height="50" rx="8" fill="#e1f5ee" stroke="#0F6E56"/>
+  <text x="360" y="260" class="h" text-anchor="middle">③ PWM 코어</text>
+  <rect x="240" y="320" width="240" height="50" rx="8" fill="#eeedfe" stroke="#534AB7"/>
+  <text x="360" y="350" class="h" text-anchor="middle">pwm-pca9685 → 칩</text>
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <line x1="170" y1="80" x2="170" y2="138"/>
+    <path d="M170 190 L170 255 L238 255"/>
+    <path d="M530 190 L530 255 L482 255"/>
+    <line x1="360" y1="280" x2="360" y2="318"/>
+  </g>
+</svg>
