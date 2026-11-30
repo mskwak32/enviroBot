@@ -1,61 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470">
-  <style>
-    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
-    .t { font-size: 20px; font-weight: bold; }
-    .h { font-size: 15px; font-weight: bold; }
-    .s { font-size: 13px; }
-    .l { font-size: 12px; fill: #555; }
-    .m { font-family: Consolas, 'D2Coding', 'Malgun Gothic', 'Noto Sans KR', monospace; font-size: 13px; }
-  </style>
-  <rect width="1000" height="470" fill="#ffffff"/>
-  <text x="20" y="34" class="t">I2C 버스 — 선 두 개를 여러 장치가 함께 쓰고, 주소로 상대를 고른다</text>
-
-  <!-- 3.3V rail -->
-  <line x1="300" y1="80" x2="760" y2="80" stroke="#c0603a" stroke-width="2"/>
-  <text x="770" y="85" class="s" fill="#c0603a">3.3 V</text>
-
-  <!-- pull-up resistors -->
-  <rect x="392" y="92" width="16" height="50" fill="#fdeee6" stroke="#c0603a"/>
-  <line x1="400" y1="80" x2="400" y2="92" stroke="#c0603a" stroke-width="2"/>
-  <line x1="400" y1="142" x2="400" y2="190" stroke="#c0603a" stroke-width="2"/>
-  <rect x="452" y="92" width="16" height="50" fill="#fdeee6" stroke="#c0603a"/>
-  <line x1="460" y1="80" x2="460" y2="92" stroke="#c0603a" stroke-width="2"/>
-  <line x1="460" y1="142" x2="460" y2="240" stroke="#c0603a" stroke-width="2"/>
-  <text x="480" y="112" class="s">pull-up 저항</text>
-  <text x="480" y="130" class="l">모든 장치가 놓으면 선이 3.3 V(High)가 된다</text>
-
-  <!-- bus lines -->
-  <line x1="200" y1="190" x2="860" y2="190" stroke="#4a7bb7" stroke-width="3"/>
-  <line x1="200" y1="240" x2="860" y2="240" stroke="#3c8d4f" stroke-width="3"/>
-  <circle cx="400" cy="190" r="4" fill="#c0603a"/>
-  <circle cx="460" cy="240" r="4" fill="#c0603a"/>
-  <text x="870" y="195" class="h" fill="#4a7bb7">SDA</text>
-  <text x="870" y="245" class="h" fill="#3c8d4f">SCL</text>
-  <text x="905" y="195" class="l">데이터 신호</text>
-  <text x="905" y="245" class="l">클럭 신호</text>
-
-  <!-- master -->
-  <rect x="30" y="160" width="170" height="110" rx="6" fill="#d6e4f5" stroke="#4a7bb7"/>
-  <text x="115" y="190" class="h" text-anchor="middle">Pi (마스터)</text>
-  <text x="115" y="212" class="s" text-anchor="middle">i2c-1 컨트롤러</text>
-  <text x="115" y="232" class="l" text-anchor="middle">물리 핀 3 = SDA</text>
-  <text x="115" y="250" class="l" text-anchor="middle">물리 핀 5 = SCL</text>
-
-  <!-- devices -->
-  <line x1="560" y1="190" x2="560" y2="300" stroke="#4a7bb7" stroke-width="2"/>
-  <line x1="590" y1="240" x2="590" y2="300" stroke="#3c8d4f" stroke-width="2"/>
-  <rect x="510" y="300" width="130" height="70" rx="6" fill="#cfe8d4" stroke="#3c8d4f"/>
-  <text x="575" y="328" class="h" text-anchor="middle">HDC1080</text>
-  <text x="575" y="350" class="m" text-anchor="middle">주소 0x40</text>
-
-  <line x1="720" y1="190" x2="720" y2="300" stroke="#4a7bb7" stroke-width="2" stroke-dasharray="5,4"/>
-  <line x1="750" y1="240" x2="750" y2="300" stroke="#3c8d4f" stroke-width="2" stroke-dasharray="5,4"/>
-  <rect x="670" y="300" width="130" height="70" rx="6" fill="#f4f4f4" stroke="#999" stroke-dasharray="5,4"/>
-  <text x="735" y="328" class="h" text-anchor="middle">PCA9685</text>
-  <text x="735" y="350" class="s" text-anchor="middle">(Phase 3.3, 다른 주소)</text>
-
-  <!-- notes -->
-  <text x="30" y="405" class="s">1. 마스터(Pi)가 "0x40번!"을 보내면 그 주소의 장치만 9번째 클럭에서 SDA를 Low로 끌어내린다(ACK).</text>
-  <text x="30" y="428" class="s">2. 장치는 선을 Low로 끌어내리거나 놓기만 한다(open-drain). High는 pull-up이 만들므로 출력이 겹쳐도 합선되지 않는다.</text>
-  <text x="30" y="451" class="s">3. pull-up이 VCC에 붙어 있으므로 모듈 VCC 전압이 곧 신호 전압이다 → Pi 핀을 지키려면 VCC = 3.3 V.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300"><style>text{font-family:"Malgun Gothic","Noto Sans KR",sans-serif;fill:#222}.h{font-size:15px;font-weight:bold}.s{font-size:13px}.m{font-family:Consolas,"D2Coding",monospace;font-size:13px}</style><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect width="720" height="300" fill="#fff"/>
+<line x1="200" y1="40" x2="620" y2="40" stroke="#D85A30" stroke-width="2"/><text x="630" y="45" class="s" fill="#D85A30">3.3 V</text>
+<g fill="#faece7" stroke="#D85A30"><rect x="252" y="55" width="16" height="45"/><rect x="312" y="55" width="16" height="45"/></g>
+<g stroke="#D85A30" stroke-width="2"><line x1="260" y1="40" x2="260" y2="55"/><line x1="260" y1="100" x2="260" y2="140"/><line x1="320" y1="40" x2="320" y2="55"/><line x1="320" y1="100" x2="320" y2="180"/></g>
+<text x="345" y="82" class="h">① pull-up</text>
+<line x1="160" y1="140" x2="660" y2="140" stroke="#378ADD" stroke-width="3"/><line x1="160" y1="180" x2="660" y2="180" stroke="#0F6E56" stroke-width="3"/>
+<text x="668" y="145" class="h" fill="#378ADD">SDA</text><text x="668" y="185" class="h" fill="#0F6E56">SCL</text>
+<rect x="20" y="120" width="140" height="80" rx="8" fill="#e6f1fb" stroke="#378ADD"/><text x="90" y="155" class="h" text-anchor="middle">③ Pi</text><text x="90" y="177" class="s" text-anchor="middle">마스터</text>
+<g fill="#eeedfe" stroke="#534AB7"><rect x="380" y="230" width="130" height="50" rx="8"/><rect x="540" y="230" width="130" height="50" rx="8"/></g>
+<g class="s" text-anchor="middle"><text x="445" y="252">④ HDC1080</text><text x="445" y="270">0x40</text><text x="605" y="252">④ PCA9685</text><text x="605" y="270">0x41</text></g>
+<g stroke="#555" stroke-width="1.5"><line x1="420" y1="140" x2="420" y2="230"/><line x1="470" y1="180" x2="470" y2="230"/><line x1="580" y1="140" x2="580" y2="230"/><line x1="630" y1="180" x2="630" y2="230"/></g>
+<text x="200" y="125" class="h">② 두 선을 함께 씀</text>
 </svg>

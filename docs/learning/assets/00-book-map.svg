@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="445" viewBox="0 0 720 445">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+    .c { font-size: 13px; }
+  </style>
+  <rect width="720" height="445" fill="#ffffff"/>
+  <g stroke="#888" stroke-width="1.5" fill="none">
+    <path d="M126 22 H120 V62 H126"/>
+    <path d="M126 74 H120 V322 H126"/>
+    <path d="M126 334 H120 V426 H126"/>
+  </g>
+  <g text-anchor="end">
+    <text x="110" y="47" class="h">사용자 공간</text>
+    <text x="110" y="194" class="h">커널 공간</text>
+    <text x="110" y="214" class="s">01·02장</text>
+    <text x="110" y="385" class="h">하드웨어</text>
+  </g>
+  <rect x="135" y="20" width="340" height="44" rx="8" fill="#ececec" stroke="#888"/>
+  <g fill="#eeedfe" stroke="#534AB7">
+    <rect x="135" y="72" width="340" height="44" rx="8"/>
+    <rect x="135" y="124" width="340" height="44" rx="8"/>
+    <rect x="135" y="228" width="340" height="44" rx="8"/>
+    <rect x="135" y="280" width="340" height="44" rx="8"/>
+  </g>
+  <rect x="135" y="176" width="340" height="44" rx="8" fill="#e1f5ee" stroke="#0F6E56"/>
+  <g fill="#faeeda" stroke="#BA7517">
+    <rect x="135" y="332" width="340" height="44" rx="8"/>
+    <rect x="135" y="384" width="340" height="44" rx="8"/>
+  </g>
+  <g class="h">
+    <text x="150" y="47">① 사용자 프로그램</text>
+    <text x="150" y="99">② 입구</text>
+    <text x="150" y="151">③ 상위 드라이버</text>
+    <text x="150" y="203">④ 코어</text>
+    <text x="150" y="255">⑤ 하위 드라이버</text>
+    <text x="150" y="307">⑥ 버스와 DT</text>
+    <text x="150" y="359">⑦ 전선과 전기 신호</text>
+    <text x="150" y="411">⑧ 장치</text>
+  </g>
+  <g class="s" text-anchor="end">
+    <text x="462" y="47">앱 · HAL · 시험 프로그램</text>
+    <text x="462" y="99">/dev · /sys</text>
+    <text x="462" y="151">센서 · 버튼 · 서보</text>
+    <text x="462" y="203">GPIO · I2C · PWM</text>
+    <text x="462" y="255">RP1 · pwm-pca9685</text>
+    <text x="462" y="307">장치 생성 · 짝짓기</text>
+    <text x="462" y="359">GND · pull-up · I2C</text>
+    <text x="462" y="411">HDC1080 · 버튼 · 서보</text>
+  </g>
+  <g fill="#ffffff" stroke="#888">
+    <rect x="500" y="29" width="40" height="26" rx="13"/><rect x="548" y="29" width="40" height="26" rx="13"/>
+    <rect x="500" y="81" width="40" height="26" rx="13"/><rect x="548" y="81" width="40" height="26" rx="13"/><rect x="596" y="81" width="40" height="26" rx="13"/>
+    <rect x="500" y="133" width="40" height="26" rx="13"/><rect x="548" y="133" width="40" height="26" rx="13"/><rect x="596" y="133" width="40" height="26" rx="13"/>
+    <rect x="500" y="185" width="40" height="26" rx="13"/>
+    <rect x="500" y="237" width="40" height="26" rx="13"/><rect x="548" y="237" width="40" height="26" rx="13"/>
+    <rect x="500" y="289" width="40" height="26" rx="13"/><rect x="548" y="289" width="40" height="26" rx="13"/><rect x="596" y="289" width="40" height="26" rx="13"/>
+    <rect x="500" y="341" width="40" height="26" rx="13"/><rect x="548" y="341" width="40" height="26" rx="13"/>
+    <rect x="500" y="393" width="40" height="26" rx="13"/><rect x="548" y="393" width="40" height="26" rx="13"/><rect x="596" y="393" width="40" height="26" rx="13"/>
+  </g>
+  <g class="c" text-anchor="middle">
+    <text x="520" y="47">01</text><text x="568" y="47">04</text>
+    <text x="520" y="99">03</text><text x="568" y="99">04</text><text x="616" y="99">06</text>
+    <text x="520" y="151">05</text><text x="568" y="151">11</text><text x="616" y="151">12</text>
+    <text x="520" y="203">08</text>
+    <text x="520" y="255">08</text><text x="568" y="255">13</text>
+    <text x="520" y="307">06</text><text x="568" y="307">07</text><text x="616" y="307">10</text>
+    <text x="520" y="359">09</text><text x="568" y="359">10</text>
+    <text x="520" y="411">11</text><text x="568" y="411">12</text><text x="616" y="411">13</text>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 14px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5"/></marker></defs>
+  <rect width="720" height="240" fill="#ffffff"/>
+  <text x="20" y="87" class="h">프로세스 문맥</text>
+  <text x="20" y="173" class="h">인터럽트 문맥</text>
+  <line x1="20" y1="126" x2="712" y2="126" stroke="#bbb" stroke-dasharray="4 4"/>
+  <!-- process lane -->
+  <g fill="#eeedfe" stroke="#534AB7">
+    <rect x="135" y="62" width="70" height="40" rx="6"/>
+    <rect x="470" y="62" width="95" height="40" rx="6"/>
+    <rect x="578" y="62" width="62" height="40" rx="6"/>
+    <rect x="652" y="62" width="60" height="40" rx="6"/>
+  </g>
+  <rect x="215" y="62" width="240" height="40" rx="6" fill="#ffffff" stroke="#534AB7" stroke-dasharray="5 4"/>
+  <g class="h" text-anchor="middle">
+    <text x="170" y="87">probe</text>
+    <text x="335" y="87">④ read() 잠듦</text>
+    <text x="517" y="87">②③ work</text>
+    <text x="609" y="87">④ 반환</text>
+    <text x="682" y="87">remove</text>
+  </g>
+  <!-- interrupt lane -->
+  <g fill="#faeeda" stroke="#BA7517">
+    <rect x="260" y="150" width="40" height="36" rx="6"/>
+    <rect x="310" y="150" width="40" height="36" rx="6"/>
+    <rect x="360" y="150" width="40" height="36" rx="6"/>
+  </g>
+  <g class="h" text-anchor="middle"><text x="280" y="173">①</text><text x="330" y="173">①</text><text x="380" y="173">①</text></g>
+  <line x1="400" y1="160" x2="470" y2="104" stroke="#555" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="458" y="148" class="s" text-anchor="middle">20 ms</text>
+  <line x1="565" y1="82" x2="576" y2="82" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="135" y1="215" x2="710" y2="215" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="710" y="233" class="s" text-anchor="end">시간</text>
+</svg>

@@ -1,81 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
-  <style>
-    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
-    .t { font-size: 20px; font-weight: bold; }
-    .h { font-size: 14px; font-weight: bold; }
-    .s { font-size: 13px; }
-    .l { font-size: 12px; fill: #555; }
-    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 13px; }
-  </style>
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
-    </marker>
-  </defs>
-  <rect width="1000" height="560" fill="#ffffff"/>
-  <text x="20" y="32" class="t">ioctl — 명령 번호 하나에 네 가지 정보를 담는다</text>
-
-  <text x="20" y="66" class="h">EBCHAR_IOC_GET_LEN = _IOR(0xEB, 1, __u32) 를 32비트로 펼치면</text>
-  <text x="40" y="92" class="l">비트 31</text>
-  <text x="960" y="92" class="l" text-anchor="end">비트 0</text>
-
-  <rect x="40" y="100" width="120" height="56" fill="#ede3f5" stroke="#7d58a0"/>
-  <text x="100" y="124" class="h" text-anchor="middle">방향 2비트</text>
-  <text x="100" y="145" class="m" text-anchor="middle">READ</text>
-  <rect x="160" y="100" width="300" height="56" fill="#e8f1fb" stroke="#4a7bb7"/>
-  <text x="310" y="124" class="h" text-anchor="middle">크기 14비트</text>
-  <text x="310" y="145" class="m" text-anchor="middle">4 (sizeof(__u32))</text>
-  <rect x="460" y="100" width="250" height="56" fill="#fff7e0" stroke="#c79a1e"/>
-  <text x="585" y="124" class="h" text-anchor="middle">종류(매직) 8비트</text>
-  <text x="585" y="145" class="m" text-anchor="middle">0xEB</text>
-  <rect x="710" y="100" width="250" height="56" fill="#e7f5e9" stroke="#3c8d4f"/>
-  <text x="835" y="124" class="h" text-anchor="middle">번호 8비트</text>
-  <text x="835" y="145" class="m" text-anchor="middle">1</text>
-
-  <text x="100" y="178" class="l" text-anchor="middle">데이터가 어느 쪽으로</text>
-  <text x="100" y="194" class="l" text-anchor="middle">가는가 (사용자 기준)</text>
-  <text x="310" y="178" class="l" text-anchor="middle">arg가 가리키는 데이터 크기</text>
-  <text x="585" y="178" class="l" text-anchor="middle">어느 장치의 명령인가</text>
-  <text x="835" y="178" class="l" text-anchor="middle">그 장치 안의 몇 번째 명령인가</text>
-
-  <!-- 매크로 표 -->
-  <rect x="20" y="214" width="460" height="128" rx="8" fill="#f8f8f8" stroke="#999"/>
-  <text x="36" y="238" class="h">번호를 만드는 매크로</text>
-  <text x="36" y="262" class="m">_IO(종류, 번호)          데이터 없음</text>
-  <text x="36" y="284" class="m">_IOR(종류, 번호, 자료형)  커널 → 사용자</text>
-  <text x="36" y="306" class="m">_IOW(종류, 번호, 자료형)  사용자 → 커널</text>
-  <text x="36" y="328" class="m">_IOWR(...)               양쪽</text>
-
-  <rect x="500" y="214" width="480" height="128" rx="8" fill="#f8f8f8" stroke="#999"/>
-  <text x="516" y="238" class="h">ebchar의 계약 (ABI 초안)</text>
-  <text x="516" y="262" class="m">CLEAR    _IO       → 데이터 비우기</text>
-  <text x="516" y="284" class="m">GET_LEN  _IOR __u32 → 현재 길이 읽기</text>
-  <text x="516" y="306" class="m">SET_LEN  _IOW __u32 → 앞 N바이트만 남김</text>
-  <text x="516" y="328" class="l">늘리기 → EINVAL, 없는 명령 → ENOTTY</text>
-
-  <!-- 흐름 -->
-  <text x="20" y="376" class="h">호출 흐름</text>
-  <rect x="20" y="390" width="220" height="70" rx="6" fill="#e8f1fb" stroke="#4a7bb7"/>
-  <text x="32" y="414" class="h">사용자 프로그램</text>
-  <text x="32" y="438" class="m">ioctl(fd, GET_LEN,</text>
-  <text x="32" y="454" class="m">      &amp;len)</text>
-  <rect x="270" y="390" width="200" height="70" rx="6" fill="#fff7e0" stroke="#c79a1e"/>
-  <text x="282" y="414" class="h">VFS</text>
-  <text x="282" y="438" class="s">fd → struct file →</text>
-  <text x="282" y="454" class="s">f_op->unlocked_ioctl</text>
-  <rect x="500" y="390" width="280" height="70" rx="6" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="512" y="414" class="h">ebchar_ioctl(file, cmd, arg)</text>
-  <text x="512" y="438" class="s">① 매직 확인 → ② switch(cmd)</text>
-  <text x="512" y="454" class="s">③ copy_to_user(&amp;len ← 길이)</text>
-  <rect x="810" y="390" width="170" height="70" rx="6" fill="#e7f5e9" stroke="#3c8d4f"/>
-  <text x="822" y="414" class="h">반환</text>
-  <text x="822" y="438" class="s">0 = 성공</text>
-  <text x="822" y="454" class="s">음수 = 오류</text>
-  <line x1="240" y1="425" x2="266" y2="425" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="470" y1="425" x2="496" y2="425" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="780" y1="425" x2="806" y2="425" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-
-  <line x1="20" y1="482" x2="980" y2="482" stroke="#ccc"/>
-  <text x="20" y="506" class="s">· read/write는 "데이터 흐름", ioctl은 "명령"이다. 길이 조회·비우기처럼 바이트 흐름으로 표현하기 어려운 일을 맡긴다.</text>
-  <text x="20" y="530" class="s">· 드라이버와 사용자 프로그램은 같은 헤더(ebchar_ioctl.h)를 include해 번호를 맞춘다. 번호가 다르면 ENOTTY로 거절된다.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200"><style>text{font-family:"Malgun Gothic","Noto Sans KR",sans-serif;fill:#222}.h{font-size:15px;font-weight:bold}.s{font-size:13px}.m{font-family:Consolas,"D2Coding",monospace;font-size:13px}</style><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect width="720" height="200" fill="#fff"/>
+<text x="40" y="30" class="m">EBCHAR_IOC_GET_LEN = _IOR(0xEB, 1, __u32)</text>
+<text x="40" y="62" class="s" fill="#555">비트 31</text><text x="680" y="62" class="s" fill="#555" text-anchor="end">비트 0</text>
+<rect x="40" y="70" width="60" height="50" fill="#faece7" stroke="#D85A30"/><rect x="100" y="70" width="300" height="50" fill="#e6f1fb" stroke="#378ADD"/><rect x="400" y="70" width="140" height="50" fill="#eeedfe" stroke="#534AB7"/><rect x="540" y="70" width="140" height="50" fill="#e1f5ee" stroke="#0F6E56"/>
+<g class="m" text-anchor="middle"><text x="70" y="100">READ</text><text x="250" y="100">4</text><text x="470" y="100">0xEB</text><text x="610" y="100">1</text></g>
+<g class="h" text-anchor="middle"><text x="70" y="150">① 방향</text><text x="250" y="150">② 크기</text><text x="470" y="150">③ 매직</text><text x="610" y="150">④ 번호</text></g>
+<g class="s" text-anchor="middle" fill="#555"><text x="70" y="172">2비트</text><text x="250" y="172">14비트</text><text x="470" y="172">8비트</text><text x="610" y="172">8비트</text></g>
 </svg>

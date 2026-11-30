@@ -1,72 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
-  <style>
-    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
-    .t { font-size: 20px; font-weight: bold; }
-    .h { font-size: 15px; font-weight: bold; }
-    .hs { font-size: 14px; font-weight: bold; }
-    .s { font-size: 13px; }
-    .l { font-size: 12px; fill: #555; }
-    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 12px; }
-  </style>
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
-    </marker>
-  </defs>
-  <rect width="1000" height="560" fill="#ffffff"/>
-  <text x="20" y="32" class="t">open은 "전화 연결", read는 "연결된 통화에서 말하기"</text>
-
-  <!-- open -->
-  <rect x="20" y="50" width="470" height="430" rx="8" fill="#fff7e0" stroke="#c79a1e" stroke-width="1.5"/>
-  <text x="36" y="76" class="h">open("/dev/ebchar0") — 처음 한 번</text>
-  <text x="36" y="96" class="l">번호로 담당 드라이버를 찾아 연결해 둔다</text>
-
-  <rect x="40" y="110" width="430" height="44" rx="6" fill="#ffffff" stroke="#4a7bb7"/>
-  <text x="52" y="137" class="s">① 프로그램이 open 호출 → 시스템 콜로 커널에 들어감</text>
-  <rect x="40" y="166" width="430" height="44" rx="6" fill="#ffffff" stroke="#c79a1e"/>
-  <text x="52" y="193" class="s">② VFS: 이름 /dev/ebchar0 → 노드에 적힌 번호 509:0</text>
-  <rect x="40" y="222" width="430" height="44" rx="6" fill="#ffffff" stroke="#c0603a"/>
-  <text x="52" y="249" class="s">③ 번호 509:0 → cdev 번호부 → ebchar의 함수 표</text>
-  <rect x="40" y="278" width="430" height="58" rx="6" fill="#ffffff" stroke="#c0603a"/>
-  <text x="52" y="302" class="s">④ struct file을 만들고, 그 안의 f_op에</text>
-  <text x="52" y="322" class="s">ebchar의 함수 표(ebchar_fops)를 적어 둠</text>
-  <rect x="40" y="348" width="430" height="44" rx="6" fill="#ffffff" stroke="#3c8d4f"/>
-  <text x="52" y="375" class="s">⑤ ebchar_open() 호출 → 성공하면 fd 3을 돌려줌</text>
-  <text x="40" y="420" class="l">dmesg: open: dev=509:0 file=...</text>
-  <text x="40" y="444" class="hs">결과: fd 3 → struct file → ebchar_fops</text>
-  <text x="40" y="466" class="l">이 연결이 close할 때까지 유지된다</text>
-
-  <line x1="255" y1="154" x2="255" y2="164" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="255" y1="210" x2="255" y2="220" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="255" y1="266" x2="255" y2="276" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="255" y1="336" x2="255" y2="346" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-
-  <!-- read -->
-  <rect x="510" y="50" width="470" height="430" rx="8" fill="#e7f5e9" stroke="#3c8d4f" stroke-width="1.5"/>
-  <text x="526" y="76" class="h">read(fd, buf, 64) — 그다음부터 매번</text>
-  <text x="526" y="96" class="l">번호를 다시 찾지 않고, 연결된 함수 표로 바로 간다</text>
-
-  <rect x="530" y="110" width="430" height="44" rx="6" fill="#ffffff" stroke="#4a7bb7"/>
-  <text x="542" y="137" class="s">① 프로그램이 read(3, buf, 64) 호출 → 시스템 콜</text>
-  <rect x="530" y="166" width="430" height="58" rx="6" fill="#ffffff" stroke="#c79a1e"/>
-  <text x="542" y="190" class="s">② VFS: fd 3 → 프로세스의 표에서 struct file</text>
-  <text x="542" y="210" class="l">(open 때 만들어 둔 바로 그 file)</text>
-  <rect x="530" y="236" width="430" height="58" rx="6" fill="#ffffff" stroke="#c0603a"/>
-  <text x="542" y="260" class="s">③ file의 f_op에 적힌 read 함수를 부름</text>
-  <text x="542" y="280" class="m">ebchar_read(file, buf, 64, &amp;f_pos)</text>
-  <rect x="530" y="306" width="430" height="58" rx="6" fill="#ffffff" stroke="#3c8d4f"/>
-  <text x="542" y="330" class="s">④ ebchar_read가 copy_to_user로 복사하고</text>
-  <text x="542" y="350" class="s">읽은 바이트 수(예: 3)를 반환</text>
-  <rect x="530" y="376" width="430" height="44" rx="6" fill="#ffffff" stroke="#4a7bb7"/>
-  <text x="542" y="403" class="s">⑤ 그 수가 프로그램의 read() 반환값이 됨</text>
-  <text x="530" y="444" class="l">dmesg: read: req=64 pos=3 ret=3</text>
-  <text x="530" y="466" class="l">이름도, 번호 509:0도, cdev도 다시 보지 않는다</text>
-
-  <line x1="745" y1="154" x2="745" y2="164" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="745" y1="224" x2="745" y2="234" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="745" y1="294" x2="745" y2="304" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="745" y1="364" x2="745" y2="374" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-
-  <text x="20" y="512" class="s">비유: open은 전화번호(509:0)를 눌러 담당 부서(ebchar)와 연결하는 일이고, fd는 그 연결된 통화 회선 번호다.</text>
-  <text x="20" y="536" class="s">read/write/ioctl은 이미 연결된 회선으로 말하는 일이라, 전화번호를 다시 누르지 않는다.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330"><style>text{font-family:"Malgun Gothic","Noto Sans KR",sans-serif;fill:#222}.h{font-size:15px;font-weight:bold}.s{font-size:13px}.m{font-family:Consolas,"D2Coding",monospace;font-size:13px}</style><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect width="720" height="330" fill="#fff"/>
+<text x="170" y="30" class="h" text-anchor="middle">open: 처음 한 번</text><text x="540" y="30" class="h" text-anchor="middle">read: 그 뒤 매번</text>
+<g fill="#ffffff" stroke="#888"><rect x="40" y="50" width="260" height="40" rx="6"/><rect x="40" y="110" width="260" height="40" rx="6"/><rect x="40" y="170" width="260" height="40" rx="6"/><rect x="410" y="50" width="260" height="40" rx="6"/></g>
+<g fill="#e1f5ee" stroke="#0F6E56"><rect x="40" y="230" width="260" height="40" rx="6"/></g>
+<g fill="#eeedfe" stroke="#534AB7"><rect x="410" y="110" width="260" height="40" rx="6"/></g>
+<g class="s" text-anchor="middle"><text x="170" y="75">① 이름 → 번호 509:0</text><text x="170" y="135">② 번호 → cdev → 함수 표</text><text x="170" y="195">③ struct file의 f_op에 기록</text><text x="170" y="255">fd 3</text><text x="540" y="75">④ fd 3 → struct file</text><text x="540" y="135">⑤ f_op → ebchar_read()</text></g>
+<g stroke="#555" stroke-width="1.5" marker-end="url(#a)"><line x1="170" y1="90" x2="170" y2="108"/><line x1="170" y1="150" x2="170" y2="168"/><line x1="170" y1="210" x2="170" y2="228"/><line x1="540" y1="90" x2="540" y2="108"/></g>
+<path d="M300 250 L360 250 L360 70 L408 70" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)"/>
 </svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="275" viewBox="0 0 720 275">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+  </style>
+  <defs><marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5"/></marker></defs>
+  <rect width="720" height="275" fill="#ffffff"/>
+  <!-- ① 뗌 -->
+  <g transform="translate(40,0)">
+    <text x="100" y="32" class="s" text-anchor="middle">3.3 V</text>
+    <g stroke="#555" stroke-width="1.5" fill="none">
+      <line x1="100" y1="40" x2="100" y2="60"/>
+      <rect x="88" y="60" width="24" height="50" fill="#ffffff"/>
+      <line x1="100" y1="110" x2="100" y2="157"/>
+      <line x1="100" y1="135" x2="190" y2="135"/>
+      <line x1="100" y1="160" x2="128" y2="192"/>
+      <line x1="100" y1="203" x2="100" y2="225"/>
+      <line x1="85" y1="225" x2="115" y2="225"/><line x1="90" y1="231" x2="110" y2="231"/><line x1="95" y1="237" x2="105" y2="237"/>
+    </g>
+    <circle cx="100" cy="135" r="4" fill="#555"/>
+    <circle cx="100" cy="160" r="3" fill="#ffffff" stroke="#555"/>
+    <circle cx="100" cy="200" r="3" fill="#ffffff" stroke="#555"/>
+    <text x="80" y="90" class="s" text-anchor="end">pull-up</text>
+    <text x="80" y="185" class="s" text-anchor="end">스위치</text>
+    <text x="125" y="236" class="s">GND</text>
+    <text x="198" y="131" class="s">GPIO17</text>
+    <text x="198" y="152" class="h">High</text>
+    <text x="100" y="265" class="h" text-anchor="middle">① 뗌</text>
+  </g>
+  <!-- ② 누름 -->
+  <g transform="translate(400,0)">
+    <text x="100" y="32" class="s" text-anchor="middle">3.3 V</text>
+    <g stroke="#BA7517" stroke-width="3" fill="none">
+      <line x1="100" y1="40" x2="100" y2="58" marker-end="url(#o)"/>
+      <line x1="100" y1="110" x2="100" y2="157"/>
+      <line x1="100" y1="160" x2="100" y2="200"/>
+      <line x1="100" y1="203" x2="100" y2="225"/>
+    </g>
+    <g stroke="#555" stroke-width="1.5" fill="none">
+      <rect x="88" y="60" width="24" height="50" fill="#ffffff" stroke="#BA7517" stroke-width="2"/>
+      <line x1="100" y1="135" x2="190" y2="135"/>
+      <line x1="85" y1="225" x2="115" y2="225"/><line x1="90" y1="231" x2="110" y2="231"/><line x1="95" y1="237" x2="105" y2="237"/>
+    </g>
+    <circle cx="100" cy="135" r="4" fill="#555"/>
+    <circle cx="100" cy="160" r="3" fill="#ffffff" stroke="#555"/>
+    <circle cx="100" cy="200" r="3" fill="#ffffff" stroke="#555"/>
+    <text x="80" y="90" class="s" text-anchor="end">pull-up</text>
+    <text x="80" y="185" class="s" text-anchor="end">스위치</text>
+    <text x="125" y="236" class="s">GND</text>
+    <text x="198" y="131" class="s">GPIO17</text>
+    <text x="198" y="152" class="h">Low</text>
+    <text x="100" y="265" class="h" text-anchor="middle">② 누름</text>
+  </g>
+</svg>

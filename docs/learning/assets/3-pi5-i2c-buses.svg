@@ -1,60 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400" viewBox="0 0 1000 400">
-  <style>
-    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
-    .t { font-size: 20px; font-weight: bold; }
-    .h { font-size: 15px; font-weight: bold; }
-    .s { font-size: 13px; }
-    .l { font-size: 12px; fill: #555; }
-    .m { font-family: Consolas, 'D2Coding', 'Malgun Gothic', 'Noto Sans KR', monospace; font-size: 13px; }
-  </style>
-  <rect width="1000" height="400" fill="#ffffff"/>
-  <text x="20" y="34" class="t">Pi 5의 I2C 버스 — 칩이 둘이고, 헤더 버스는 켜야 생긴다</text>
-
-  <!-- SoC -->
-  <rect x="30" y="60" width="440" height="150" rx="8" fill="#f9e0b8" stroke="#c79a1e"/>
-  <text x="50" y="86" class="h">BCM2712 (SoC, 주 프로세서 칩)</text>
-  <rect x="50" y="100" width="190" height="90" rx="6" fill="#ffffff" stroke="#c79a1e"/>
-  <text x="145" y="124" class="m" text-anchor="middle">i2c-13</text>
-  <text x="145" y="146" class="m" text-anchor="middle">107d508200.i2c</text>
-  <text x="145" y="172" class="l" text-anchor="middle">→ HDMI0 (모니터 정보)</text>
-  <rect x="260" y="100" width="190" height="90" rx="6" fill="#ffffff" stroke="#c79a1e"/>
-  <text x="355" y="124" class="m" text-anchor="middle">i2c-14</text>
-  <text x="355" y="146" class="m" text-anchor="middle">107d508280.i2c</text>
-  <text x="355" y="172" class="l" text-anchor="middle">→ HDMI1 (모니터 정보)</text>
-  <text x="50" y="232" class="s">항상 켜져 있다. 설정과 무관하게 /dev에 보인다.</text>
-
-  <!-- link -->
-  <line x1="470" y1="135" x2="530" y2="135" stroke="#555" stroke-width="3"/>
-  <text x="500" y="125" class="l" text-anchor="middle">PCIe</text>
-
-  <!-- RP1 -->
-  <rect x="530" y="60" width="440" height="150" rx="8" fill="#d6e4f5" stroke="#4a7bb7"/>
-  <text x="550" y="86" class="h">RP1 (입출력 전용 칩)</text>
-  <rect x="550" y="100" width="400" height="90" rx="6" fill="#ffffff" stroke="#4a7bb7"/>
-  <text x="750" y="124" class="m" text-anchor="middle">i2c-1</text>
-  <text x="750" y="146" class="m" text-anchor="middle">Synopsys DesignWare I2C adapter</text>
-  <text x="750" y="172" class="l" text-anchor="middle">→ 40핀 헤더 3번(SDA)·5번(SCL) → HDC1080</text>
-  <text x="550" y="232" class="s">Device Tree에 "꺼짐"으로 기술되어 있어, 켜기 전에는 없다.</text>
-
-  <!-- enable flow -->
-  <text x="30" y="275" class="h">i2c-1이 생기는 순서</text>
-  <rect x="30" y="290" width="210" height="60" rx="6" fill="#cfe8d4" stroke="#3c8d4f"/>
-  <text x="135" y="314" class="s" text-anchor="middle">config.txt</text>
-  <text x="135" y="334" class="m" text-anchor="middle">dtparam=i2c_arm=on</text>
-  <line x1="240" y1="320" x2="275" y2="320" stroke="#555" stroke-width="2"/>
-  <polygon points="275,314 287,320 275,326" fill="#555"/>
-  <rect x="290" y="290" width="210" height="60" rx="6" fill="#cfe8d4" stroke="#3c8d4f"/>
-  <text x="395" y="314" class="s" text-anchor="middle">펌웨어가 DT의 i2c 노드</text>
-  <text x="395" y="334" class="s" text-anchor="middle">disabled → okay</text>
-  <line x1="500" y1="320" x2="535" y2="320" stroke="#555" stroke-width="2"/>
-  <polygon points="535,314 547,320 535,326" fill="#555"/>
-  <rect x="550" y="290" width="200" height="60" rx="6" fill="#cfe8d4" stroke="#3c8d4f"/>
-  <text x="650" y="314" class="s" text-anchor="middle">커널이 컨트롤러 드라이버</text>
-  <text x="650" y="334" class="s" text-anchor="middle">(i2c-designware) 매칭</text>
-  <line x1="750" y1="320" x2="785" y2="320" stroke="#555" stroke-width="2"/>
-  <polygon points="785,314 797,320 785,326" fill="#555"/>
-  <rect x="800" y="290" width="170" height="60" rx="6" fill="#cfe8d4" stroke="#3c8d4f"/>
-  <text x="885" y="314" class="s" text-anchor="middle">버스 i2c-1 등록</text>
-  <text x="885" y="334" class="m" text-anchor="middle">/dev/i2c-1</text>
-  <text x="30" y="380" class="l">버스(컨트롤러)가 생기는 것과, 그 버스 위의 센서에 드라이버가 붙는 것은 별개다. 센서 쪽은 Phase 3.1에서 다룬다.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250"><style>text{font-family:"Malgun Gothic","Noto Sans KR",sans-serif;fill:#222}.h{font-size:15px;font-weight:bold}.s{font-size:13px}.m{font-family:Consolas,"D2Coding",monospace;font-size:13px}</style><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect width="720" height="250" fill="#fff"/>
+<rect x="20" y="30" width="300" height="190" rx="10" fill="#ececec" stroke="#888"/><text x="40" y="55" class="h">① BCM2712 (SoC)</text>
+<g fill="#fff" stroke="#888"><rect x="45" y="80" width="250" height="50" rx="6"/><rect x="45" y="145" width="250" height="50" rx="6"/></g>
+<g class="s"><text x="60" y="110">i2c-13 → HDMI0</text><text x="60" y="175">i2c-14 → HDMI1</text></g>
+<rect x="400" y="30" width="300" height="190" rx="10" fill="#e6f1fb" stroke="#378ADD"/><text x="420" y="55" class="h">② RP1 (입출력 칩)</text>
+<rect x="425" y="110" width="250" height="60" rx="6" fill="#fff" stroke="#378ADD"/><text x="440" y="135" class="s">i2c-1 → 40핀 헤더</text><text x="440" y="157" class="s" fill="#555">dtparam=i2c_arm=on</text>
+<line x1="320" y1="125" x2="400" y2="125" stroke="#555" stroke-width="2"/><text x="360" y="117" class="s" text-anchor="middle" fill="#555">PCIe</text>
 </svg>

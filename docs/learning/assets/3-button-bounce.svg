@@ -1,42 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500">
-  <style>
-    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
-    .t { font-size: 20px; font-weight: bold; }
-    .h { font-size: 14px; font-weight: bold; }
-    .s { font-size: 13px; }
-    .l { font-size: 12px; fill: #555; }
-    .m { font-family: Consolas, 'D2Coding', 'Malgun Gothic', 'Noto Sans KR', monospace; font-size: 12px; }
-  </style>
-  <rect width="1000" height="500" fill="#ffffff"/>
-  <text x="20" y="32" class="t">버튼 한 번 누름 — gpiomon 실측(226.75 s)과 채터링</text>
-  <text x="20" y="64" class="h">① 전체: 누름 약 204 ms</text>
-  <path d="M40,90 H110.0 V140 H395.6 V90 H460" fill="none" stroke="#4a7bb7" stroke-width="3"/>
-  <text x="30" y="94" class="l" text-anchor="end">H</text><text x="30" y="144" class="l" text-anchor="end">L</text>
-  <text x="110.0" y="164" class="m" text-anchor="middle">226.750 falling</text>
-  <text x="110.0" y="180" class="l" text-anchor="middle">누름</text>
-  <text x="395.6" y="164" class="m" text-anchor="middle">226.954 …</text>
-  <text x="395.6" y="180" class="l" text-anchor="middle">뗌 (오른쪽에서 확대)</text>
-  <rect x="389.6" y="80" width="12" height="70" fill="none" stroke="#c0603a" stroke-dasharray="4,3"/>
-  <text x="520" y="64" class="h">② 뗌 순간 확대: 0.31 ms 동안 이벤트 3개</text>
-  <path d="M520,140 H540.0 V90 H603.0 V140 H704.9 V90 H771.0 V140 H862.3 V90 H980" fill="none" stroke="#4a7bb7" stroke-width="3" stroke-dasharray="6,3"/>
-  <text x="750.0" y="82" class="l" text-anchor="middle">점선 = 실제 파형 추정(측정한 것은 아래 이벤트뿐)</text>
-  <line x1="540.0" y1="148" x2="540.0" y2="158" stroke="#c0603a" stroke-width="2"/>
-  <text x="540.0" y="172" class="m" text-anchor="middle">+0 µs falling</text>
-  <line x1="704.9" y1="148" x2="704.9" y2="158" stroke="#c0603a" stroke-width="2"/>
-  <text x="704.9" y="172" class="m" text-anchor="middle">+157 µs falling</text>
-  <line x1="862.3" y1="148" x2="862.3" y2="158" stroke="#c0603a" stroke-width="2"/>
-  <text x="862.3" y="172" class="m" text-anchor="middle">+307 µs rising</text>
-  <text x="540" y="196" class="l">rising 없이 falling이 연달아 나옴: 짧은 펄스 사이의 에지를 놓쳤거나,</text>
-  <text x="540" y="212" class="l">인터럽트 처리 시점에 레벨을 다시 읽어 종류를 판단해 잘못 표시됐을 가능성(추정)</text>
-  <rect x="20" y="236" width="960" height="136" rx="8" fill="#f4f8fc" stroke="#4a7bb7"/>
-  <text x="36" y="260" class="h">③ 33초 동안 약 23번 누름의 실측 요약 (5 ms 안에 모인 이벤트를 한 묶음으로 계산)</text>
-  <text x="36" y="286" class="s">이벤트 수</text><text x="270" y="286" class="s">58개 (이상적이면 46개 = 23번 누름 × 누름·뗌)</text>
-  <text x="36" y="312" class="s">채터링 묶음</text><text x="270" y="312" class="s">8번, 대부분 뗄 때 발생. 묶음 길이 0.11 ~ 1.56 ms</text>
-  <text x="36" y="338" class="s">서로 다른 이벤트 사이 최소 간격</text><text x="270" y="338" class="s">40.2 ms (229.04~229.21 s: 빠른 연속 누름인지 접점 불안정인지 구분 불가)</text>
-  <text x="36" y="362" class="l">5 ms 묶음 기준은 분석용 기준일 뿐, 드라이버의 debounce 값과는 별개다</text>
-  <rect x="20" y="386" width="960" height="96" rx="8" fill="#eef7f0" stroke="#3c8d4f"/>
-  <text x="36" y="410" class="h">debounce 20 ms가 맞는 이유</text>
-  <text x="36" y="434" class="s">관찰한 가장 긴 채터링 1.56 ms보다 10배 이상 길어 튀는 이벤트를 하나로 합치고,</text>
-  <text x="36" y="456" class="s">의도한 누름 사이의 최소 간격 40 ms보다 짧아 빠른 연속 누름은 따로 인식한다.</text>
-  <text x="36" y="474" class="l">DT의 debounce-interval = &lt;20&gt;을 이 근거로 유지</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240"><style>text{font-family:"Malgun Gothic","Noto Sans KR",sans-serif;fill:#222}.h{font-size:15px;font-weight:bold}.s{font-size:13px}.m{font-family:Consolas,"D2Coding",monospace;font-size:12px}</style><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect width="720" height="240" fill="#fff"/>
+<text x="20" y="30" class="h">① 누름 한 번 (약 204 ms)</text>
+<path d="M40 60 L80 60 L80 110 L300 110 L300 60 L340 60" fill="none" stroke="#378ADD" stroke-width="2"/>
+<g class="s" text-anchor="middle"><text x="80" y="130">누름 (falling)</text><text x="300" y="130">뗌</text></g>
+<rect x="285" y="50" width="30" height="70" fill="none" stroke="#D85A30" stroke-dasharray="4 3"/>
+<line x1="315" y1="85" x2="400" y2="85" stroke="#D85A30" stroke-dasharray="4 3"/>
+<text x="400" y="30" class="h">② 뗌 확대 (0.31 ms)</text>
+<path d="M400 110 L450 110 L450 60 L490 60 L490 110 L530 110 L530 60 L560 60 L560 110 L600 110 L600 60 L680 60" fill="none" stroke="#378ADD" stroke-width="2" stroke-dasharray="5 3"/>
+<g fill="#D85A30"><circle cx="490" cy="110" r="5"/><circle cx="560" cy="110" r="5"/><circle cx="600" cy="60" r="5"/></g>
+<g class="m" text-anchor="middle"><text x="490" y="140">falling</text><text x="560" y="140">falling</text><text x="600" y="45">rising</text></g>
+<text x="540" y="180" class="s" text-anchor="middle" fill="#555">점선: 추정 파형, 점: 기록된 이벤트</text>
 </svg>

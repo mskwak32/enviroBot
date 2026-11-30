@@ -1,79 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300">
   <style>
-    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
-    .t { font-size: 20px; font-weight: bold; }
-    .h { font-size: 14px; font-weight: bold; }
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
     .s { font-size: 13px; }
-    .l { font-size: 12px; fill: #555; }
-    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 12px; }
   </style>
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
-    </marker>
-    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#c0504d"/>
-    </marker>
-  </defs>
-  <rect width="1000" height="470" fill="#ffffff"/>
-  <text x="20" y="32" class="t">커널 모듈의 생명주기 — 로드에서 제거까지</text>
-
-  <text x="20" y="66" class="h">로드: sudo insmod hello.ko count=3</text>
-  <rect x="20" y="80" width="145" height="60" rx="6" fill="#e8f1fb" stroke="#4a7bb7"/>
-  <text x="32" y="104" class="h">① insmod</text>
-  <text x="32" y="126" class="m">hello.ko count=3</text>
-  <rect x="183" y="80" width="145" height="60" rx="6" fill="#fff7e0" stroke="#c79a1e"/>
-  <text x="195" y="104" class="h">② 메모리에 적재</text>
-  <text x="195" y="126" class="s">.ko를 커널에 올림</text>
-  <rect x="346" y="80" width="145" height="60" rx="6" fill="#fff7e0" stroke="#c79a1e"/>
-  <text x="358" y="104" class="h">③ 호환성 검사</text>
-  <text x="358" y="126" class="s">vermagic · CRC</text>
-  <rect x="509" y="80" width="145" height="60" rx="6" fill="#fff7e0" stroke="#c79a1e"/>
-  <text x="521" y="104" class="h">④ 파라미터 설정</text>
-  <text x="521" y="126" class="m">count = 3</text>
-  <rect x="672" y="80" width="145" height="60" rx="6" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="684" y="104" class="h">⑤ init 호출</text>
-  <text x="684" y="126" class="m">hello_init()</text>
-  <rect x="835" y="80" width="145" height="60" rx="6" fill="#e7f5e9" stroke="#3c8d4f"/>
-  <text x="847" y="104" class="h">⑥ 로드 완료</text>
-  <text x="847" y="126" class="s">lsmod에 보임</text>
-
-  <line x1="165" y1="110" x2="179" y2="110" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="328" y1="110" x2="342" y2="110" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="491" y1="110" x2="505" y2="110" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="654" y1="110" x2="668" y2="110" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="817" y1="110" x2="831" y2="110" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-
-  <!-- 실패 갈래 -->
-  <line x1="418" y1="140" x2="418" y2="181" stroke="#c0504d" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#r)"/>
-  <rect x="300" y="185" width="240" height="62" rx="6" fill="#fbe9e9" stroke="#c0504d"/>
-  <text x="312" y="208" class="h">맞지 않음 → 로드 거부</text>
-  <text x="312" y="230" class="m">Invalid module format</text>
-
-  <line x1="744" y1="140" x2="744" y2="181" stroke="#c0504d" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#r)"/>
-  <rect x="600" y="185" width="290" height="62" rx="6" fill="#fbe9e9" stroke="#c0504d"/>
-  <text x="612" y="208" class="h">음수 반환 → 로드 실패, 메모리 해제</text>
-  <text x="612" y="230" class="s">예: count=9 → -EINVAL</text>
-
-  <text x="20" y="290" class="h">제거: sudo rmmod hello</text>
-  <rect x="20" y="304" width="200" height="56" rx="6" fill="#e8f1fb" stroke="#4a7bb7"/>
-  <text x="32" y="327" class="h">① rmmod hello</text>
-  <text x="32" y="348" class="s">.ko가 아닌 모듈 이름</text>
-  <rect x="260" y="304" width="200" height="56" rx="6" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="272" y="327" class="h">② exit 호출</text>
-  <text x="272" y="348" class="m">hello_exit()</text>
-  <rect x="500" y="304" width="200" height="56" rx="6" fill="#fff7e0" stroke="#c79a1e"/>
-  <text x="512" y="327" class="h">③ 메모리 해제</text>
-  <text x="512" y="348" class="s">모듈 코드가 사라짐</text>
-  <rect x="740" y="304" width="240" height="56" rx="6" fill="#f4f4f4" stroke="#999"/>
-  <text x="752" y="327" class="h">④ lsmod에서 사라짐</text>
-  <text x="752" y="348" class="s">다시 rmmod → not loaded</text>
-  <line x1="220" y1="332" x2="256" y2="332" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="460" y1="332" x2="496" y2="332" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="700" y1="332" x2="736" y2="332" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-
-  <line x1="20" y1="385" x2="980" y2="385" stroke="#ccc"/>
-  <text x="20" y="410" class="s">· 모듈에는 main()이 없다. module_init()/module_exit()로 등록한 함수를 커널이 정해진 시점에 부른다.</text>
-  <text x="20" y="433" class="s">· module_exit이 없으면 커널이 정리 방법을 몰라 rmmod를 거부한다.</text>
-  <text x="20" y="456" class="s">· __init 표시가 붙은 init 코드는 한 번만 쓰이므로 로드가 끝나면 메모리에서 버린다.</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+  <rect width="720" height="300" fill="#ffffff"/>
+  <text x="20" y="62" class="h">insmod</text>
+  <text x="20" y="222" class="h">rmmod</text>
+  <g fill="#e6f1fb" stroke="#378ADD">
+    <rect x="100" y="40" width="110" height="40" rx="6"/><rect x="235" y="40" width="110" height="40" rx="6"/><rect x="370" y="40" width="110" height="40" rx="6"/><rect x="505" y="40" width="110" height="40" rx="6"/>
+  </g>
+  <g class="s" text-anchor="middle">
+    <text x="155" y="65">① 메모리에 적재</text><text x="290" y="65">② 호환성 검사</text><text x="425" y="65">③ 파라미터</text><text x="560" y="65">④ init 호출</text>
+  </g>
+  <rect x="630" y="40" width="80" height="40" rx="6" fill="#e1f5ee" stroke="#0F6E56"/>
+  <text x="670" y="65" class="s" text-anchor="middle">로드됨</text>
+  <g fill="#fcebeb" stroke="#A32D2D">
+    <rect x="235" y="115" width="110" height="34" rx="6"/><rect x="505" y="115" width="110" height="34" rx="6"/>
+  </g>
+  <g class="s" text-anchor="middle"><text x="290" y="137">거부</text><text x="560" y="137">실패, 해제</text></g>
+  <g fill="#faeeda" stroke="#BA7517">
+    <rect x="100" y="200" width="110" height="40" rx="6"/><rect x="235" y="200" width="110" height="40" rx="6"/>
+  </g>
+  <g class="s" text-anchor="middle"><text x="155" y="225">⑤ exit 호출</text><text x="290" y="225">⑥ 메모리 해제</text></g>
+  <g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <line x1="210" y1="60" x2="233" y2="60"/><line x1="345" y1="60" x2="368" y2="60"/><line x1="480" y1="60" x2="503" y2="60"/><line x1="615" y1="60" x2="628" y2="60"/>
+    <line x1="210" y1="220" x2="233" y2="220"/>
+    <path d="M670 80 L670 260 L155 260 L155 242"/>
+  </g>
+  <g stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#a)">
+    <line x1="290" y1="80" x2="290" y2="113"/><line x1="560" y1="80" x2="560" y2="113"/>
+  </g>
 </svg>

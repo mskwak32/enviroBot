@@ -1,71 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="230" viewBox="0 0 720 230">
   <style>
-    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
-    .t { font-size: 20px; font-weight: bold; }
-    .h { font-size: 14px; font-weight: bold; }
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
     .s { font-size: 13px; }
-    .l { font-size: 12px; fill: #555; }
-    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 12px; }
-    .mb { font-family: Consolas, 'D2Coding', monospace; font-size: 14px; font-weight: bold; }
   </style>
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
-    </marker>
-    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#c0504d"/>
-    </marker>
-  </defs>
-  <rect width="1000" height="440" fill="#ffffff"/>
-  <text x="20" y="32" class="t">빌드에서 로드까지 세 번의 검사 — 오류 메시지로 어디서 막혔는지 안다</text>
-
-  <!-- 파일 단계 -->
-  <rect x="20" y="62" width="150" height="50" rx="6" fill="#e8f1fb" stroke="#4a7bb7"/>
-  <text x="95" y="92" class="mb" text-anchor="middle">hello.c</text>
-  <rect x="290" y="62" width="150" height="50" rx="6" fill="#fff7e0" stroke="#c79a1e"/>
-  <text x="365" y="92" class="mb" text-anchor="middle">hello.o</text>
-  <rect x="560" y="62" width="150" height="50" rx="6" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="635" y="92" class="mb" text-anchor="middle">hello.ko</text>
-  <rect x="830" y="62" width="150" height="50" rx="6" fill="#e7f5e9" stroke="#3c8d4f"/>
-  <text x="905" y="92" class="h" text-anchor="middle">로드됨</text>
-
-  <line x1="170" y1="87" x2="286" y2="87" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <text x="228" y="78" class="h" text-anchor="middle">① gcc</text>
-  <text x="228" y="128" class="l" text-anchor="middle">C 문법 검사</text>
-  <line x1="440" y1="87" x2="556" y2="87" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <text x="498" y="78" class="h" text-anchor="middle">② modpost</text>
-  <text x="498" y="128" class="l" text-anchor="middle">커널 규칙 검사</text>
-  <line x1="710" y1="87" x2="826" y2="87" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <text x="768" y="78" class="h" text-anchor="middle">③ insmod</text>
-  <text x="768" y="128" class="l" text-anchor="middle">커널이 호환성 검사</text>
-
-  <!-- 실패 -->
-  <line x1="228" y1="135" x2="170" y2="166" stroke="#c0504d" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#r)"/>
-  <rect x="20" y="170" width="300" height="110" rx="6" fill="#fbe9e9" stroke="#c0504d"/>
-  <text x="32" y="193" class="h">Kbuild 진입 · ① 단계 실패</text>
-  <text x="32" y="215" class="s">헤더 없음(Kbuild 진입 전):</text>
-  <text x="32" y="234" class="m">.../build: 그런 파일이나 디렉터리가 없습니다</text>
-  <text x="32" y="256" class="s">C 문법 오류: gcc의 error 줄</text>
-
-  <line x1="498" y1="135" x2="498" y2="166" stroke="#c0504d" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#r)"/>
-  <rect x="350" y="170" width="300" height="110" rx="6" fill="#fbe9e9" stroke="#c0504d"/>
-  <text x="362" y="193" class="h">② 단계 실패</text>
-  <text x="362" y="215" class="m">ERROR: modpost: missing</text>
-  <text x="362" y="232" class="m">MODULE_LICENSE() in hello.o</text>
-  <text x="362" y="256" class="s">C는 맞지만 커널 규칙 위반</text>
-
-  <line x1="768" y1="135" x2="826" y2="166" stroke="#c0504d" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#r)"/>
-  <rect x="680" y="170" width="300" height="110" rx="6" fill="#fbe9e9" stroke="#c0504d"/>
-  <text x="692" y="193" class="h">③ 단계 실패</text>
-  <text x="692" y="215" class="m">Invalid module format</text>
-  <text x="692" y="234" class="m">version magic '...' should be '...'</text>
-  <text x="692" y="256" class="s">다른 커널(설정)용으로 빌드됨</text>
-
-  <!-- modversions -->
-  <rect x="20" y="300" width="960" height="125" rx="8" fill="#f4f4f4" stroke="#999"/>
-  <text x="36" y="325" class="h">③에서 실제로 비교하는 것 (CONFIG_MODVERSIONS=y인 이 Pi의 경우)</text>
-  <text x="36" y="349" class="m">vermagic: 6.18.50+rpt-rpi-2712 SMP preempt mod_unload modversions aarch64</text>
-  <text x="36" y="371" class="s">· 맨 앞 버전 숫자는 건너뛰고, 뒤쪽 기능 표시(SMP preempt ...)만 비교한다 → 대신 함수마다 CRC(형태 검사값)를 비교한다.</text>
-  <text x="36" y="393" class="s">· 실습: 6.18.50 → 6.18.49로 바꾼 .ko는 로드됨, preempt → preemqt로 바꾼 .ko는 거부됨.</text>
-  <text x="36" y="415" class="s">· 그래도 다른 커널용 .ko를 쓰지 않는다. CRC가 잡지 못하는 차이(설정, 동작 의미)가 있다.</text>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+  <rect width="720" height="230" fill="#ffffff"/>
+  <g fill="#ececec" stroke="#888">
+    <rect x="20" y="40" width="90" height="40" rx="6"/><rect x="230" y="40" width="90" height="40" rx="6"/><rect x="440" y="40" width="90" height="40" rx="6"/>
+  </g>
+  <rect x="630" y="40" width="80" height="40" rx="6" fill="#e1f5ee" stroke="#0F6E56"/>
+  <g class="s" text-anchor="middle"><text x="65" y="65">hello.c</text><text x="275" y="65">hello.o</text><text x="485" y="65">hello.ko</text><text x="670" y="65">로드됨</text></g>
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="110" y1="60" x2="228" y2="60"/><line x1="320" y1="60" x2="438" y2="60"/><line x1="530" y1="60" x2="628" y2="60"/>
+  </g>
+  <g class="h" text-anchor="middle"><text x="170" y="50">① gcc</text><text x="380" y="50">② modpost</text><text x="580" y="50">③ insmod</text></g>
+  <g stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#a)">
+    <line x1="170" y1="62" x2="170" y2="128"/><line x1="380" y1="62" x2="380" y2="128"/><line x1="580" y1="62" x2="580" y2="128"/>
+  </g>
+  <g fill="#fcebeb" stroke="#A32D2D">
+    <rect x="100" y="130" width="140" height="44" rx="6"/><rect x="310" y="130" width="140" height="44" rx="6"/><rect x="510" y="130" width="140" height="44" rx="6"/>
+  </g>
+  <g class="s" text-anchor="middle"><text x="170" y="157">C 문법 오류</text><text x="380" y="157">커널 규칙 위반</text><text x="580" y="157">다른 커널용</text></g>
 </svg>

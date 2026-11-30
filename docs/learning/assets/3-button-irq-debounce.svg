@@ -32,5 +32,4 @@
   <text x="480" y="236" class="h" text-anchor="middle">레벨 읽기 → Low</text>
   <text x="480" y="254" class="s" text-anchor="middle">누름 이벤트 1개</text>
 
-  <text x="16" y="272" class="s">시간 간격은 보기 쉽게 늘려 그렸습니다 (실제 채터링은 2 ms 이내)</text>
 </svg>

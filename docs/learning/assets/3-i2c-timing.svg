@@ -1,53 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="470" viewBox="0 0 1000 470">
-  <style>
-    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
-    .t { font-size: 20px; font-weight: bold; }
-    .h { font-size: 15px; font-weight: bold; }
-    .s { font-size: 13px; }
-    .l { font-size: 12px; fill: #555; }
-    .m { font-family: Consolas, 'D2Coding', 'Malgun Gothic', 'Noto Sans KR', monospace; font-size: 13px; }
-  </style>
-  <rect width="1000" height="470" fill="#ffffff"/>
-  <text x="20" y="34" class="t">I2C 타이밍 — 주소 0x40에 쓰기 요청(0x80)을 보내고 ACK를 받은 뒤 STOP</text>
-  <rect x="200" y="70" width="40" height="200" fill="#eef3fa"/>
-  <rect x="280" y="70" width="40" height="200" fill="#eef3fa"/>
-  <rect x="360" y="70" width="40" height="200" fill="#eef3fa"/>
-  <rect x="440" y="70" width="40" height="200" fill="#eef3fa"/>
-  <rect x="520" y="70" width="40" height="200" fill="#eef3fa"/>
-  <rect x="600" y="70" width="40" height="200" fill="#eef3fa"/>
-  <rect x="680" y="70" width="40" height="200" fill="#eef3fa"/>
-  <rect x="760" y="70" width="40" height="200" fill="#eef3fa"/>
-  <rect x="840" y="70" width="40" height="200" fill="#d9eedd"/>
-  <text x="200" y="64" class="l">음영 = SCL High 구간: SDA 고정, 수신자가 읽는 순간</text>
-  <path d="M40,90 H160 V130 H200 V90 H240 V130 H280 V90 H320 V130 H360 V90 H400 V130 H440 V90 H480 V130 H520 V90 H560 V130 H600 V90 H640 V130 H680 V90 H720 V130 H760 V90 H800 V130 H840 V90 H880 V130 H910 V90 H980" fill="none" stroke="#3c8d4f" stroke-width="3"/>
-  <text x="20" y="115" class="h" fill="#3c8d4f">SCL</text>
-  <path d="M40,200 H130 V240 H180 V200 H260 V240 H940 V200 H980" fill="none" stroke="#4a7bb7" stroke-width="3"/>
-  <text x="20" y="225" class="h" fill="#4a7bb7">SDA</text>
-  <text x="40" y="84" class="l">High</text><text x="40" y="146" class="l">Low</text>
-  <text x="220" y="290" class="s" text-anchor="middle">A6=1</text>
-  <text x="220" y="307" class="l" text-anchor="middle">1번째</text>
-  <text x="300" y="290" class="s" text-anchor="middle">A5=0</text>
-  <text x="300" y="307" class="l" text-anchor="middle">2번째</text>
-  <text x="380" y="290" class="s" text-anchor="middle">A4=0</text>
-  <text x="380" y="307" class="l" text-anchor="middle">3번째</text>
-  <text x="460" y="290" class="s" text-anchor="middle">A3=0</text>
-  <text x="460" y="307" class="l" text-anchor="middle">4번째</text>
-  <text x="540" y="290" class="s" text-anchor="middle">A2=0</text>
-  <text x="540" y="307" class="l" text-anchor="middle">5번째</text>
-  <text x="620" y="290" class="s" text-anchor="middle">A1=0</text>
-  <text x="620" y="307" class="l" text-anchor="middle">6번째</text>
-  <text x="700" y="290" class="s" text-anchor="middle">A0=0</text>
-  <text x="700" y="307" class="l" text-anchor="middle">7번째</text>
-  <text x="780" y="290" class="s" text-anchor="middle">W=0</text>
-  <text x="780" y="307" class="l" text-anchor="middle">8번째</text>
-  <text x="860" y="290" class="h" text-anchor="middle">ACK</text>
-  <text x="860" y="307" class="l" text-anchor="middle">9번째</text>
-  <line x1="170" y1="320" x2="730" y2="320" stroke="#4a7bb7"/><text x="450" y="338" class="s" text-anchor="middle">Pi가 SDA 구동: 7비트 주소 1000000(0x40) + R/W=0 → 바이트 0x80</text>
-  <line x1="810" y1="320" x2="890" y2="320" stroke="#3c8d4f"/><text x="850" y="338" class="s" text-anchor="middle">센서가 Low로</text>
-  <line x1="130" y1="60" x2="130" y2="255" stroke="#c0603a" stroke-dasharray="4,3"/><text x="130" y="268" class="h" fill="#c0603a" text-anchor="middle">START</text>
-  <line x1="940" y1="60" x2="940" y2="255" stroke="#c0603a" stroke-dasharray="4,3"/><text x="940" y="268" class="h" fill="#c0603a" text-anchor="middle">STOP</text>
-  <text x="20" y="380" class="s">규칙 1. SDA는 SCL이 Low일 때만 바뀐다(다음 비트 준비).  규칙 2. SCL이 High인 동안 SDA는 고정되고 수신자가 읽는다.</text>
-  <text x="20" y="403" class="s">규칙 3. SCL이 High인 동안 SDA가 바뀌면 제어 신호: High→Low = START, Low→High = STOP.</text>
-  <text x="20" y="426" class="s">9번째 클럭에서 Pi는 SDA를 놓는다. 센서가 Low로 끌어내리면 ACK, 아무도 안 끌어내리면 pull-up 때문에 High = NACK.</text>
-  <text x="20" y="449" class="l">i2cdetect의 기본 검사도 이 모양이다: START → 주소+W → ACK 확인 → STOP. 데이터 바이트 없이 응답 여부만 본다.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260"><style>text{font-family:"Malgun Gothic","Noto Sans KR",sans-serif;fill:#222}.h{font-size:15px;font-weight:bold}.s{font-size:13px}.m{font-family:Consolas,"D2Coding",monospace;font-size:13px}</style><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect width="720" height="260" fill="#fff"/>
+<rect x="530" y="125" width="50" height="65" fill="#e1f5ee"/>
+<text x="20" y="85" class="h">SCL</text><text x="20" y="165" class="h">SDA</text>
+<path d="M60 60 L130 60 L130 100 L155 100 L155 60 L180 60 L180 100 L205 100 L205 60 L230 60 L230 100 L255 100 L255 60 L280 60 L280 100 L305 100 L305 60 L330 60 L330 100 L355 100 L355 60 L380 60 L380 100 L405 100 L405 60 L430 60 L430 100 L455 100 L455 60 L480 60 L480 100 L505 100 L505 60 L530 60 L530 100 L555 100 L555 60 L580 60 L580 100 L605 100 L605 60 L660 60" fill="none" stroke="#0F6E56" stroke-width="2"/>
+<path d="M60 140 L100 140 L100 180 L135 180 L135 140 L185 140 L185 180 L625 180 L625 140 L660 140" fill="none" stroke="#378ADD" stroke-width="2"/>
+<g class="m" text-anchor="middle"><text x="155" y="125">1</text><text x="205" y="125">0</text><text x="255" y="125">0</text><text x="305" y="125">0</text><text x="355" y="125">0</text><text x="405" y="125">0</text><text x="455" y="125">0</text><text x="505" y="125">0</text><text x="555" y="125">0</text></g>
+<path d="M130 200 L130 208 L480 208 L480 200" fill="none" stroke="#555"/>
+<g class="h" text-anchor="middle"><text x="100" y="235">①</text><text x="305" y="235">② 주소 0x40</text><text x="505" y="235">③ W</text><text x="555" y="235">④ ACK</text><text x="625" y="235">⑤</text></g>
 </svg>

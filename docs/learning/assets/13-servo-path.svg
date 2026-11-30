@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5"/></marker></defs>
+  <rect width="720" height="370" fill="#ffffff"/>
+  <g stroke="#888" stroke-width="1.5" fill="none">
+    <path d="M196 22 H190 V120 H196"/>
+    <path d="M196 138 H190 V178 H196"/>
+    <path d="M196 196 H190 V294 H196"/>
+    <path d="M196 312 H190 V352 H196"/>
+  </g>
+  <g class="h" text-anchor="end">
+    <text x="178" y="76">Pi (커널)</text>
+    <text x="178" y="163">I2C 선</text>
+    <text x="178" y="250">PCA9685 칩</text>
+    <text x="178" y="337">서보</text>
+  </g>
+  <g fill="#eeedfe" stroke="#534AB7">
+    <rect x="210" y="20" width="400" height="44" rx="8"/>
+    <rect x="210" y="78" width="400" height="44" rx="8"/>
+  </g>
+  <rect x="210" y="136" width="400" height="44" rx="8" fill="#ececec" stroke="#888"/>
+  <g fill="#faeeda" stroke="#BA7517">
+    <rect x="210" y="194" width="400" height="44" rx="8"/>
+    <rect x="210" y="252" width="400" height="44" rx="8"/>
+  </g>
+  <rect x="210" y="310" width="400" height="44" rx="8" fill="#ececec" stroke="#888"/>
+  <g class="h">
+    <text x="226" y="47">가</text><text x="252" y="47">서보 드라이버</text>
+    <text x="226" y="105">나</text><text x="252" y="105">PWM 코어 · pwm-pca9685</text>
+    <text x="226" y="163">다</text><text x="252" y="163">I2C 쓰기</text>
+    <text x="226" y="221">라</text><text x="252" y="221">PCA9685 레지스터</text>
+    <text x="226" y="279">마</text><text x="252" y="279">카운터 비교</text>
+    <text x="226" y="337">바</text><text x="252" y="337">서보</text>
+  </g>
+  <g class="s" text-anchor="end">
+    <text x="596" y="47">각도 → ns (작성 예정)</text>
+    <text x="596" y="105">ns → 레지스터 값</text>
+    <text x="596" y="163">i2c-1 → 0x41</text>
+    <text x="596" y="221">PRE_SCALE · ON · OFF</text>
+    <text x="596" y="279">주기마다 펄스</text>
+    <text x="596" y="337">펄스 폭 → 각도</text>
+  </g>
+  <g stroke="#555" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="410" y1="64" x2="410" y2="76"/><line x1="410" y1="122" x2="410" y2="134"/><line x1="410" y1="180" x2="410" y2="192"/><line x1="410" y1="238" x2="410" y2="250"/><line x1="410" y1="296" x2="410" y2="308"/>
+  </g>
+</svg>

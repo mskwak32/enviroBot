@@ -1,60 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450">
-  <style>
-    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
-    .t { font-size: 20px; font-weight: bold; }
-    .h { font-size: 15px; font-weight: bold; }
-    .s { font-size: 13px; }
-    .l { font-size: 12px; fill: #555; }
-    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 13px; }
-  </style>
-  <rect width="1000" height="450" fill="#ffffff"/>
-  <text x="20" y="34" class="t">번호 "범위"를 등록한다 — major 하나가 항상 드라이버 하나는 아니다</text>
-
-  <text x="200" y="62" class="l">minor 0</text>
-  <text x="960" y="62" class="l" text-anchor="end">minor 255   (칸 크기는 실제 비율이 아님)</text>
-
-  <!-- major 1 -->
-  <text x="20" y="88" class="h">major 1</text>
-  <text x="20" y="106" class="l">드라이버 1개가 전체 사용</text>
-  <rect x="200" y="72" width="760" height="34" rx="4" fill="#cfe8d4" stroke="#3c8d4f"/>
-  <text x="580" y="94" class="s" text-anchor="middle">mem 드라이버</text>
-  <text x="200" y="126" class="m">minor의 뜻: 3 = null, 5 = zero, 9 = urandom ...</text>
-
-  <!-- major 4 -->
-  <text x="20" y="168" class="h">major 4</text>
-  <text x="20" y="186" class="l">드라이버 여러 개가 나눠 사용</text>
-  <rect x="200" y="152" width="90" height="34" rx="4" fill="#f9e0b8" stroke="#c79a1e"/>
-  <text x="245" y="174" class="s" text-anchor="middle">0 · vc</text>
-  <rect x="290" y="152" width="240" height="34" rx="4" fill="#d6e4f5" stroke="#4a7bb7"/>
-  <text x="410" y="174" class="s" text-anchor="middle">1-63 · tty (가상 콘솔)</text>
-  <rect x="530" y="152" width="430" height="34" rx="4" fill="#e8d9f1" stroke="#7d58a0"/>
-  <text x="745" y="174" class="s" text-anchor="middle">64-255 · ttyS (시리얼)</text>
-  <text x="200" y="206" class="l">/proc/devices에 "4 /dev/vc/0", "4 tty", "4 ttyS" 세 줄로 나온다</text>
-
-  <!-- major 8 -->
-  <text x="20" y="248" class="h">major 8</text>
-  <text x="20" y="266" class="l">sd 드라이버</text>
-  <rect x="200" y="232" width="120" height="34" rx="4" fill="#f6c3ab" stroke="#c0603a"/>
-  <text x="260" y="254" class="s" text-anchor="middle">0-15 · sda</text>
-  <rect x="320" y="232" width="120" height="34" rx="4" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="380" y="254" class="s" text-anchor="middle">16-31 · sdb</text>
-  <rect x="440" y="232" width="400" height="34" rx="4" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="640" y="254" class="s" text-anchor="middle">…  디스크마다 16칸씩  …</text>
-  <rect x="840" y="232" width="120" height="34" rx="4" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="900" y="254" class="s" text-anchor="middle">240-255 · sdp</text>
-  <text x="200" y="288" class="m">sda 16칸의 뜻: 8:0 = sda(디스크 전체), 8:1 = sda1, 8:2 = sda2 ...</text>
-
-  <!-- major 65 -->
-  <text x="20" y="330" class="h">major 65</text>
-  <text x="20" y="348" class="l">sd 드라이버 (추가 등록)</text>
-  <rect x="200" y="314" width="120" height="34" rx="4" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="260" y="336" class="s" text-anchor="middle">0-15 · sdq</text>
-  <rect x="320" y="314" width="120" height="34" rx="4" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="380" y="336" class="s" text-anchor="middle">16-31 · sdr</text>
-  <rect x="440" y="314" width="520" height="34" rx="4" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="700" y="336" class="s" text-anchor="middle">…</text>
-
-  <line x1="20" y1="372" x2="980" y2="372" stroke="#ccc"/>
-  <text x="20" y="398" class="s">· sd는 디스크 하나에 minor 16칸을 쓰므로 major 하나에 디스크 16개만 들어간다 → major를 여러 개 등록한다.</text>
-  <text x="20" y="422" class="s">· minor가 무슨 뜻인지(몇 번째 장치, 몇 번째 파티션)는 그 범위를 등록한 드라이버가 정한다.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250"><style>text{font-family:"Malgun Gothic","Noto Sans KR",sans-serif;fill:#222}.h{font-size:15px;font-weight:bold}.s{font-size:13px}.m{font-family:Consolas,"D2Coding",monospace;font-size:13px}</style><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect width="720" height="250" fill="#fff"/>
+<text x="130" y="25" class="s" fill="#555">minor 0</text><text x="700" y="25" class="s" fill="#555" text-anchor="end">255</text>
+<text x="20" y="62" class="h">① major 1</text><rect x="130" y="40" width="570" height="34" fill="#e6f1fb" stroke="#378ADD"/><text x="415" y="62" class="s" text-anchor="middle">mem</text>
+<text x="20" y="112" class="h">② major 4</text>
+<rect x="130" y="90" width="30" height="34" fill="#faeeda" stroke="#BA7517"/><rect x="160" y="90" width="140" height="34" fill="#eeedfe" stroke="#534AB7"/><rect x="300" y="90" width="400" height="34" fill="#e1f5ee" stroke="#0F6E56"/>
+<text x="145" y="112" class="s" text-anchor="middle">vc</text><text x="230" y="112" class="s" text-anchor="middle">tty</text><text x="500" y="112" class="s" text-anchor="middle">ttyS</text>
+<text x="20" y="162" class="h">③ major 8</text>
+<g fill="#fcebeb" stroke="#A32D2D"><rect x="130" y="140" width="70" height="34"/><rect x="200" y="140" width="70" height="34"/><rect x="630" y="140" width="70" height="34"/></g>
+<text x="165" y="162" class="s" text-anchor="middle">sda</text><text x="235" y="162" class="s" text-anchor="middle">sdb</text><text x="450" y="162" class="s" text-anchor="middle">…</text><text x="665" y="162" class="s" text-anchor="middle">sdp</text>
+<text x="20" y="212" class="h">③ major 65</text>
+<g fill="#fcebeb" stroke="#A32D2D"><rect x="130" y="190" width="70" height="34"/><rect x="200" y="190" width="70" height="34"/></g>
+<text x="165" y="212" class="s" text-anchor="middle">sdq</text><text x="235" y="212" class="s" text-anchor="middle">sdr</text><text x="450" y="212" class="s" text-anchor="middle">…</text>
 </svg>

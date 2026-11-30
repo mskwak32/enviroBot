@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="200" viewBox="0 0 720 200">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="720" height="200" fill="#ffffff"/>
+  <text x="300" y="22" class="h" text-anchor="middle" fill="#BA7517">인터럽트</text>
+  <line x1="300" y1="30" x2="300" y2="76" stroke="#BA7517" stroke-width="2" marker-end="url(#o)"/>
+  <rect x="20" y="80" width="280" height="52" rx="6" fill="#eeedfe" stroke="#534AB7"/>
+  <rect x="300" y="80" width="140" height="52" rx="6" fill="#faeeda" stroke="#BA7517"/>
+  <rect x="440" y="80" width="260" height="52" rx="6" fill="#eeedfe" stroke="#534AB7"/>
+  <g text-anchor="middle">
+    <text x="160" y="103" class="h">① 프로세스 A의 read()</text>
+    <text x="160" y="122" class="s">프로세스 문맥</text>
+    <text x="370" y="103" class="h">② 핸들러</text>
+    <text x="370" y="122" class="s">인터럽트 문맥</text>
+    <text x="570" y="103" class="h">③ 다시 프로세스 A</text>
+    <text x="570" y="122" class="s">프로세스 문맥</text>
+    <text x="370" y="153" class="s">누구의 일도 아님</text>
+  </g>
+  <line x1="20" y1="175" x2="700" y2="175" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="700" y="194" class="s" text-anchor="end">시간</text>
+</svg>

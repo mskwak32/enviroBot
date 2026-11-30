@@ -1,83 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490">
-  <style>
-    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
-    .t { font-size: 20px; font-weight: bold; }
-    .h { font-size: 14px; font-weight: bold; }
-    .b { font-size: 22px; font-weight: bold; }
-    .s { font-size: 13px; }
-    .l { font-size: 12px; fill: #555; }
-    .m { font-family: Consolas, 'D2Coding', monospace; font-size: 13px; }
-  </style>
-  <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
-    </marker>
-  </defs>
-  <rect width="1000" height="490" fill="#ffffff"/>
-  <text x="20" y="32" class="t">장치가 열려 있는 동안 모듈을 지키는 참조 — 단계 B 3-5에서 본 것</text>
-
-  <!-- 프로세스 -->
-  <rect x="20" y="60" width="200" height="80" rx="6" fill="#e8f1fb" stroke="#4a7bb7"/>
-  <text x="34" y="86" class="h">sh (부모)</text>
-  <text x="34" y="108" class="m">exec 3&lt; 4&lt;</text>
-  <text x="34" y="128" class="s">→ open 두 번</text>
-  <rect x="20" y="175" width="200" height="80" rx="6" fill="#e8f1fb" stroke="#4a7bb7"/>
-  <text x="34" y="201" class="h">sleep 30 (자식)</text>
-  <text x="34" y="223" class="s">fork로 fd 3, 4를</text>
-  <text x="34" y="243" class="s">물려받음 (같은 file 공유)</text>
-
-  <!-- struct file -->
-  <rect x="320" y="60" width="230" height="80" rx="6" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="334" y="86" class="h">struct file #1</text>
-  <text x="334" y="108" class="m">file=...a895bd67</text>
-  <text x="334" y="128" class="s">가리키는 쪽: sh, sleep</text>
-  <rect x="320" y="175" width="230" height="80" rx="6" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="334" y="201" class="h">struct file #2</text>
-  <text x="334" y="223" class="m">file=...62a49324</text>
-  <text x="334" y="243" class="s">가리키는 쪽: sh, sleep</text>
-
-  <line x1="220" y1="95" x2="316" y2="95" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="220" y1="110" x2="316" y2="200" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="220" y1="200" x2="316" y2="115" stroke="#999" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a)"/>
-  <line x1="220" y1="215" x2="316" y2="215" stroke="#999" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#a)"/>
-
-  <!-- 모듈 -->
-  <rect x="650" y="60" width="330" height="195" rx="8" fill="#e7f5e9" stroke="#3c8d4f" stroke-width="1.5"/>
-  <text x="666" y="86" class="h">ebchar 모듈의 사용 횟수</text>
-  <text x="666" y="118" class="b">Used by = 4</text>
-  <text x="666" y="148" class="s">open이 성공할 때마다 2씩 올라간다</text>
-  <text x="666" y="172" class="s">· cdev의 owner 참조 (cdev_get)</text>
-  <text x="666" y="194" class="s">· file_operations의 owner 참조 (fops_get)</text>
-  <text x="666" y="226" class="s">file 2개 × 2 = 4 → rmmod 거부</text>
-
-  <line x1="550" y1="100" x2="646" y2="130" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-  <line x1="550" y1="215" x2="646" y2="185" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
-
-  <!-- 시간 순서 -->
-  <text x="20" y="300" class="h">시간 순서</text>
-  <line x1="40" y1="335" x2="960" y2="335" stroke="#555" stroke-width="2" marker-end="url(#a)"/>
-  <circle cx="110" cy="335" r="6" fill="#4a7bb7"/>
-  <circle cx="370" cy="335" r="6" fill="#999"/>
-  <circle cx="620" cy="335" r="6" fill="#c0603a"/>
-  <circle cx="860" cy="335" r="6" fill="#3c8d4f"/>
-
-  <text x="110" y="365" class="h" text-anchor="middle">9560.96 open × 2</text>
-  <text x="110" y="387" class="s" text-anchor="middle">Used by 4</text>
-  <text x="110" y="407" class="s" text-anchor="middle">rmmod: in use</text>
-
-  <text x="370" y="365" class="h" text-anchor="middle">sleep 종료 (30초 후)</text>
-  <text x="370" y="387" class="s" text-anchor="middle">sh가 아직 file을 가리킴</text>
-  <text x="370" y="407" class="s" text-anchor="middle">→ release 없음</text>
-
-  <text x="620" y="365" class="h" text-anchor="middle">9590.96 sh 종료</text>
-  <text x="620" y="387" class="s" text-anchor="middle">마지막 참조가 사라짐</text>
-  <text x="620" y="407" class="s" text-anchor="middle">→ release × 2</text>
-
-  <text x="860" y="365" class="h" text-anchor="middle">Used by 0</text>
-  <text x="860" y="387" class="s" text-anchor="middle">rmmod 성공</text>
-  <text x="860" y="407" class="s" text-anchor="middle">→ unregistered, 노드 제거</text>
-
-  <line x1="20" y1="430" x2="980" y2="430" stroke="#ccc"/>
-  <text x="20" y="455" class="s">· release는 close할 때마다가 아니라 그 struct file을 가리키는 마지막 참조가 사라질 때 한 번 불린다.</text>
-  <text x="20" y="474" class="s">· release 순서(#2 → #1)는 open 순서와 반대였지만, 커널이 순서를 보장하지 않으므로 드라이버는 순서에 의존하지 않는다.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="270" viewBox="0 0 720 270"><style>text{font-family:"Malgun Gothic","Noto Sans KR",sans-serif;fill:#222}.h{font-size:15px;font-weight:bold}.s{font-size:13px}.m{font-family:Consolas,"D2Coding",monospace;font-size:13px}</style><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect width="720" height="270" fill="#fff"/>
+<g fill="#ffffff" stroke="#888"><rect x="60" y="40" width="200" height="44" rx="6"/><rect x="60" y="170" width="200" height="44" rx="6"/></g>
+<text x="160" y="67" class="h" text-anchor="middle">struct file #1</text><text x="160" y="197" class="h" text-anchor="middle">struct file #2</text>
+<text x="60" y="25" class="h">① 열기 두 번</text>
+<rect x="480" y="95" width="200" height="74" rx="8" fill="#eeedfe" stroke="#534AB7"/>
+<text x="580" y="125" class="h" text-anchor="middle">ebchar 모듈</text><text x="580" y="150" class="s" text-anchor="middle">③ Used by 4</text>
+<g stroke-width="1.5" fill="none" marker-end="url(#a)">
+<path d="M260 52 L478 110" stroke="#378ADD"/><path d="M260 72 L478 125" stroke="#D85A30"/>
+<path d="M260 182 L478 140" stroke="#378ADD"/><path d="M260 202 L478 155" stroke="#D85A30"/></g>
+<text x="300" y="250" class="h">② 열기마다 참조 2개</text>
+<text x="370" y="70" class="s" fill="#378ADD">cdev owner</text><text x="330" y="112" class="s" fill="#D85A30">fops owner</text>
 </svg>

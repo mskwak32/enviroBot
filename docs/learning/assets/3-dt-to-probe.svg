@@ -1,70 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
-  <style>
-    text { font-family: 'Malgun Gothic', 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif; fill: #222; }
-    .t { font-size: 20px; font-weight: bold; }
-    .h { font-size: 15px; font-weight: bold; }
-    .s { font-size: 13px; }
-    .l { font-size: 12px; fill: #555; }
-    .m { font-family: Consolas, 'D2Coding', 'Malgun Gothic', 'Noto Sans KR', monospace; font-size: 13px; }
-  </style>
-  <rect width="1000" height="560" fill="#ffffff"/>
-  <text x="20" y="34" class="t">Device Tree 노드 하나가 드라이버 probe까지 가는 길</text>
-  <text x="20" y="66" class="h" fill="#7d58a0">① 빌드·부팅 (PC/Pi 파일 → 펌웨어)</text>
-  <rect x="20" y="80" width="210" height="90" rx="6" fill="#e8d9f1" stroke="#7d58a0"/>
-  <text x="125.0" y="104" class="h" text-anchor="middle">.dts (소스)</text>
-  <text x="125.0" y="126" class="m" text-anchor="middle">&amp;i2c1 { hdc1080@40 {</text>
-  <text x="125.0" y="144" class="m" text-anchor="middle">compatible, reg … }}</text>
-  <line x1="230" y1="125" x2="258" y2="125" stroke="#555" stroke-width="2"/>
-  <polygon points="258,119 270,125 258,131" fill="#555"/>
-  <rect x="270" y="80" width="190" height="90" rx="6" fill="#e8d9f1" stroke="#7d58a0"/>
-  <text x="365.0" y="104" class="h" text-anchor="middle">dtc 컴파일</text>
-  <text x="365.0" y="126" class="s" text-anchor="middle">.dts → .dtbo</text>
-  <text x="365.0" y="144" class="s" text-anchor="middle">(overlay 이진 파일)</text>
-  <line x1="460" y1="125" x2="488" y2="125" stroke="#555" stroke-width="2"/>
-  <polygon points="488,119 500,125 488,131" fill="#555"/>
-  <rect x="500" y="80" width="220" height="90" rx="6" fill="#e8d9f1" stroke="#7d58a0"/>
-  <text x="610.0" y="104" class="h" text-anchor="middle">config.txt</text>
-  <text x="610.0" y="126" class="m" text-anchor="middle">dtoverlay=이름</text>
-  <text x="610.0" y="144" class="m" text-anchor="middle">/boot/firmware/overlays/</text>
-  <line x1="720" y1="125" x2="748" y2="125" stroke="#555" stroke-width="2"/>
-  <polygon points="748,119 760,125 748,131" fill="#555"/>
-  <rect x="760" y="80" width="220" height="90" rx="6" fill="#e8d9f1" stroke="#7d58a0"/>
-  <text x="870.0" y="104" class="h" text-anchor="middle">Pi 펌웨어</text>
-  <text x="870.0" y="126" class="s" text-anchor="middle">기본 .dtb + overlay 병합</text>
-  <text x="870.0" y="144" class="s" text-anchor="middle">→ 커널에 전달</text>
-  <line x1="870" y1="170" x2="870" y2="205" stroke="#555" stroke-width="2"/><polygon points="864,205 870,217 876,205" fill="#555"/>
-  <text x="20" y="236" class="h" fill="#4a7bb7">② 커널 안 (부팅 중 자동)</text>
-  <rect x="760" y="250" width="220" height="100" rx="6" fill="#d6e4f5" stroke="#4a7bb7"/>
-  <text x="870.0" y="274" class="h" text-anchor="middle">I2C 코어</text>
-  <text x="870.0" y="296" class="s" text-anchor="middle">i2c-1의 자식 노드마다</text>
-  <text x="870.0" y="314" class="s" text-anchor="middle">i2c_client 생성</text>
-  <text x="870.0" y="332" class="s" text-anchor="middle">이름 hdc1080, 주소 0x40</text>
-  <line x1="760" y1="300" x2="732" y2="300" stroke="#555" stroke-width="2"/>
-  <polygon points="732,294 720,300 732,306" fill="#555"/>
-  <rect x="500" y="250" width="220" height="100" rx="6" fill="#d6e4f5" stroke="#4a7bb7"/>
-  <text x="610.0" y="274" class="h" text-anchor="middle">uevent 발생</text>
-  <text x="610.0" y="296" class="m" text-anchor="middle">MODALIAS=</text>
-  <text x="610.0" y="314" class="m" text-anchor="middle">of:N…T…Cti,hdc1080</text>
-  <line x1="500" y1="300" x2="472" y2="300" stroke="#555" stroke-width="2"/>
-  <polygon points="472,294 460,300 472,306" fill="#555"/>
-  <rect x="240" y="250" width="220" height="100" rx="6" fill="#d6e4f5" stroke="#4a7bb7"/>
-  <text x="350.0" y="274" class="h" text-anchor="middle">udev → modprobe</text>
-  <text x="350.0" y="296" class="s" text-anchor="middle">MODALIAS와 alias가</text>
-  <text x="350.0" y="314" class="s" text-anchor="middle">일치하는 모듈 로드</text>
-  <line x1="240" y1="300" x2="212" y2="300" stroke="#555" stroke-width="2"/>
-  <polygon points="212,294 200,300 212,306" fill="#555"/>
-  <rect x="20" y="250" width="180" height="100" rx="6" fill="#d6e4f5" stroke="#4a7bb7"/>
-  <text x="110.0" y="274" class="h" text-anchor="middle">버스 match</text>
-  <text x="110.0" y="296" class="s" text-anchor="middle">compatible ↔</text>
-  <text x="110.0" y="314" class="s" text-anchor="middle">of_match_table</text>
-  <line x1="110" y1="350" x2="110" y2="385" stroke="#555" stroke-width="2"/><polygon points="104,385 110,397 116,385" fill="#555"/>
-  <rect x="20" y="400" width="180" height="70" rx="6" fill="#cfe8d4" stroke="#3c8d4f"/>
-  <text x="110.0" y="424" class="h" text-anchor="middle">probe(client)</text>
-  <text x="110.0" y="446" class="s" text-anchor="middle">드라이버가 장치를 맡음</text>
-  <rect x="240" y="400" width="740" height="140" rx="8" fill="#fdeee6" stroke="#c0603a"/>
-  <text x="260" y="426" class="h" fill="#c0603a">EnviroBot에서 생기는 문제: 같은 compatible을 아는 드라이버가 둘</text>
-  <text x="260" y="452" class="s">기존 hdc100x.ko도 alias에 of:…Cti,hdc1080 을 갖고 있다 → 노드가 생기면 udev가 자동으로 로드한다.</text>
-  <text x="260" y="476" class="s">장치 하나에는 드라이버 하나만 붙는다(먼저 match·probe에 성공한 쪽). 우리 드라이버가 늦으면 probe가 불리지 않는다.</text>
-  <text x="260" y="500" class="s">i2cdetect에서 0x40이 UU로 보이면 이미 어떤 커널 드라이버가 그 장치를 쓰고 있다는 뜻이다.</text>
-  <text x="260" y="526" class="l">해결 선택지: 자동 로드 차단(blacklist), 우리만 아는 compatible 사용, 기존 드라이버 사용 — 본문 참고</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="250" viewBox="0 0 720 250"><style>text{font-family:"Malgun Gothic","Noto Sans KR",sans-serif;fill:#222}.h{font-size:15px;font-weight:bold}.s{font-size:13px}.m{font-family:Consolas,"D2Coding",monospace;font-size:13px}</style><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect width="720" height="250" fill="#fff"/>
+<g fill="#faeeda" stroke="#BA7517"><rect x="20" y="30" width="200" height="50" rx="6"/><rect x="260" y="30" width="200" height="50" rx="6"/></g>
+<g fill="#e6f1fb" stroke="#378ADD"><rect x="500" y="30" width="200" height="50" rx="6"/></g>
+<g fill="#e1f5ee" stroke="#0F6E56"><rect x="260" y="160" width="200" height="50" rx="6"/></g>
+<g fill="#eeedfe" stroke="#534AB7"><rect x="20" y="160" width="200" height="50" rx="6"/></g>
+<g class="s" text-anchor="middle"><text x="120" y="60">① .dts → dtc → .dtbo</text><text x="360" y="60">② 펌웨어가 DT 병합</text><text x="600" y="60">③ I2C 코어: 장치 생성</text><text x="360" y="190">④ udev: 모듈 로드</text><text x="120" y="190">⑤ 버스 매칭 → probe</text></g>
+<g stroke="#555" stroke-width="1.5" fill="none" marker-end="url(#a)"><line x1="220" y1="55" x2="258" y2="55"/><line x1="460" y1="55" x2="498" y2="55"/><path d="M600 80 L600 185 L462 185"/><line x1="260" y1="185" x2="222" y2="185"/></g>
+<text x="612" y="135" class="s" fill="#555">uevent</text>
 </svg>

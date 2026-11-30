@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="170" viewBox="0 0 720 170"><style>text{font-family:"Malgun Gothic","Noto Sans KR",sans-serif;fill:#222}.h{font-size:15px;font-weight:bold}.s{font-size:13px}.m{font-family:Consolas,"D2Coding",monospace;font-size:13px}</style><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<rect width="720" height="170" fill="#fff"/>
+<g fill="#ffffff" stroke="#888"><rect x="10" y="40" width="120" height="50" rx="6"/><rect x="150" y="40" width="120" height="50" rx="6"/><rect x="290" y="40" width="120" height="50" rx="6"/><rect x="570" y="40" width="140" height="50" rx="6"/></g>
+<rect x="430" y="40" width="120" height="50" rx="6" fill="#faeeda" stroke="#BA7517"/>
+<g class="s" text-anchor="middle"><text x="70" y="70">① 복사 시작</text><text x="210" y="70">② RAM에 없음</text><text x="350" y="70">③ 페이지 폴트</text><text x="490" y="70">④ 잠듦</text><text x="640" y="70">⑤ 깨어나 계속</text></g>
+<g stroke="#555" stroke-width="1.5" marker-end="url(#a)"><line x1="130" y1="65" x2="148" y2="65"/><line x1="270" y1="65" x2="288" y2="65"/><line x1="410" y1="65" x2="428" y2="65"/><line x1="550" y1="65" x2="568" y2="65"/></g>
+<text x="490" y="120" class="s" text-anchor="middle" fill="#555">디스크 기다림</text>
+</svg>

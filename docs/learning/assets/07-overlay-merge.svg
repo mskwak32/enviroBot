@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="245" viewBox="0 0 720 245">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5"/></marker>
+    <marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="720" height="245" fill="#ffffff"/>
+  <g class="h" text-anchor="middle">
+    <text x="120" y="24">① 기본 DT</text>
+    <text x="360" y="24">② overlay</text>
+    <text x="600" y="24">③ 병합된 DT</text>
+  </g>
+  <!-- ① 기본 DT -->
+  <rect x="60" y="40" width="120" height="36" rx="6" fill="#ececec" stroke="#888"/>
+  <text x="120" y="63" class="h" text-anchor="middle">/</text>
+  <text x="120" y="102" class="s" text-anchor="middle">…</text>
+  <rect x="40" y="115" width="160" height="48" rx="6" fill="#ececec" stroke="#888"/>
+  <text x="120" y="136" class="h" text-anchor="middle">i2c@74000</text>
+  <text x="120" y="154" class="s" text-anchor="middle">라벨 i2c_arm</text>
+  <!-- ② overlay -->
+  <rect x="270" y="40" width="180" height="50" rx="6" fill="#eeedfe" stroke="#534AB7"/>
+  <text x="360" y="61" class="h" text-anchor="middle">fragment@0</text>
+  <text x="360" y="80" class="s" text-anchor="middle">target = &amp;i2c_arm</text>
+  <rect x="290" y="112" width="140" height="36" rx="6" fill="#eeedfe" stroke="#534AB7"/>
+  <text x="360" y="135" class="s" text-anchor="middle">__overlay__</text>
+  <rect x="290" y="172" width="140" height="36" rx="6" fill="#faeeda" stroke="#BA7517"/>
+  <text x="360" y="195" class="h" text-anchor="middle">hdc1080@40</text>
+  <!-- ③ 병합된 DT -->
+  <rect x="540" y="40" width="120" height="36" rx="6" fill="#ececec" stroke="#888"/>
+  <text x="600" y="63" class="h" text-anchor="middle">/</text>
+  <text x="600" y="102" class="s" text-anchor="middle">…</text>
+  <rect x="520" y="115" width="160" height="48" rx="6" fill="#ececec" stroke="#888"/>
+  <text x="600" y="136" class="h" text-anchor="middle">i2c@74000</text>
+  <text x="600" y="154" class="s" text-anchor="middle">라벨 i2c_arm</text>
+  <rect x="530" y="190" width="140" height="36" rx="6" fill="#faeeda" stroke="#BA7517"/>
+  <text x="600" y="213" class="h" text-anchor="middle">hdc1080@40</text>
+  <!-- tree lines -->
+  <g stroke="#888" stroke-width="1.5">
+    <line x1="120" y1="76" x2="120" y2="88"/><line x1="120" y1="106" x2="120" y2="115"/>
+    <line x1="360" y1="90" x2="360" y2="112"/><line x1="360" y1="148" x2="360" y2="172"/>
+    <line x1="600" y1="76" x2="600" y2="88"/><line x1="600" y1="106" x2="600" y2="115"/>
+    <line x1="600" y1="163" x2="600" y2="190"/>
+  </g>
+  <!-- target reference -->
+  <path d="M270 70 C235 75 225 120 202 132" fill="none" stroke="#534AB7" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#p)"/>
+  <!-- merge -->
+  <line x1="432" y1="192" x2="526" y2="206" stroke="#555" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="482" y="186" class="s" text-anchor="middle">병합</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+  </style>
+  <defs>
+    <marker id="p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#534AB7" stroke-width="1.5"/></marker>
+    <marker id="o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#BA7517" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="720" height="370" fill="#ffffff"/>
+  <!-- Pi side -->
+  <rect x="20" y="30" width="170" height="250" rx="8" fill="#ececec" stroke="#888"/>
+  <text x="105" y="160" class="h" text-anchor="middle">Raspberry Pi 5</text>
+  <rect x="20" y="310" width="170" height="44" rx="8" fill="#faeeda" stroke="#BA7517"/>
+  <text x="105" y="337" class="h" text-anchor="middle">① Pi 어댑터 5 V</text>
+  <line x1="105" y1="310" x2="105" y2="284" stroke="#BA7517" stroke-width="2.5" marker-end="url(#o)"/>
+  <!-- devices -->
+  <rect x="330" y="40" width="150" height="44" rx="8" fill="#ffffff" stroke="#888"/>
+  <text x="405" y="67" class="h" text-anchor="middle">버튼</text>
+  <rect x="330" y="130" width="150" height="44" rx="8" fill="#ffffff" stroke="#888"/>
+  <text x="405" y="157" class="h" text-anchor="middle">HDC1080</text>
+  <rect x="330" y="220" width="170" height="70" rx="8" fill="#ffffff" stroke="#888"/>
+  <text x="415" y="250" class="h" text-anchor="middle">PCA9685</text>
+  <text x="415" y="272" class="s" text-anchor="middle">GND만 공통</text>
+  <!-- Pi signal lines -->
+  <g stroke="#534AB7" stroke-width="1.5" marker-end="url(#p)">
+    <line x1="190" y1="62" x2="328" y2="62"/>
+    <line x1="190" y1="152" x2="328" y2="152"/>
+    <line x1="190" y1="250" x2="328" y2="250"/>
+  </g>
+  <g class="s" text-anchor="middle">
+    <text x="260" y="54">② GPIO17 · GND</text>
+    <text x="260" y="144">② 3.3 V · I2C · GND</text>
+    <text x="260" y="242">② 3.3 V · I2C · GND</text>
+  </g>
+  <!-- servo power side -->
+  <rect x="550" y="120" width="150" height="44" rx="8" fill="#faeeda" stroke="#BA7517"/>
+  <text x="625" y="147" class="h" text-anchor="middle">③ 충전기 5 V</text>
+  <polyline points="625,164 625,235 504,235" fill="none" stroke="#BA7517" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="565" y="228" class="s" text-anchor="middle">5 V · GND</text>
+  <rect x="550" y="252" width="150" height="56" rx="8" fill="#ffffff" stroke="#888"/>
+  <text x="625" y="276" class="h" text-anchor="middle">④ 서보 ×2</text>
+  <text x="625" y="296" class="s" text-anchor="middle">PWM · 5 V · GND</text>
+  <line x1="500" y1="278" x2="546" y2="278" stroke="#BA7517" stroke-width="2.5" marker-end="url(#o)"/>
+</svg>
