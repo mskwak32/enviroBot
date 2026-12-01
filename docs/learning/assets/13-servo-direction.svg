@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+  </style>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5"/></marker></defs>
+  <rect width="720" height="240" fill="#ffffff"/>
+  <rect x="310" y="110" width="100" height="70" rx="6" fill="#ececec" stroke="#888"/>
+  <circle cx="360" cy="140" r="16" fill="#faeeda" stroke="#BA7517"/>
+  <line x1="360" y1="140" x2="360" y2="62" stroke="#BA7517" stroke-width="6" stroke-linecap="round"/>
+  <path d="M383 53 A90 90 0 0 1 447 117" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M337 53 A90 90 0 0 0 273 117" fill="none" stroke="#534AB7" stroke-width="2" marker-end="url(#a)"/>
+  <text class="h" x="360" y="32" text-anchor="middle">① 1500 µs 중립</text>
+  <text class="h" x="462" y="112">② 1400 → 600 µs</text>
+  <text class="s" x="462" y="132">시계 방향</text>
+  <text class="h" x="258" y="112" text-anchor="end">③ 1600 → 2400 µs</text>
+  <text class="s" x="258" y="132" text-anchor="end">반시계 방향</text>
+  <text class="s" x="360" y="210" text-anchor="middle">혼 쪽(위)에서 내려다본 모습</text>
+</svg>
