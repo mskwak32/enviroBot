@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260">
+  <style>
+    text { font-family: 'Malgun Gothic', 'Noto Sans KR', sans-serif; fill: #222; }
+    .h { font-size: 15px; font-weight: bold; }
+    .s { font-size: 13px; fill: #555; }
+  </style>
+  <rect width="720" height="260" fill="#ffffff"/>
+  <g class="h" text-anchor="middle">
+    <text x="195" y="24">① 고정 10 µs → 125 ms 도착</text>
+    <text x="525" y="24">② 흐른 시간 × 속도 → 100 ms 도착</text>
+  </g>
+  <g stroke="#888" stroke-width="1">
+    <line x1="60" y1="185" x2="330" y2="185"/>
+    <line x1="60" y1="55" x2="60" y2="185"/>
+    <line x1="390" y1="185" x2="660" y2="185"/>
+    <line x1="390" y1="55" x2="390" y2="185"/>
+  </g>
+  <g stroke="#bbb" stroke-width="1">
+    <line x1="106" y1="185" x2="106" y2="191"/><line x1="153" y1="185" x2="153" y2="191"/>
+    <line x1="199" y1="185" x2="199" y2="191"/><line x1="246" y1="185" x2="246" y2="191"/>
+    <line x1="292" y1="185" x2="292" y2="191"/>
+    <line x1="436" y1="185" x2="436" y2="191"/><line x1="483" y1="185" x2="483" y2="191"/>
+    <line x1="529" y1="185" x2="529" y2="191"/><line x1="576" y1="185" x2="576" y2="191"/>
+  </g>
+  <g class="s" text-anchor="end">
+    <text x="54" y="64">50 µs</text>
+    <text x="54" y="189">0</text>
+    <text x="384" y="64">50 µs</text>
+    <text x="384" y="189">0</text>
+  </g>
+  <g fill="none" stroke="#BA7517" stroke-width="2" stroke-dasharray="6 4">
+    <path d="M60 185 L246 60 H330"/>
+    <path d="M390 185 L576 60 H660"/>
+  </g>
+  <g fill="none" stroke="#534AB7" stroke-width="2.5">
+    <path d="M60 185 H106 V160 H153 V135 H199 V110 H246 V85 H292 V60 H330"/>
+    <path d="M390 185 H436 V155 H483 V122 H529 V92 H576 V60 H660"/>
+  </g>
+  <g class="s">
+    <text x="110" y="178">+10</text>
+    <text x="440" y="176">+12</text>
+    <text x="487" y="145">+13</text>
+    <text x="533" y="114">+12</text>
+    <text x="580" y="84">+13</text>
+  </g>
+  <g fill="#534AB7">
+    <circle cx="292" cy="60" r="4"/>
+    <circle cx="576" cy="60" r="4"/>
+  </g>
+  <g class="s" text-anchor="middle">
+    <text x="83" y="206">25</text><text x="130" y="206">25</text><text x="176" y="206">25</text>
+    <text x="222" y="206">25</text><text x="269" y="206">25</text>
+    <text x="413" y="206">25</text><text x="460" y="206">25</text><text x="506" y="206">25</text>
+    <text x="553" y="206">25</text>
+    <text x="195" y="224">③ 실행 간격(ms)</text>
+    <text x="525" y="224">③ 실행 간격(ms)</text>
+  </g>
+  <line x1="150" y1="248" x2="180" y2="248" stroke="#BA7517" stroke-width="2" stroke-dasharray="6 4"/>
+  <text class="s" x="188" y="252">④ 500 µs/s로 갔을 때</text>
+  <line x1="420" y1="248" x2="450" y2="248" stroke="#534AB7" stroke-width="2.5"/>
+  <text class="s" x="458" y="252">⑤ 칩에 쓴 값</text>
+</svg>
