@@ -174,6 +174,7 @@
 - domain/type, 장치와 서비스 라벨, 필요한 접근 권한을 설계합니다.
 - denial은 subject/object/permission과 호출 경계를 분석해 최소 정책으로 해결합니다.
 - enforcing에서 재부팅 후 자동 시작과 호출을 확인합니다.
+- 포트가 기본으로 permissive이므로, 전체를 enforcing으로 켠 뒤 포트 자체 서비스의 denial 양을 봅니다. 정리하기 어려우면 그 포트 domain만 `permissive <domain>;`으로 남길 수 있습니다(userdebug). EnviroBot이 만든 HAL·서비스 domain은 permissive로 두지 않습니다.
 
 **산출물:** 시작/선언/정책 파일, 실제 부팅 로그와 정책 분석.
 
