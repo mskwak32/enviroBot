@@ -1,5 +1,5 @@
-// PCA9685(I2C 주소 0x41, A0 납땜)를 40핀 헤더 I2C 버스에 기술하는 overlay.
-// 칩은 커널 기본 드라이버 pwm-pca9685가 소유한다. 서보 사용자 노드는 이후 이 파일에 추가한다.
+// PCA9685(I2C 주소 0x41, A0 납땜)와 그 채널 0·1을 쓰는 서보 노드를 기술하는 overlay.
+// 칩은 커널 기본 드라이버 pwm-pca9685가 소유하고, 서보 노드는 envirobot_servo 모듈이 맡는다.
 // 빌드: dtc -@ -I dts -O dtb -o envirobot-servo.dtbo envirobot-servo-overlay.dts
 // 적용: /boot/firmware/overlays/에 복사하고 config.txt에 dtoverlay=envirobot-servo
 /dts-v1/;
@@ -16,12 +16,37 @@
 			#address-cells = <1>;
 			#size-cells = <0>;
 
-			// 라벨은 이후 서보 노드의 pwms 참조에 쓴다.
+			// 라벨은 아래 서보 노드의 pwms 참조에 쓴다.
 			envirobot_pca9685: pwm@41 {
 				compatible = "nxp,pca9685-pwm";
 				reg = <0x41>;
 				// <채널 번호, 주기(ns)> 두 칸으로 PWM 하나를 가리킨다.
 				#pwm-cells = <2>;
+			};
+		};
+	};
+
+	fragment@1 {
+		// 루트의 자식은 부팅 때 OF 코어가 platform 장치로 만든다
+		target-path = "/";
+
+		__overlay__ {
+			envirobot-servo {
+				compatible = "envirobot,servo";
+				// 채널 0 = 머리 Pitch, 채널 1 = 몸통 Yaw.
+				// 20000000은 #pwm-cells가 요구하는 기본 주기 자리다. 실제 요청 주기는 드라이버가 보정해서 정한다
+				pwms = <&envirobot_pca9685 0 20000000>,
+				       <&envirobot_pca9685 1 20000000>;
+				pwm-names = "pitch", "yaw";
+				// gpiomon 실측에서 거꾸로 구한 PCA9685 내부 클럭(27.71~27.80 MHz의 가운데)
+				envirobot,osc-frequency-hz = <27750000>;
+				// 아래 값은 <pitch yaw> 순서, 실제 µs.
+				// 무부하 600~2400 µs에서 스톨이 없었지만, 기구에 단 뒤(3.4) 허용 범위를 정할 때까지 1000~2000 µs로 둔다
+				envirobot,min-us = <1000 1000>;
+				envirobot,max-us = <2000 2000>;
+				envirobot,neutral-us = <1500 1500>;
+				// 초당 최대 이동 폭. 500이면 20 ms마다 10 µs, 1000→2000 µs에 2초. 측정값이 아닌 시작 설정값
+				envirobot,max-speed-us-per-s = <500 500>;
 			};
 		};
 	};
